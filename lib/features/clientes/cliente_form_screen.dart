@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/bloque.dart';
+import '../../models/cliente.dart';
 import '../../models/plan.dart';
 import '../../providers/bloques_provider.dart';
 import '../../providers/planes_provider.dart';
@@ -42,15 +43,48 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
   Bloque? _bloqueSel;
 
   bool _loading = false;
+  bool _initialized = false;
   String? _error;
   bool get _esNuevo => widget.clienteId == null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.clienteId != null) _cargarParaEdicion(widget.clienteId!);
+  }
+
+  Future<void> _cargarParaEdicion(String id) async {
+    final results = await Future.wait([
+      ref.read(clienteByIdProvider(id).future),
+      ref.read(bloquesProvider.future),
+    ]);
+    if (!mounted) return;
+    final cliente = results[0] as Cliente?;
+    final bloques = results[1] as List<Bloque>;
+    if (cliente == null) return;
+    setState(() {
+      _nombreCtrl.text = cliente.nombre;
+      _apellidoCtrl.text = cliente.apellido;
+      _cedulaCtrl.text = cliente.cedula;
+      _telefonoCtrl.text = cliente.telefono;
+      _correoCtrl.text = cliente.correo;
+      _obsCtrl.text = cliente.observaciones ?? '';
+      if (cliente.bloqueId != null) {
+        _bloqueSel =
+            bloques.where((b) => b.id == cliente.bloqueId).firstOrNull;
+      }
+      _initialized = true;
+    });
+  }
 
   @override
   void dispose() {
     for (final c in [
       _nombreCtrl, _apellidoCtrl, _cedulaCtrl, _telefonoCtrl,
       _correoCtrl, _obsCtrl, _montoCtrl, _pagoCtrl, _tasaCtrl, _refCtrl,
-    ]) { c.dispose(); }
+    ]) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -67,7 +101,6 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
       final repo = ref.read(clientesRepositoryProvider);
 
       if (_esNuevo) {
-        // 1. Crear cliente
         final cliente = await repo.crear(
           nombre: _nombreCtrl.text.trim(),
           apellido: _apellidoCtrl.text.trim(),
@@ -78,7 +111,6 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
           observaciones: _obsCtrl.text.trim(),
         );
 
-        // 2. Crear suscripción
         final monto = double.parse(_montoCtrl.text.trim());
         final suscRepo = ref.read(suscripcionesRepositoryProvider);
         final susc = await suscRepo.renovar(
@@ -87,7 +119,6 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
           montoTotalUsd: monto,
         );
 
-        // 3. Registrar pago inicial
         final pagoMonto = double.parse(_pagoCtrl.text.trim());
         double montoUsd;
         double? tasa;
@@ -121,6 +152,7 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
           bloqueId: _bloqueSel?.id,
           observaciones: _obsCtrl.text.trim(),
         );
+        ref.invalidate(clienteByIdProvider(widget.clienteId!));
         if (mounted) context.pop();
       }
 
@@ -136,6 +168,13 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
   Widget build(BuildContext context) {
     final bloques = ref.watch(bloquesProvider);
     final planes = ref.watch(planesProvider);
+
+    if (!_esNuevo && !_initialized) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Editar cliente')),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -213,8 +252,17 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
                     setState(() => _moneda = s.first),
               ),
               const SizedBox(height: 8),
-              _field(_pagoCtrl, 'Monto pagado',
-                  required: true, type: TextInputType.number),
+              _field(
+                _pagoCtrl,
+                'Monto pagado',
+                required: true,
+                type: TextInputType.number,
+                extraValidator: (v) {
+                  final n = double.tryParse(v?.trim() ?? '');
+                  if (n == null || n <= 0) return 'Debe ser mayor que cero';
+                  return null;
+                },
+              ),
               if (_moneda == 'VES')
                 _field(_tasaCtrl, 'Tasa de cambio (Bs/USD)',
                     required: true, type: TextInputType.number),
@@ -243,7 +291,8 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
               child: _loading
                   ? const SizedBox(
                       height: 20, width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: Colors.white))
                   : Text(_esNuevo ? 'Registrar cliente' : 'Guardar cambios'),
             ),
           ],
@@ -266,6 +315,7 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
     String label, {
     bool required = false,
     TextInputType type = TextInputType.text,
+    String? Function(String?)? extraValidator,
   }) =>
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -273,9 +323,12 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
           controller: ctrl,
           keyboardType: type,
           decoration: InputDecoration(labelText: label),
-          validator: required
-              ? (v) => (v == null || v.trim().isEmpty) ? 'Campo requerido' : null
-              : null,
+          validator: (v) {
+            if (required && (v == null || v.trim().isEmpty)) {
+              return 'Campo requerido';
+            }
+            return extraValidator?.call(v);
+          },
         ),
       );
 }

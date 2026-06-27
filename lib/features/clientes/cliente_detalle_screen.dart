@@ -5,7 +5,6 @@ import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../models/cliente_estatus.dart';
 import '../../models/pago.dart';
-import '../../models/suscripcion.dart';
 import '../../providers/clientes_provider.dart';
 import '../../providers/pagos_provider.dart';
 import 'pago_dialog.dart';
@@ -19,7 +18,6 @@ class ClienteDetalleScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final estatusAsync = ref.watch(clienteEstatusProvider(clienteId));
     final pagosAsync = ref.watch(pagosClienteProvider(clienteId));
-    final suscAsync = ref.watch(suscripcionesClienteProvider(clienteId));
 
     return Scaffold(
       appBar: AppBar(
@@ -44,7 +42,6 @@ class ClienteDetalleScreen extends ConsumerWidget {
           return _DetalleBody(
             estatus: estatus,
             pagosAsync: pagosAsync,
-            suscAsync: suscAsync,
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -57,12 +54,10 @@ class ClienteDetalleScreen extends ConsumerWidget {
 class _DetalleBody extends ConsumerWidget {
   final ClienteEstatus estatus;
   final AsyncValue<List<Pago>> pagosAsync;
-  final AsyncValue<List<Suscripcion>> suscAsync;
 
   const _DetalleBody({
     required this.estatus,
     required this.pagosAsync,
-    required this.suscAsync,
   });
 
   @override
@@ -281,5 +276,3 @@ class _PagoTile extends StatelessWidget {
     );
   }
 }
-
-String formatDate(DateTime? d) => d == null ? '—' : '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';

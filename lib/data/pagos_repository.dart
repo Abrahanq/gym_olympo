@@ -35,16 +35,16 @@ class PagosRepository {
     final uid = supabase.auth.currentUser?.id;
     final row = await supabase.from('pagos').insert({
       'cliente_id': clienteId,
-      if (suscripcionId != null) 'suscripcion_id': suscripcionId,
+      'suscripcion_id': ?suscripcionId,
       'moneda': moneda,
       'monto': monto,
-      if (tasaCambio != null) 'tasa_cambio': tasaCambio,
+      'tasa_cambio': ?tasaCambio,
       'monto_usd': montoUsd,
       'metodo': metodo,
       if (referencia != null && referencia.isNotEmpty) 'referencia': referencia,
       if (observaciones != null && observaciones.isNotEmpty)
         'observaciones': observaciones,
-      if (uid != null) 'registrado_por': uid,
+      'registrado_por': ?uid,
     }).select().single();
     return Pago.fromMap(row);
   }

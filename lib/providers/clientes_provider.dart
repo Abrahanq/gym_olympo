@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/clientes_repository.dart';
+import '../models/cliente.dart';
 import '../models/cliente_estatus.dart';
 
 final clientesRepositoryProvider =
@@ -18,4 +19,9 @@ final clientesEstatusProvider =
 final clienteEstatusProvider =
     FutureProvider.family<ClienteEstatus?, String>((ref, id) {
   return ref.read(clientesRepositoryProvider).getEstatusById(id);
+});
+
+final clienteByIdProvider =
+    FutureProvider.family<Cliente?, String>((ref, id) {
+  return ref.read(clientesRepositoryProvider).getById(id);
 });

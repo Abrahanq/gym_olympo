@@ -132,8 +132,12 @@ class _RenovarDialogState extends ConsumerState<RenovarDialog> {
                 controller: _pagoCtrl,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(labelText: 'Pago inicial'),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Requerido' : null,
+                validator: (v) {
+                  if (v == null || v.trim().isEmpty) return 'Requerido';
+                  final n = double.tryParse(v.trim());
+                  if (n == null || n <= 0) return 'Debe ser mayor que cero';
+                  return null;
+                },
               ),
               if (_moneda == 'VES') ...[
                 const SizedBox(height: 8),

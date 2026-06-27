@@ -44,11 +44,20 @@ class ClientesRepository {
       'cedula': cedula,
       'telefono': telefono,
       'correo': correo,
-      if (bloqueId != null) 'bloque_id': bloqueId,
+      'bloque_id': ?bloqueId,
       if (observaciones != null && observaciones.isNotEmpty)
         'observaciones': observaciones,
     }).select().single();
     return Cliente.fromMap(row);
+  }
+
+  Future<Cliente?> getById(String id) async {
+    final row = await supabase
+        .from('clientes')
+        .select()
+        .eq('id', id)
+        .maybeSingle();
+    return row == null ? null : Cliente.fromMap(row);
   }
 
   Future<void> actualizar({
