@@ -4,7 +4,7 @@
 -- ============================================================
 
 -- ── 3.1 Roles y perfiles ────────────────────────────────────
-create type if not exists rol_usuario as enum ('super_admin', 'admin', 'usuario');
+create type rol_usuario as enum ('super_admin', 'admin', 'usuario');
 
 create table if not exists perfiles (
   id          uuid primary key references auth.users(id) on delete cascade,
@@ -14,12 +14,14 @@ create table if not exists perfiles (
 );
 
 create or replace function public.handle_new_user()
-returns trigger language plpgsql security definer set search_path = public as $$
+returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   insert into public.perfiles (id, rol) values (new.id, 'usuario')
   on conflict (id) do nothing;
   return new;
 end; $$;
+
+revoke execute on function public.handle_new_user() from anon, authenticated, public;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
@@ -27,9 +29,12 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 create or replace function public.mi_rol()
-returns rol_usuario language sql stable security definer set search_path = public as $$
+returns rol_usuario language sql stable security definer set search_path = '' as $$
   select rol from public.perfiles where id = auth.uid();
 $$;
+
+revoke execute on function public.mi_rol() from anon, public;
+grant execute on function public.mi_rol() to authenticated;
 
 -- ── 3.2 Bloques horarios ────────────────────────────────────
 create table if not exists bloques_horarios (
@@ -66,12 +71,12 @@ create table if not exists clientes (
 create unique index if not exists clientes_cedula_idx on clientes(cedula);
 
 create or replace function public.check_aforo_bloque()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 declare v_cupo int; v_ocupados int;
 begin
   if new.bloque_id is null then return new; end if;
-  select cupo_max into v_cupo from bloques_horarios where id = new.bloque_id for update;
-  select count(*) into v_ocupados from clientes
+  select cupo_max into v_cupo from public.bloques_horarios where id = new.bloque_id for update;
+  select count(*) into v_ocupados from public.clientes
     where bloque_id = new.bloque_id and activo = true and id <> coalesce(new.id, gen_random_uuid());
   if v_ocupados >= v_cupo then
     raise exception 'Bloque lleno: cupo máximo % alcanzado', v_cupo;
@@ -99,7 +104,7 @@ insert into planes (nombre, tipo_duracion, precio_usd) values
 on conflict do nothing;
 
 create or replace function public.calcular_fecha_fin(p_inicio date, p_tipo text)
-returns date language plpgsql immutable as $$
+returns date language plpgsql immutable set search_path = '' as $$
 declare v_isodow int;
 begin
   if p_tipo = 'mensual' then
@@ -124,11 +129,11 @@ create table if not exists suscripciones (
 );
 
 create or replace function public.set_fecha_fin()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 declare v_tipo text;
 begin
   if new.fecha_fin is null then
-    select tipo_duracion into v_tipo from planes where id = new.plan_id;
+    select tipo_duracion into v_tipo from public.planes where id = new.plan_id;
     new.fecha_fin := public.calcular_fecha_fin(new.fecha_inicio, v_tipo);
   end if;
   return new;
@@ -170,26 +175,29 @@ create table if not exists pagos (
 );
 
 create or replace function public.cerrar_caja(p_fecha date)
-returns cierres_caja language plpgsql security definer set search_path = public as $$
-declare v_cierre cierres_caja;
+returns public.cierres_caja language plpgsql security definer set search_path = '' as $$
+declare v_cierre public.cierres_caja;
 begin
-  insert into cierres_caja (fecha, total_usd, total_ves, total_consolidado_usd, cantidad_pagos, cerrado_por)
+  insert into public.cierres_caja (fecha, total_usd, total_ves, total_consolidado_usd, cantidad_pagos, cerrado_por)
   select p_fecha,
          coalesce(sum(monto) filter (where moneda='USD'),0),
          coalesce(sum(monto) filter (where moneda='VES'),0),
          coalesce(sum(monto_usd),0),
          count(*), auth.uid()
-  from pagos where fecha_pago = p_fecha and cierre_caja_id is null
+  from public.pagos where fecha_pago = p_fecha and cierre_caja_id is null
   returning * into v_cierre;
 
-  update pagos set cierre_caja_id = v_cierre.id
+  update public.pagos set cierre_caja_id = v_cierre.id
   where fecha_pago = p_fecha and cierre_caja_id is null;
 
   return v_cierre;
 end; $$;
 
+revoke execute on function public.cerrar_caja(date) from anon, public;
+grant execute on function public.cerrar_caja(date) to authenticated;
+
 -- ── 3.6 Vistas derivadas ────────────────────────────────────
-create or replace view v_cliente_estatus as
+create or replace view v_cliente_estatus with (security_invoker = true) as
 select
   c.id as cliente_id, c.numero_membresia, c.nombre, c.apellido,
   c.cedula, c.telefono, c.activo, c.bloque_id, c.observaciones,
@@ -215,7 +223,7 @@ left join pagos pg on pg.suscripcion_id = s.id
 group by c.id, s.id, p.id, p.nombre, p.tipo_duracion,
          s.fecha_inicio, s.fecha_fin, s.monto_total_usd;
 
-create or replace view v_vencimientos as
+create or replace view v_vencimientos with (security_invoker = true) as
 select c.numero_membresia, c.nombre, c.apellido, c.cedula, c.telefono,
        p.nombre as plan, s.fecha_fin,
        s.fecha_fin - current_date as dias_restantes
@@ -226,7 +234,7 @@ where s.activa = true
   and s.fecha_fin between current_date and current_date + 4
 order by s.fecha_fin;
 
-create or replace view v_carga_bloques as
+create or replace view v_carga_bloques with (security_invoker = true) as
 select b.id, b.hora, b.turno, b.cupo_max,
        count(c.id) filter (where c.activo) as ocupados,
        b.cupo_max - count(c.id) filter (where c.activo) as disponibles
