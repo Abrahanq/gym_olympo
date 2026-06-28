@@ -10,6 +10,7 @@ import '../features/clientes/cliente_detalle_screen.dart';
 import '../features/caja/cierre_caja_screen.dart';
 import '../features/vencimientos/vencimientos_screen.dart';
 import '../features/aforo/aforo_screen.dart';
+import 'shell.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -37,21 +38,36 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/forbidden', builder: (_, _) => const ForbiddenScreen()),
-      GoRoute(path: '/dashboard', builder: (_, _) => const DashboardScreen()),
-      GoRoute(path: '/clientes/nuevo', builder: (_, _) => const ClienteFormScreen()),
-      GoRoute(
-        path: '/clientes/:id',
-        builder: (_, state) =>
-            ClienteDetalleScreen(clienteId: state.pathParameters['id']!),
+      ShellRoute(
+        builder: (context, state, child) => AppShell(
+          location: state.matchedLocation,
+          child: child,
+        ),
+        routes: [
+          GoRoute(
+              path: '/dashboard', builder: (_, _) => const DashboardScreen()),
+          GoRoute(
+              path: '/clientes/nuevo',
+              builder: (_, _) => const ClienteFormScreen()),
+          GoRoute(
+            path: '/clientes/:id',
+            builder: (_, state) =>
+                ClienteDetalleScreen(clienteId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: '/clientes/:id/editar',
+            builder: (_, state) =>
+                ClienteFormScreen(clienteId: state.pathParameters['id']),
+          ),
+          GoRoute(
+              path: '/caja', builder: (_, _) => const CierreCajaScreen()),
+          GoRoute(
+              path: '/vencimientos',
+              builder: (_, _) => const VencimientosScreen()),
+          GoRoute(
+              path: '/aforo', builder: (_, _) => const AforoScreen()),
+        ],
       ),
-      GoRoute(
-        path: '/clientes/:id/editar',
-        builder: (_, state) =>
-            ClienteFormScreen(clienteId: state.pathParameters['id']),
-      ),
-      GoRoute(path: '/caja', builder: (_, _) => const CierreCajaScreen()),
-      GoRoute(path: '/vencimientos', builder: (_, _) => const VencimientosScreen()),
-      GoRoute(path: '/aforo', builder: (_, _) => const AforoScreen()),
     ],
     errorBuilder: (_, state) => Scaffold(
       body: Center(child: Text('Ruta no encontrada: ${state.error}')),

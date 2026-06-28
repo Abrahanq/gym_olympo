@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../core/formatters.dart';
 import '../../models/pago.dart';
 import '../../providers/caja_provider.dart';
@@ -91,7 +92,7 @@ class _CajaBody extends ConsumerWidget {
                     p.moneda == 'USD'
                         ? formatUsd(p.monto)
                         : '${formatVes(p.monto)} → ${formatUsd(p.montoUsd)}',
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+                    style: GoogleFonts.jetBrainsMono(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Text(
                       '${p.metodo}'
@@ -117,8 +118,8 @@ class _CajaBody extends ConsumerWidget {
           children: [
             Text(label, style: const TextStyle(color: Colors.black54)),
             Text(value,
-                style: TextStyle(
-                    fontWeight: bold ? FontWeight.bold : FontWeight.w600)),
+                style: GoogleFonts.jetBrainsMono(
+                    fontWeight: bold ? FontWeight.w700 : FontWeight.w600)),
           ],
         ),
       );

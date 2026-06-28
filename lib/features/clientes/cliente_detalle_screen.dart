@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../models/cliente_estatus.dart';
@@ -76,7 +77,10 @@ class _DetalleBody extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: Text('N° ${estatus.numeroMembresia}  ·  CI: ${estatus.cedula}',
-                          style: Theme.of(context).textTheme.bodySmall),
+                          style: GoogleFonts.jetBrainsMono(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: Theme.of(context).textTheme.bodySmall?.color)),
                     ),
                     _EstatusBadge(estatus.estatus),
                   ],
@@ -117,17 +121,21 @@ class _DetalleBody extends ConsumerWidget {
                           .titleSmall
                           ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
-                  _infoRow('Plan', estatus.plan ?? '—'),
-                  _infoRow('Inicio', formatDate(estatus.fechaInicio)),
-                  _infoRow('Vence', formatDate(estatus.fechaFin)),
+                  _infoRow(context, 'Plan', estatus.plan ?? '—'),
+                  _infoRow(context, 'Inicio', formatDate(estatus.fechaInicio)),
+                  _infoRow(context, 'Vence', formatDate(estatus.fechaFin)),
                   if (estatus.diasRestantes != null)
-                    _infoRow('Días restantes', '${estatus.diasRestantes}'),
+                    _infoRow(context, 'Días restantes', '${estatus.diasRestantes}'),
                   const Divider(),
-                  _infoRow('Total', formatUsd(estatus.montoTotalUsd)),
-                  _infoRow('Pagado', formatUsd(estatus.pagadoUsd),
-                      color: Colors.green),
-                  _infoRow('Saldo pendiente', formatUsd(estatus.saldoUsd),
-                      color: estatus.saldoUsd > 0 ? Colors.red : Colors.green),
+                  _PaymentBar(
+                    pagado: estatus.pagadoUsd,
+                    total: estatus.montoTotalUsd,
+                  ),
+                  _infoRow(context, 'Total', formatUsd(estatus.montoTotalUsd), mono: true),
+                  _infoRow(context, 'Pagado', formatUsd(estatus.pagadoUsd),
+                      color: Colors.green, mono: true),
+                  _infoRow(context, 'Saldo pendiente', formatUsd(estatus.saldoUsd),
+                      color: estatus.saldoUsd > 0 ? Colors.red : Colors.green, mono: true),
                 ],
               ),
             ),
@@ -177,14 +185,21 @@ class _DetalleBody extends ConsumerWidget {
     );
   }
 
-  Widget _infoRow(String label, String value, {Color? color}) => Padding(
+  Widget _infoRow(BuildContext context, String label, String value,
+          {Color? color, bool mono = false}) =>
+      Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: const TextStyle(color: Colors.black54)),
+            Text(label,
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant)),
             Text(value,
-                style: TextStyle(fontWeight: FontWeight.w600, color: color)),
+                style: mono
+                    ? GoogleFonts.jetBrainsMono(
+                        fontWeight: FontWeight.w700, color: color)
+                    : TextStyle(fontWeight: FontWeight.w600, color: color)),
           ],
         ),
       );
@@ -227,6 +242,7 @@ class _EstatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final label = switch (estatus) {
       'Mensual completo' => 'Mensual ✓',
       'Semanal completo' => 'Semanal ✓',
@@ -237,14 +253,72 @@ class _EstatusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: estatusBg(estatus),
+        color: OlympoStatus.bg(estatus, dark: dark),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: estatusColor(estatus)),
+        border: Border.all(color: OlympoStatus.color(estatus, dark: dark)),
       ),
       child: Text(label,
           style: TextStyle(
-              color: estatusColor(estatus),
+              color: OlympoStatus.color(estatus, dark: dark),
               fontWeight: FontWeight.bold)),
+    );
+  }
+}
+
+class _PaymentBar extends StatelessWidget {
+  final double pagado;
+  final double? total;
+  const _PaymentBar({required this.pagado, required this.total});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final pct =
+        (total != null && total! > 0) ? (pagado / total!).clamp(0.0, 1.0) : 0.0;
+    final barColor = pct >= 1
+        ? (isDark ? OlympoColors.darkOk : OlympoColors.lightOk)
+        : pct > 0.5
+            ? (isDark ? OlympoColors.darkWarn : OlympoColors.lightWarn)
+            : (isDark ? OlympoColors.darkBad : OlympoColors.lightBad);
+    final bgColor =
+        isDark ? OlympoColors.darkSurface3 : OlympoColors.lightSurface3;
+    final dimColor =
+        isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('PAGO',
+                  style: GoogleFonts.hankenGrotesk(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: .05,
+                      color: dimColor)),
+              Text('${(pct * 100).round()}%',
+                  style: GoogleFonts.jetBrainsMono(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: dimColor)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              value: pct,
+              minHeight: 7,
+              backgroundColor: bgColor,
+              valueColor: AlwaysStoppedAnimation<Color>(barColor),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
     );
   }
 }
@@ -267,7 +341,7 @@ class _PagoTile extends StatelessWidget {
           pago.moneda == 'USD'
               ? formatUsd(pago.monto)
               : '${formatVes(pago.monto)} (${formatUsd(pago.montoUsd)})',
-          style: const TextStyle(fontWeight: FontWeight.w600),
+          style: GoogleFonts.jetBrainsMono(fontWeight: FontWeight.w700),
         ),
         subtitle: Text(
             '${formatDate(pago.fechaPago)} · ${pago.metodo}'
