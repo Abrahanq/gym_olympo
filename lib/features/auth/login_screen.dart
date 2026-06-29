@@ -109,7 +109,6 @@ class _BrandPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final textDim = isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
-    final ink = isDark ? OlympoColors.accentInkD : OlympoColors.accentInkL;
     final surface2 =
         isDark ? OlympoColors.darkSurface2 : OlympoColors.lightSurface2;
 
@@ -154,19 +153,14 @@ class _BrandPanel extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Logo mark
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  color: OlympoColors.accent,
-                  borderRadius: BorderRadius.circular(14),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  isDark ? 'assets/images/Olympo_logo_dark.png' : 'assets/images/Olympo_logo_light.png',
+                  width: 52,
+                  height: 52,
+                  fit: BoxFit.cover,
                 ),
-                alignment: Alignment.center,
-                child: Text('Ω',
-                    style: GoogleFonts.archivo(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 26,
-                        color: ink)),
               ),
               const SizedBox(height: 20),
               Text('OLYMPO',
@@ -299,20 +293,16 @@ class _LogoMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ink = isDark ? OlympoColors.accentInkD : OlympoColors.accentInkL;
     return Column(
       children: [
-        Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            color: OlympoColors.accent,
-            borderRadius: BorderRadius.circular(14),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: Image.asset(
+            isDark ? 'assets/images/Olympo_logo_dark.png' : 'assets/images/Olympo_logo_light.png',
+            width: 56,
+            height: 56,
+            fit: BoxFit.cover,
           ),
-          alignment: Alignment.center,
-          child: Text('Ω',
-              style: GoogleFonts.archivo(
-                  fontWeight: FontWeight.w800, fontSize: 28, color: ink)),
         ),
         const SizedBox(height: 14),
         Text('OLYMPO',

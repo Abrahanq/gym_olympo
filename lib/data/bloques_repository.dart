@@ -16,4 +16,16 @@ class BloquesRepository {
     final rows = await supabase.from('v_carga_bloques').select();
     return rows.map(CargaBloque.fromMap).toList();
   }
+
+  Future<void> crearBloque({
+    required String hora,
+    required String turno,
+    required int cupoMax,
+  }) async {
+    await supabase.from('bloques_horarios').insert({
+      'hora': hora,
+      'turno': turno,
+      'cupo_max': cupoMax,
+    });
+  }
 }

@@ -50,22 +50,15 @@ class DashboardScreen extends ConsumerWidget {
               },
             ),
           ],
-          TextButton.icon(
-            onPressed: () => context.go('/clientes/nuevo'),
-            icon: const Icon(Icons.add, size: 16),
-            label: Text(isMobile ? 'Nuevo' : 'Nuevo cliente',
-                style: GoogleFonts.hankenGrotesk(fontWeight: FontWeight.w700, fontSize: 14)),
-            style: TextButton.styleFrom(
-              foregroundColor: OlympoColors.accentInkD,
-              backgroundColor: OlympoColors.accent,
-              padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 14 : 18, vertical: isMobile ? 9 : 10),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(OlympoRadius.button)),
-            ),
-          ),
-          const SizedBox(width: 8),
         ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.go('/clientes/nuevo'),
+        icon: const Icon(Icons.add),
+        label: Text('Nuevo cliente',
+            style: GoogleFonts.hankenGrotesk(fontWeight: FontWeight.w700)),
+        backgroundColor: OlympoColors.accent,
+        foregroundColor: OlympoColors.accentInkD,
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme.dart';
 import '../../models/carga_bloque.dart';
 import '../../providers/bloques_provider.dart';
+import 'bloque_dialog.dart';
 
 class AforoScreen extends ConsumerWidget {
   const AforoScreen({super.key});
@@ -24,6 +25,19 @@ class AforoScreen extends ConsumerWidget {
             onPressed: () => ref.invalidate(cargaBloquesProvider),
           ),
         ],
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () async {
+          final ok = await showDialog<bool>(
+              context: context, builder: (_) => const BloqueDialog());
+          if (ok == true) ref.invalidate(cargaBloquesProvider);
+        },
+        icon: const Icon(Icons.add),
+        label: Text('Nuevo bloque',
+            style: GoogleFonts.archivo(fontWeight: FontWeight.w700)),
+        backgroundColor: OlympoColors.accent,
+        foregroundColor: OlympoColors.accentInkD,
       ),
       body: cargaAsync.when(
         data: (bloques) {
