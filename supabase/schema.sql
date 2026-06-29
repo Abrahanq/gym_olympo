@@ -201,6 +201,7 @@ create or replace view v_cliente_estatus with (security_invoker = true) as
 select
   c.id as cliente_id, c.numero_membresia, c.nombre, c.apellido,
   c.cedula, c.telefono, c.activo, c.bloque_id, c.observaciones,
+  b.hora::text as bloque_hora,
   s.id as suscripcion_id, p.nombre as plan, p.tipo_duracion,
   s.fecha_inicio, s.fecha_fin, s.monto_total_usd,
   coalesce(sum(pg.monto_usd),0)                          as pagado_usd,
@@ -213,6 +214,7 @@ select
     else 'Semanal completo'
   end as estatus
 from clientes c
+left join bloques_horarios b on b.id = c.bloque_id
 left join lateral (
   select * from suscripciones s2
   where s2.cliente_id = c.id and s2.activa = true
@@ -220,7 +222,7 @@ left join lateral (
 ) s on true
 left join planes p on p.id = s.plan_id
 left join pagos pg on pg.suscripcion_id = s.id
-group by c.id, s.id, p.id, p.nombre, p.tipo_duracion,
+group by c.id, b.hora, s.id, p.id, p.nombre, p.tipo_duracion,
          s.fecha_inicio, s.fecha_fin, s.monto_total_usd;
 
 create or replace view v_vencimientos with (security_invoker = true) as

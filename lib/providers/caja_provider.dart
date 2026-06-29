@@ -10,6 +10,11 @@ final pagosHoyProvider = FutureProvider<List<Pago>>((ref) {
   return ref.read(cajaRepositoryProvider).getPagosDelDia(DateTime.now());
 });
 
+final ingresosSemanaProvider = FutureProvider<double>((ref) async {
+  final pagos = await ref.read(cajaRepositoryProvider).getPagosDeLaSemana();
+  return pagos.fold<double>(0.0, (s, p) => s + p.montoUsd);
+});
+
 final vencimientosProvider = FutureProvider<List<Vencimiento>>((ref) {
   return ref.read(cajaRepositoryProvider).getVencimientos();
 });

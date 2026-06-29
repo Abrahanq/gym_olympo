@@ -157,9 +157,9 @@ class _BrandPanel extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 child: Image.asset(
                   isDark ? 'assets/images/Olympo_logo_dark.png' : 'assets/images/Olympo_logo_light.png',
-                  width: 52,
-                  height: 52,
-                  fit: BoxFit.cover,
+                  width: 280,
+                  height: 110,
+                  fit: BoxFit.contain,
                 ),
               ),
               const SizedBox(height: 20),
@@ -299,9 +299,9 @@ class _LogoMark extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           child: Image.asset(
             isDark ? 'assets/images/Olympo_logo_dark.png' : 'assets/images/Olympo_logo_light.png',
-            width: 56,
-            height: 56,
-            fit: BoxFit.cover,
+            width: 200,
+            height: 79,
+            fit: BoxFit.contain,
           ),
         ),
         const SizedBox(height: 14),
@@ -348,7 +348,7 @@ class _LoginForm extends StatelessWidget {
             controller: emailCtrl,
             keyboardType: TextInputType.emailAddress,
             decoration: const InputDecoration(
-              hintText: 'tu@correo.com',
+              hintText: 'admin@olympo.fit',
             ),
             validator: (v) =>
                 (v == null || v.isEmpty) ? 'Campo requerido' : null,

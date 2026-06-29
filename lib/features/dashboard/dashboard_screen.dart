@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../models/cliente_estatus.dart';
 import '../../providers/auth_provider.dart';
@@ -15,81 +16,111 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final clientes = ref.watch(clientesEstatusProvider);
     final vencimientos = ref.watch(vencimientosProvider);
-    final pagosHoy = ref.watch(pagosHoyProvider);
+    final ingresosSemana = ref.watch(ingresosSemanaProvider);
     final query = ref.watch(searchQueryProvider);
     final isMobile = MediaQuery.sizeOf(context).width < 768;
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
 
     final allClientes = clientes.valueOrNull ?? [];
     final activos = allClientes.where((c) => c.activo).length;
-    final porCobrar = allClientes.where((c) => c.saldoUsd > 0.01).length;
+    final porCobrarMonto =
+        allClientes.fold<double>(0, (s, c) => s + (c.saldoUsd > 0.01 ? c.saldoUsd : 0));
     final porVencer = vencimientos.valueOrNull?.length ?? 0;
-    final ingresosHoy =
-        (pagosHoy.valueOrNull ?? []).fold<double>(0, (s, p) => s + p.montoUsd);
+    final ingresosW = ingresosSemana.valueOrNull ?? 0.0;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Miembros',
-            style: GoogleFonts.archivo(fontWeight: FontWeight.w800, fontSize: isMobile ? 20 : 24)),
+        automaticallyImplyLeading: false,
+        title: Row(
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: OlympoColors.accent,
+                borderRadius: BorderRadius.circular(9),
+              ),
+              alignment: Alignment.center,
+              child: Text('Ω',
+                  style: GoogleFonts.archivo(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 18,
+                      color: isDark
+                          ? OlympoColors.accentInkD
+                          : OlympoColors.accentInkL)),
+            ),
+            const SizedBox(width: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('OLYMPO',
+                    style: GoogleFonts.archivo(
+                        fontWeight: FontWeight.w800,
+                        fontSize: isMobile ? 14 : 16,
+                        letterSpacing: .14,
+                        color: Theme.of(context).colorScheme.onSurface)),
+                Text('Directorio de miembros',
+                    style: GoogleFonts.hankenGrotesk(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                        color: isDark
+                            ? OlympoColors.darkTextDim
+                            : OlympoColors.lightTextDim)),
+              ],
+            ),
+          ],
+        ),
         actions: [
           if (isMobile) ...[
-            IconButton(
-              icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
-              tooltip: 'Cambiar tema',
-              onPressed: () {
+            _HeaderIconBtn(
+              icon: isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+              isDark: isDark,
+              onTap: () {
                 ref.read(themeModeProvider.notifier).state =
                     isDark ? ThemeMode.light : ThemeMode.dark;
               },
             ),
-            IconButton(
-              icon: const Icon(Icons.logout),
-              tooltip: 'Salir',
-              onPressed: () async {
+            const SizedBox(width: 6),
+            _HeaderIconBtn(
+              icon: Icons.logout,
+              isDark: isDark,
+              onTap: () async {
                 await ref.read(authRepositoryProvider).signOut();
                 if (context.mounted) context.go('/login');
               },
             ),
+            const SizedBox(width: 12),
           ],
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton(
         onPressed: () => context.go('/clientes/nuevo'),
-        icon: const Icon(Icons.add),
-        label: Text('Nuevo cliente',
-            style: GoogleFonts.hankenGrotesk(fontWeight: FontWeight.w700)),
         backgroundColor: OlympoColors.accent,
-        foregroundColor: OlympoColors.accentInkD,
+        foregroundColor: isDark ? OlympoColors.accentInkD : OlympoColors.accentInkL,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.person_add_alt),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── Vencimientos banner ───────────────────────────────────────────
+          // ── Vencimientos banner ────────────────────────────────────────────
           vencimientos.when(
             data: (list) => list.isEmpty
                 ? const SizedBox.shrink()
-                : _VencimientosBanner(count: list.length, isDark: isDark,
+                : _VencimientosBanner(
+                    count: list.length,
+                    isDark: isDark,
                     onTap: () => context.go('/vencimientos')),
             loading: () => const SizedBox.shrink(),
             error: (_, _) => const SizedBox.shrink(),
           ),
-          // ── KPI cards ─────────────────────────────────────────────────────
+          // ── Search ─────────────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: _KpiGrid(
-              activos: activos,
-              porVencer: porVencer,
-              porCobrar: porCobrar,
-              ingresosHoy: ingresosHoy,
-              isDark: isDark,
-              isMobile: isMobile,
-            ),
-          ),
-          // ── Search ───────────────────────────────────────────────────────
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
             child: TextField(
               decoration: InputDecoration(
-                hintText: 'Buscar por cédula, N° membresía o nombre…',
+                hintText: 'Nombre, cédula o N° de membresía…',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: query.isNotEmpty
                     ? IconButton(
@@ -103,14 +134,44 @@ class DashboardScreen extends ConsumerWidget {
                   ref.read(searchQueryProvider.notifier).state = v,
             ),
           ),
-          // ── Member list ───────────────────────────────────────────────────
+          // ── KPI cards ──────────────────────────────────────────────────────
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+            child: _KpiGrid(
+              activos: activos,
+              porVencer: porVencer,
+              porCobrarMonto: porCobrarMonto,
+              ingresosSemana: ingresosW,
+              isDark: isDark,
+              isMobile: isMobile,
+            ),
+          ),
+          // ── Section header ─────────────────────────────────────────────────
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
+            child: clientes.whenData((list) {
+              final total = allClientes.where((c) => c.activo).length;
+              return Text(
+                'DIRECTORIO · $total MIEMBROS',
+                style: GoogleFonts.hankenGrotesk(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: .08,
+                    color: isDark
+                        ? OlympoColors.darkTextMute
+                        : OlympoColors.lightTextMute),
+              );
+            }).valueOrNull ??
+                const SizedBox.shrink(),
+          ),
+          // ── Member list ────────────────────────────────────────────────────
           Expanded(
             child: clientes.when(
               data: (list) => list.isEmpty
                   ? _EmptyState(hasQuery: query.isNotEmpty)
                   : ListView.builder(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                          horizontal: 16, vertical: 4),
                       itemCount: list.length,
                       itemBuilder: (_, i) =>
                           _MemberRow(c: list[i], isMobile: isMobile),
@@ -121,6 +182,39 @@ class DashboardScreen extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ── Header icon button ────────────────────────────────────────────────────────
+
+class _HeaderIconBtn extends StatelessWidget {
+  final IconData icon;
+  final bool isDark;
+  final VoidCallback onTap;
+  const _HeaderIconBtn(
+      {required this.icon, required this.isDark, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(OlympoRadius.input),
+          border: Border.all(color: cs.outline),
+        ),
+        alignment: Alignment.center,
+        child: Icon(icon,
+            size: 18,
+            color: isDark
+                ? OlympoColors.darkTextDim
+                : OlympoColors.lightTextDim),
       ),
     );
   }
@@ -181,16 +275,16 @@ class _VencimientosBanner extends StatelessWidget {
 class _KpiGrid extends StatelessWidget {
   final int activos;
   final int porVencer;
-  final int porCobrar;
-  final double ingresosHoy;
+  final double porCobrarMonto;
+  final double ingresosSemana;
   final bool isDark;
   final bool isMobile;
 
   const _KpiGrid({
     required this.activos,
     required this.porVencer,
-    required this.porCobrar,
-    required this.ingresosHoy,
+    required this.porCobrarMonto,
+    required this.ingresosSemana,
     required this.isDark,
     required this.isMobile,
   });
@@ -202,17 +296,16 @@ class _KpiGrid extends StatelessWidget {
         isDark ? OlympoColors.darkWarnText : OlympoColors.lightWarnText;
     final badColor =
         isDark ? OlympoColors.darkBadText : OlympoColors.lightBadText;
-    final accentColor =
-        isDark ? OlympoColors.darkAccentText : OlympoColors.lightAccentText;
 
     final cards = [
-      _KpiData('Activos', '$activos', Icons.people_alt_outlined, okColor, false),
+      _KpiData('Activos', '$activos', Icons.people_alt_outlined, okColor,
+          false, false),
       _KpiData('Por vencer', '$porVencer', Icons.warning_amber_outlined,
-          warnColor, false),
-      _KpiData('Con deuda', '$porCobrar', Icons.payments_outlined, badColor, false),
-      _KpiData('Ingresos hoy',
-          '\$${ingresosHoy.toStringAsFixed(2)}',
-          Icons.attach_money, accentColor, true),
+          warnColor, false, false),
+      _KpiData('Por cobrar', formatUsd(porCobrarMonto),
+          Icons.payments_outlined, badColor, true, false),
+      _KpiData('Ingresos semana', formatUsd(ingresosSemana),
+          Icons.bolt, OlympoColors.accentInkD, true, true),
     ];
 
     return GridView.count(
@@ -222,7 +315,9 @@ class _KpiGrid extends StatelessWidget {
       mainAxisSpacing: 10,
       crossAxisSpacing: 10,
       childAspectRatio: isMobile ? 1.4 : 1.6,
-      children: cards.map((k) => _KpiCard(data: k, isDark: isDark)).toList(),
+      children: cards
+          .map((k) => _KpiCard(data: k, isDark: isDark))
+          .toList(),
     );
   }
 }
@@ -233,7 +328,9 @@ class _KpiData {
   final IconData icon;
   final Color color;
   final bool mono;
-  const _KpiData(this.label, this.value, this.icon, this.color, this.mono);
+  final bool highlight;
+  const _KpiData(
+      this.label, this.value, this.icon, this.color, this.mono, this.highlight);
 }
 
 class _KpiCard extends StatelessWidget {
@@ -247,12 +344,22 @@ class _KpiCard extends StatelessWidget {
     final dimColor =
         isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
 
+    final bgColor = data.highlight ? OlympoColors.accent : cs.surface;
+    final borderColor = data.highlight ? OlympoColors.accentDark : cs.outline;
+    final labelColor = data.highlight
+        ? (isDark ? OlympoColors.accentInkD : OlympoColors.accentInkL)
+            .withValues(alpha: .7)
+        : dimColor;
+    final valueColor = data.highlight
+        ? (isDark ? OlympoColors.accentInkD : OlympoColors.accentInkL)
+        : cs.onSurface;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: cs.surface,
+        color: bgColor,
         borderRadius: BorderRadius.circular(OlympoRadius.card),
-        border: Border.all(color: cs.outline),
+        border: Border.all(color: borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,7 +373,7 @@ class _KpiCard extends StatelessWidget {
                     style: GoogleFonts.hankenGrotesk(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: dimColor,
+                        color: labelColor,
                         letterSpacing: .05),
                     overflow: TextOverflow.ellipsis),
               ),
@@ -279,12 +386,12 @@ class _KpiCard extends StatelessWidget {
                 ? GoogleFonts.jetBrainsMono(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: cs.onSurface,
+                    color: valueColor,
                     letterSpacing: -.02)
                 : GoogleFonts.archivo(
                     fontSize: 28,
                     fontWeight: FontWeight.w700,
-                    color: cs.onSurface,
+                    color: valueColor,
                     letterSpacing: -.01),
           ),
         ],
@@ -310,6 +417,13 @@ class _MemberRow extends StatelessWidget {
         isDark ? OlympoColors.darkSurface3 : OlympoColors.lightSurface3;
     final muteColor =
         isDark ? OlympoColors.darkTextMute : OlympoColors.lightTextMute;
+
+    final subtitleParts = [
+      if (c.plan != null) c.plan!,
+      if (c.horaLabel != null) c.horaLabel!,
+    ];
+    final subtitle =
+        subtitleParts.isNotEmpty ? subtitleParts.join(' · ') : 'Sin plan';
 
     return GestureDetector(
       onTap: () => context.go('/clientes/${c.clienteId}'),
@@ -357,7 +471,7 @@ class _MemberRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${c.cedula} · ${c.plan ?? 'Sin plan'}',
+                    subtitle,
                     style: GoogleFonts.hankenGrotesk(
                         fontSize: 12.5, color: dimColor),
                     overflow: TextOverflow.ellipsis,
@@ -365,12 +479,25 @@ class _MemberRow extends StatelessWidget {
                 ],
               ),
             ),
-            // Badge (solo desktop)
-            if (!isMobile) ...[
-              const SizedBox(width: 8),
-              _EstatusBadge(c.estatus),
-            ],
             const SizedBox(width: 8),
+            // Badge + saldo
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                _EstatusBadge(c.estatus),
+                if (c.saldoUsd > 0.01) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    formatUsd(c.saldoUsd),
+                    style: GoogleFonts.jetBrainsMono(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: OlympoStatus.color(c.estatus, dark: isDark)),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(width: 6),
             Icon(Icons.chevron_right, color: muteColor, size: 16),
           ],
         ),

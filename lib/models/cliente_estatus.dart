@@ -7,6 +7,7 @@ class ClienteEstatus {
   final String telefono;
   final bool activo;
   final String? bloqueId;
+  final String? bloqueHora;
   final String? observaciones;
   final String? suscripcionId;
   final String? plan;
@@ -27,6 +28,7 @@ class ClienteEstatus {
     required this.telefono,
     required this.activo,
     this.bloqueId,
+    this.bloqueHora,
     this.observaciones,
     this.suscripcionId,
     this.plan,
@@ -48,6 +50,7 @@ class ClienteEstatus {
         telefono: m['telefono'] as String,
         activo: m['activo'] as bool,
         bloqueId: m['bloque_id'] as String?,
+        bloqueHora: m['bloque_hora'] as String?,
         observaciones: m['observaciones'] as String?,
         suscripcionId: m['suscripcion_id'] as String?,
         plan: m['plan'] as String?,
@@ -63,4 +66,6 @@ class ClienteEstatus {
   String get nombreCompleto => '$nombre $apellido';
 
   int? get diasRestantes => fechaFin?.difference(DateTime.now()).inDays;
+
+  String? get horaLabel => bloqueHora?.substring(0, 5);
 }
