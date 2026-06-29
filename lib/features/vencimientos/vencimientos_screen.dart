@@ -17,41 +17,57 @@ class VencimientosScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Vencimientos',
-            style: GoogleFonts.archivo(fontWeight: FontWeight.w700)),
+        title: Text('Vencimientos próximos',
+            style: GoogleFonts.archivo(fontWeight: FontWeight.w800)),
+        actions: [
+          vencAsync.when(
+            data: (list) => list.isEmpty
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? OlympoColors.darkWarnSoft
+                              : OlympoColors.lightWarnSoft,
+                          borderRadius:
+                              BorderRadius.circular(OlympoRadius.chip),
+                          border: Border.all(
+                              color: isDark
+                                  ? OlympoColors.darkWarn
+                                  : OlympoColors.lightWarn),
+                        ),
+                        child: Text(
+                          '${list.length}',
+                          style: GoogleFonts.jetBrainsMono(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
+                              color: isDark
+                                  ? OlympoColors.darkWarnText
+                                  : OlympoColors.lightWarnText),
+                        ),
+                      ),
+                    ),
+                  ),
+            loading: () => const SizedBox.shrink(),
+            error: (_, _) => const SizedBox.shrink(),
+          ),
+        ],
       ),
       body: vencAsync.when(
         data: (list) {
           if (list.isEmpty) return _EmptyState(isDark: isDark);
-          return ListView(
+          return ListView.builder(
             padding: const EdgeInsets.all(16),
-            children: [
-              // ── Header count ──────────────────────────────────────────────
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Text('Próximos vencimientos',
-                        style: GoogleFonts.hankenGrotesk(
-                            fontSize: 15, fontWeight: FontWeight.w700)),
-                    Text('${list.length} suscripción${list.length != 1 ? 'es' : ''}',
-                        style: GoogleFonts.jetBrainsMono(
-                            fontSize: 13,
-                            color: isDark
-                                ? OlympoColors.darkTextDim
-                                : OlympoColors.lightTextDim)),
-                  ],
-                ),
-              ),
-              ...list.map((v) => _VencimientoCard(
-                    v: v,
-                    isDark: isDark,
-                    onWhatsApp: () => _openWhatsApp(context, v),
-                  )),
-            ],
+            itemCount: list.length,
+            itemBuilder: (_, i) => _VencimientoCard(
+              v: list[i],
+              isDark: isDark,
+              onWhatsApp: () => _openWhatsApp(context, list[i]),
+            ),
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -110,7 +126,7 @@ class _VencimientoCard extends StatelessWidget {
     final indicatorText = urgente ? badText : warnText;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: cs.surface,
@@ -125,7 +141,7 @@ class _VencimientoCard extends StatelessWidget {
             height: 46,
             decoration: BoxDecoration(
               color: indicatorBg,
-              borderRadius: BorderRadius.circular(11),
+              borderRadius: BorderRadius.circular(OlympoRadius.input),
               border: Border.all(color: indicatorBorder),
             ),
             child: Column(
@@ -151,27 +167,18 @@ class _VencimientoCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Flexible(
-                      child: Text(v.nombreCompleto,
-                          style: GoogleFonts.hankenGrotesk(
-                              fontSize: 15, fontWeight: FontWeight.w700),
-                          overflow: TextOverflow.ellipsis),
-                    ),
-                    const SizedBox(width: 8),
-                    Text('#${v.numeroMembresia}',
-                        style: GoogleFonts.jetBrainsMono(
-                            fontSize: 12, color: muteColor)),
-                  ],
-                ),
+                Text(v.nombreCompleto,
+                    style: GoogleFonts.hankenGrotesk(
+                        fontSize: 15, fontWeight: FontWeight.w600),
+                    overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 2),
                 Text(
-                    '${v.plan} · Vence ${formatDateOnly(v.fechaFin.toIso8601String())}',
+                    '${v.plan} · Vence: ${formatDateOnly(v.fechaFin.toIso8601String())}',
                     style: GoogleFonts.hankenGrotesk(
-                        fontSize: 13, color: dimColor)),
+                        fontSize: 12.5, color: dimColor)),
+                Text(v.cedula,
+                    style: GoogleFonts.jetBrainsMono(
+                        fontSize: 11.5, color: muteColor)),
               ],
             ),
           ),
@@ -179,18 +186,19 @@ class _VencimientoCard extends StatelessWidget {
           // ── WhatsApp button ───────────────────────────────────────────
           Material(
             color: const Color(0x2225D366),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(OlympoRadius.input),
             child: InkWell(
               onTap: onWhatsApp,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(OlympoRadius.input),
               child: Container(
-                padding: const EdgeInsets.all(8),
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(OlympoRadius.input),
                   border: Border.all(color: const Color(0x4425D366)),
                 ),
-                child: const Icon(Icons.chat,
-                    size: 20, color: Color(0xFF25D366)),
+                alignment: Alignment.center,
+                child: const Icon(Icons.chat, size: 20, color: Color(0xFF25D366)),
               ),
             ),
           ),
@@ -208,23 +216,29 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final muteColor =
-        isDark ? OlympoColors.darkTextMute : OlympoColors.lightTextMute;
+    final okText =
+        isDark ? OlympoColors.darkOkText : OlympoColors.lightOkText;
+    final dimColor =
+        isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.event_available_outlined, size: 52, color: muteColor),
+            Icon(Icons.event_available_outlined, size: 44, color: okText),
             const SizedBox(height: 14),
-            Text('Sin vencimientos próximos',
+            Text('Todo en orden',
                 style: GoogleFonts.hankenGrotesk(
-                    fontWeight: FontWeight.w600, fontSize: 16)),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    color: Theme.of(context).colorScheme.onSurface)),
             const SizedBox(height: 6),
-            Text('Todas las membresías están al día',
-                style: GoogleFonts.hankenGrotesk(
-                    fontSize: 13, color: muteColor)),
+            Text('No hay membresías por vencer en los próximos días.',
+                textAlign: TextAlign.center,
+                style:
+                    GoogleFonts.hankenGrotesk(fontSize: 14, color: dimColor)),
           ],
         ),
       ),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../models/bloque.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../../core/theme.dart';
+import '../../models/carga_bloque.dart';
 import '../../models/cliente.dart';
 import '../../models/plan.dart';
 import '../../providers/bloques_provider.dart';
@@ -40,7 +42,7 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
   final _refCtrl = TextEditingController();
 
   // Bloque
-  Bloque? _bloqueSel;
+  CargaBloque? _bloqueSel;
 
   bool _loading = false;
   bool _initialized = false;
@@ -56,11 +58,11 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
   Future<void> _cargarParaEdicion(String id) async {
     final results = await Future.wait([
       ref.read(clienteByIdProvider(id).future),
-      ref.read(bloquesProvider.future),
+      ref.read(cargaBloquesProvider.future),
     ]);
     if (!mounted) return;
     final cliente = results[0] as Cliente?;
-    final bloques = results[1] as List<Bloque>;
+    final bloques = results[1] as List<CargaBloque>;
     if (cliente == null) return;
     setState(() {
       _nombreCtrl.text = cliente.nombre;
@@ -166,8 +168,10 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bloques = ref.watch(bloquesProvider);
+    final bloquesAsync = ref.watch(cargaBloquesProvider);
     final planes = ref.watch(planesProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMobile = MediaQuery.sizeOf(context).width < 768;
 
     if (!_esNuevo && !_initialized) {
       return Scaffold(
@@ -183,41 +187,77 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(isMobile ? 16.0 : 24.0),
           children: [
-            _sectionTitle('Datos personales'),
-            _field(_nombreCtrl, 'Nombre', required: true),
-            _field(_apellidoCtrl, 'Apellido', required: true),
+            _sectionTitle('Datos personales', isDark),
+            isMobile
+                ? Column(children: [
+                    _field(_nombreCtrl, 'Nombre', required: true),
+                    _field(_apellidoCtrl, 'Apellido', required: true),
+                  ])
+                : Row(children: [
+                    Expanded(child: _field(_nombreCtrl, 'Nombre', required: true)),
+                    const SizedBox(width: 12),
+                    Expanded(child: _field(_apellidoCtrl, 'Apellido', required: true)),
+                  ]),
             _field(_cedulaCtrl, 'Cédula', required: true),
-            _field(_telefonoCtrl, 'Teléfono', required: true,
-                type: TextInputType.phone),
-            _field(_correoCtrl, 'Correo', required: true,
-                type: TextInputType.emailAddress),
-            _field(_obsCtrl, 'Observaciones (opcional)'),
-            const SizedBox(height: 16),
+            isMobile
+                ? Column(children: [
+                    _field(_telefonoCtrl, 'Teléfono', required: true,
+                        type: TextInputType.phone),
+                    _field(_correoCtrl, 'Correo',
+                        required: _esNuevo, type: TextInputType.emailAddress),
+                  ])
+                : Row(children: [
+                    Expanded(
+                      child: _field(_telefonoCtrl, 'Teléfono', required: true,
+                          type: TextInputType.phone),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _field(_correoCtrl, 'Correo',
+                          required: _esNuevo, type: TextInputType.emailAddress),
+                    ),
+                  ]),
+            _field(_obsCtrl, 'Observaciones (opcional)', maxLines: 2),
+            const SizedBox(height: 8),
 
-            _sectionTitle('Horario asignado'),
-            bloques.when(
-              data: (list) => DropdownButtonFormField<Bloque>(
-                initialValue: _bloqueSel,
-                hint: const Text('Sin bloque'),
-                items: [
-                  const DropdownMenuItem(value: null, child: Text('Sin bloque')),
-                  ...list.map((b) => DropdownMenuItem(
-                        value: b,
-                        child: Text('${b.label} (${b.turno})'),
-                      )),
-                ],
-                onChanged: (v) => setState(() => _bloqueSel = v),
-                decoration: const InputDecoration(labelText: 'Bloque horario'),
-              ),
+            _sectionTitle('Horario asignado', isDark),
+            bloquesAsync.when(
+              data: (list) {
+                final manana = list.where((b) => b.turno == 'mañana').toList();
+                final tardeNoche =
+                    list.where((b) => b.turno == 'tarde_noche').toList();
+                final ordered = [...manana, ...tardeNoche];
+                return DropdownButtonFormField<CargaBloque?>(
+                  initialValue: _bloqueSel,
+                  hint: const Text('Sin bloque'),
+                  items: [
+                    const DropdownMenuItem<CargaBloque?>(
+                        value: null, child: Text('Sin bloque')),
+                    ...ordered.map((b) => DropdownMenuItem<CargaBloque?>(
+                          value: b,
+                          enabled: !b.lleno,
+                          child: Text(
+                            '${b.label} — ${b.turno == 'mañana' ? 'Mañana' : 'Tarde/Noche'} (${b.ocupados}/${b.cupoMax})${b.lleno ? ' ⛔ LLENO' : ''}',
+                            style: TextStyle(
+                                color: b.lleno
+                                    ? Theme.of(context).disabledColor
+                                    : null),
+                          ),
+                        )),
+                  ],
+                  onChanged: (v) => setState(() => _bloqueSel = v),
+                  decoration: const InputDecoration(labelText: 'Bloque horario'),
+                );
+              },
               loading: () => const LinearProgressIndicator(),
               error: (e, _) => Text('Error cargando bloques: $e'),
             ),
+            const SizedBox(height: 16),
 
             if (_esNuevo) ...[
-              const SizedBox(height: 16),
-              _sectionTitle('Plan y primer pago'),
+              _sectionTitle('Plan y primer pago', isDark),
               planes.when(
                 data: (list) => DropdownButtonFormField<Plan>(
                   initialValue: _planSel,
@@ -235,62 +275,102 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
                 loading: () => const LinearProgressIndicator(),
                 error: (e, _) => Text('Error cargando planes: $e'),
               ),
+              const SizedBox(height: 12),
               _field(_montoCtrl, 'Monto total del plan (USD)',
                   required: true, type: TextInputType.number),
 
+              const SizedBox(height: 4),
+              // Moneda toggle
+              Row(
+                children: [
+                  for (final m in ['USD', 'VES']) ...[
+                    _MonedaToggle(
+                      label: m == 'VES' ? 'Bs' : m,
+                      selected: _moneda == m,
+                      onTap: () => setState(() => _moneda = m),
+                      isDark: isDark,
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                ],
+              ),
               const SizedBox(height: 12),
-              Text('Pago inicial',
-                  style: Theme.of(context).textTheme.titleSmall),
-              const SizedBox(height: 8),
-              SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'USD', label: Text('USD')),
-                  ButtonSegment(value: 'VES', label: Text('Bs')),
-                ],
-                selected: {_moneda},
-                onSelectionChanged: (s) =>
-                    setState(() => _moneda = s.first),
-              ),
-              const SizedBox(height: 8),
-              _field(
-                _pagoCtrl,
-                'Monto pagado',
-                required: true,
-                type: TextInputType.number,
-                extraValidator: (v) {
-                  final n = double.tryParse(v?.trim() ?? '');
-                  if (n == null || n <= 0) return 'Debe ser mayor que cero';
-                  return null;
-                },
-              ),
-              if (_moneda == 'VES')
-                _field(_tasaCtrl, 'Tasa de cambio (Bs/USD)',
-                    required: true, type: TextInputType.number),
 
-              DropdownButtonFormField<String>(
-                initialValue: _metodo,
-                items: const [
-                  DropdownMenuItem(value: 'efectivo', child: Text('Efectivo')),
-                  DropdownMenuItem(value: 'transferencia', child: Text('Transferencia')),
-                  DropdownMenuItem(value: 'pago_movil', child: Text('Pago móvil')),
-                  DropdownMenuItem(value: 'otro', child: Text('Otro')),
-                ],
-                onChanged: (v) => setState(() => _metodo = v!),
-                decoration: const InputDecoration(labelText: 'Método de pago'),
-              ),
-              _field(_refCtrl, 'Referencia (opcional)'),
+              isMobile
+                  ? Column(children: [
+                      _field(_pagoCtrl,
+                          'Monto pagado (${_moneda == 'VES' ? 'Bs' : 'USD'})',
+                          required: true, type: TextInputType.number,
+                          extraValidator: (v) {
+                        final n = double.tryParse(v?.trim() ?? '');
+                        if (n == null || n <= 0) return 'Debe ser mayor que cero';
+                        return null;
+                      }),
+                      if (_moneda == 'VES')
+                        _field(_tasaCtrl, 'Tasa de cambio (Bs/USD)',
+                            required: true, type: TextInputType.number),
+                    ])
+                  : Row(children: [
+                      Expanded(
+                        child: _field(_pagoCtrl,
+                            'Monto pagado (${_moneda == 'VES' ? 'Bs' : 'USD'})',
+                            required: true, type: TextInputType.number,
+                            extraValidator: (v) {
+                          final n = double.tryParse(v?.trim() ?? '');
+                          if (n == null || n <= 0) return 'Debe ser mayor que cero';
+                          return null;
+                        }),
+                      ),
+                      if (_moneda == 'VES') ...[
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _field(_tasaCtrl, 'Tasa de cambio (Bs/USD)',
+                              required: true, type: TextInputType.number),
+                        ),
+                      ],
+                    ]),
+
+              isMobile
+                  ? Column(children: [
+                      _metodoPagoDropdown(),
+                      _field(_refCtrl, 'Referencia (opcional)'),
+                    ])
+                  : Row(children: [
+                      Expanded(child: _metodoPagoDropdown()),
+                      const SizedBox(width: 12),
+                      Expanded(child: _field(_refCtrl, 'Referencia (opcional)')),
+                    ]),
             ],
 
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Text(_error!, style: const TextStyle(color: Colors.red)),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? OlympoColors.darkBadSoft
+                      : OlympoColors.lightBadSoft,
+                  borderRadius: BorderRadius.circular(OlympoRadius.input),
+                ),
+                child: Text(
+                  _error!,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: isDark
+                        ? OlympoColors.darkBadText
+                        : OlympoColors.lightBadText,
+                  ),
+                ),
+              ),
             ],
             const SizedBox(height: 24),
             FilledButton(
               onPressed: _loading ? null : _guardar,
               child: _loading
                   ? const SizedBox(
-                      height: 20, width: 20,
+                      height: 20,
+                      width: 20,
                       child: CircularProgressIndicator(
                           strokeWidth: 2, color: Colors.white))
                   : Text(_esNuevo ? 'Registrar cliente' : 'Guardar cambios'),
@@ -301,13 +381,18 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
     );
   }
 
-  Widget _sectionTitle(String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(text,
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.bold)),
+  Widget _sectionTitle(String text, bool isDark) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(
+          text.toUpperCase(),
+          style: GoogleFonts.hankenGrotesk(
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              letterSpacing: .06,
+              color: isDark
+                  ? OlympoColors.darkTextDim
+                  : OlympoColors.lightTextDim),
+        ),
       );
 
   Widget _field(
@@ -315,6 +400,7 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
     String label, {
     bool required = false,
     TextInputType type = TextInputType.text,
+    int maxLines = 1,
     String? Function(String?)? extraValidator,
   }) =>
       Padding(
@@ -322,6 +408,7 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
         child: TextFormField(
           controller: ctrl,
           keyboardType: type,
+          maxLines: maxLines,
           decoration: InputDecoration(labelText: label),
           validator: (v) {
             if (required && (v == null || v.trim().isEmpty)) {
@@ -331,4 +418,65 @@ class _ClienteFormScreenState extends ConsumerState<ClienteFormScreen> {
           },
         ),
       );
+
+  Widget _metodoPagoDropdown() => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: DropdownButtonFormField<String>(
+          initialValue: _metodo,
+          items: const [
+            DropdownMenuItem(value: 'efectivo', child: Text('Efectivo')),
+            DropdownMenuItem(
+                value: 'transferencia', child: Text('Transferencia')),
+            DropdownMenuItem(value: 'pago_movil', child: Text('Pago móvil')),
+            DropdownMenuItem(value: 'otro', child: Text('Otro')),
+          ],
+          onChanged: (v) => setState(() => _metodo = v!),
+          decoration: const InputDecoration(labelText: 'Método de pago'),
+        ),
+      );
+}
+
+// ── Moneda toggle button ──────────────────────────────────────────────────────
+
+class _MonedaToggle extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final bool isDark;
+  final VoidCallback onTap;
+  const _MonedaToggle(
+      {required this.label,
+      required this.selected,
+      required this.isDark,
+      required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final accentSoft =
+        isDark ? OlympoColors.darkAccentSoft : OlympoColors.lightAccentSoft;
+    final accentText =
+        isDark ? OlympoColors.darkAccentText : OlympoColors.lightAccentText;
+    final border = isDark ? OlympoColors.darkBorder : OlympoColors.lightBorder;
+    final dimColor =
+        isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? accentSoft : Colors.transparent,
+          borderRadius: BorderRadius.circular(OlympoRadius.button),
+          border: Border.all(
+              color: selected ? OlympoColors.accent : border),
+        ),
+        child: Text(
+          label,
+          style: GoogleFonts.jetBrainsMono(
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              color: selected ? accentText : dimColor),
+        ),
+      ),
+    );
+  }
 }

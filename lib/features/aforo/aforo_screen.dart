@@ -39,13 +39,19 @@ class AforoScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(16),
             children: [
               if (manana.isNotEmpty) ...[
-                _TurnoHeader(label: 'Mañana', isDark: isDark),
+                _TurnoHeader(
+                    label: 'Mañana',
+                    icon: Icons.wb_sunny_outlined,
+                    isDark: isDark),
                 const SizedBox(height: 10),
                 _BloqueGrid(bloques: manana, isDark: isDark),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
               ],
               if (tardeNoche.isNotEmpty) ...[
-                _TurnoHeader(label: 'Tarde–Noche', isDark: isDark),
+                _TurnoHeader(
+                    label: 'Tarde / Noche',
+                    icon: Icons.nightlight_round,
+                    isDark: isDark),
                 const SizedBox(height: 10),
                 _BloqueGrid(bloques: tardeNoche, isDark: isDark),
               ],
@@ -63,19 +69,29 @@ class AforoScreen extends ConsumerWidget {
 
 class _TurnoHeader extends StatelessWidget {
   final String label;
+  final IconData icon;
   final bool isDark;
-  const _TurnoHeader({required this.label, required this.isDark});
+  const _TurnoHeader(
+      {required this.label, required this.icon, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
     final dimColor =
         isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
-    return Text(label,
-        style: GoogleFonts.hankenGrotesk(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            letterSpacing: .08,
-            color: dimColor));
+    return Row(
+      children: [
+        Icon(icon, size: 18, color: dimColor),
+        const SizedBox(width: 8),
+        Text(
+          label.toUpperCase(),
+          style: GoogleFonts.hankenGrotesk(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              letterSpacing: .06,
+              color: dimColor),
+        ),
+      ],
+    );
   }
 }
 
@@ -160,7 +176,7 @@ class _BloqueCard extends StatelessWidget {
                 child: Text(_horaLabel(b.label),
                     style: GoogleFonts.archivo(
                         fontWeight: FontWeight.w800,
-                        fontSize: 18,
+                        fontSize: 20,
                         color: cs.onSurface)),
               ),
               if (b.lleno)
@@ -169,11 +185,11 @@ class _BloqueCard extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: badSoft,
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(OlympoRadius.tag),
                     border: Border.all(
-                        color: (isDark
+                        color: isDark
                             ? OlympoColors.darkBad
-                            : OlympoColors.lightBad)),
+                            : OlympoColors.lightBad),
                   ),
                   child: Text('LLENO',
                       style: GoogleFonts.jetBrainsMono(
@@ -186,10 +202,10 @@ class _BloqueCard extends StatelessWidget {
           const SizedBox(height: 10),
           // ── Progress bar ──────────────────────────────────────────────
           ClipRRect(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(OlympoRadius.chip),
             child: LinearProgressIndicator(
               value: pct,
-              minHeight: 5,
+              minHeight: 6,
               backgroundColor: bgColor,
               valueColor: AlwaysStoppedAnimation<Color>(barColor),
             ),
@@ -200,14 +216,8 @@ class _BloqueCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _Stat(label: 'Ocup.', value: '${b.ocupados}', color: barColor),
-              _Stat(
-                  label: 'Disp.',
-                  value: '${b.disponibles}',
-                  color: dimColor),
-              _Stat(
-                  label: 'Cupo',
-                  value: '${b.cupoMax}',
-                  color: muteColor),
+              _Stat(label: 'Disp.', value: '${b.disponibles}', color: dimColor),
+              _Stat(label: 'Cupo', value: '${b.cupoMax}', color: muteColor),
             ],
           ),
         ],
@@ -228,10 +238,10 @@ class _Stat extends StatelessWidget {
       children: [
         Text(value,
             style: GoogleFonts.jetBrainsMono(
-                fontSize: 14, fontWeight: FontWeight.w700, color: color)),
+                fontSize: 20, fontWeight: FontWeight.w700, color: color)),
         Text(label,
             style: GoogleFonts.hankenGrotesk(
-                fontSize: 10,
+                fontSize: 11,
                 color: Theme.of(context).colorScheme.onSurfaceVariant)),
       ],
     );

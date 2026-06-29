@@ -15,7 +15,7 @@ class ClientesRepository {
     final rows = await supabase
         .from('v_cliente_estatus')
         .select()
-        .or('cedula.ilike.%$query%,numero_membresia.eq.${int.tryParse(query) ?? -1}')
+        .or('cedula.ilike.%$query%,numero_membresia.eq.${int.tryParse(query) ?? -1},nombre.ilike.%$query%,apellido.ilike.%$query%')
         .order('numero_membresia');
     return rows.map(ClienteEstatus.fromMap).toList();
   }

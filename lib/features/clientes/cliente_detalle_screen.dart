@@ -29,7 +29,7 @@ class ClienteDetalleScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.edit),
+            icon: const Icon(Icons.edit_outlined),
             tooltip: 'Editar datos',
             onPressed: () => context.go('/clientes/$clienteId/editar'),
           ),
@@ -63,120 +63,170 @@ class _DetalleBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cs = Theme.of(context).colorScheme;
+    final isMobile = MediaQuery.sizeOf(context).width < 768;
+    final padding = isMobile ? 16.0 : 24.0;
+
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(padding),
       children: [
-        // Tarjeta de estatus
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('N° ${estatus.numeroMembresia}  ·  CI: ${estatus.cedula}',
+        // ── Tarjeta identidad ──────────────────────────────────────────────
+        _Card(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'N° ${estatus.numeroMembresia} · CI: ${estatus.cedula}',
                           style: GoogleFonts.jetBrainsMono(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: Theme.of(context).textTheme.bodySmall?.color)),
+                              color: isDark
+                                  ? OlympoColors.darkTextDim
+                                  : OlympoColors.lightTextDim),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(estatus.nombreCompleto,
+                            style: GoogleFonts.hankenGrotesk(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                color: cs.onSurface)),
+                        const SizedBox(height: 2),
+                        Text(estatus.telefono,
+                            style: GoogleFonts.hankenGrotesk(
+                                fontSize: 14,
+                                color: isDark
+                                    ? OlympoColors.darkTextDim
+                                    : OlympoColors.lightTextDim)),
+                      ],
                     ),
-                    _EstatusBadge(estatus.estatus),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(estatus.nombreCompleto,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge
-                        ?.copyWith(fontWeight: FontWeight.bold)),
-                Text(estatus.telefono),
-                if (estatus.observaciones != null && estatus.observaciones!.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Row(children: [
-                    const Icon(Icons.info_outline, size: 16, color: Colors.amber),
-                    const SizedBox(width: 4),
-                    Expanded(child: Text(estatus.observaciones!,
-                        style: const TextStyle(fontStyle: FontStyle.italic))),
-                  ]),
+                  ),
+                  const SizedBox(width: 10),
+                  _EstatusBadge(estatus.estatus),
                 ],
+              ),
+              if (estatus.observaciones != null &&
+                  estatus.observaciones!.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? OlympoColors.darkWarnSoft
+                        : OlympoColors.lightWarnSoft,
+                    borderRadius:
+                        BorderRadius.circular(OlympoRadius.input),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.info_outline,
+                          size: 16,
+                          color: isDark
+                              ? OlympoColors.darkWarnText
+                              : OlympoColors.lightWarnText),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          estatus.observaciones!,
+                          style: GoogleFonts.hankenGrotesk(
+                              fontSize: 13.5,
+                              color: isDark
+                                  ? OlympoColors.darkWarnText
+                                  : OlympoColors.lightWarnText),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        // ── Suscripción activa ─────────────────────────────────────────────
+        if (estatus.suscripcionId != null) ...[
+          _Card(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SectionTitle('Suscripción activa', isDark: isDark),
+                const SizedBox(height: 6),
+                _InfoRow('Plan', estatus.plan ?? '—', isDark: isDark),
+                _InfoRow('Inicio', formatDate(estatus.fechaInicio), isDark: isDark),
+                _InfoRow('Vence', formatDate(estatus.fechaFin), isDark: isDark),
+                if (estatus.diasRestantes != null)
+                  _InfoRow(
+                    'Días restantes',
+                    '${estatus.diasRestantes} día${estatus.diasRestantes != 1 ? 's' : ''}',
+                    isDark: isDark,
+                    highlight: estatus.diasRestantes! <= 3 ? 'warn' : null,
+                  ),
+                const SizedBox(height: 12),
+                // Barra de pago
+                _PaymentBar(
+                    pagado: estatus.pagadoUsd, total: estatus.montoTotalUsd),
+                Divider(color: cs.outline, height: 20),
+                _InfoRow('Total', formatUsd(estatus.montoTotalUsd),
+                    isDark: isDark, mono: true),
+                _InfoRow('Pagado', formatUsd(estatus.pagadoUsd),
+                    isDark: isDark, mono: true, highlight: 'ok'),
+                _InfoRow(
+                    'Saldo pendiente', formatUsd(estatus.saldoUsd),
+                    isDark: isDark,
+                    mono: true,
+                    highlight: estatus.saldoUsd > 0 ? 'bad' : 'ok'),
               ],
             ),
           ),
-        ),
-        const SizedBox(height: 12),
+          const SizedBox(height: 14),
+        ],
 
-        // Suscripción activa
-        if (estatus.suscripcionId != null)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Suscripción activa',
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
-                          ?.copyWith(fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 8),
-                  _infoRow(context, 'Plan', estatus.plan ?? '—'),
-                  _infoRow(context, 'Inicio', formatDate(estatus.fechaInicio)),
-                  _infoRow(context, 'Vence', formatDate(estatus.fechaFin)),
-                  if (estatus.diasRestantes != null)
-                    _infoRow(context, 'Días restantes', '${estatus.diasRestantes}'),
-                  const Divider(),
-                  _PaymentBar(
-                    pagado: estatus.pagadoUsd,
-                    total: estatus.montoTotalUsd,
-                  ),
-                  _infoRow(context, 'Total', formatUsd(estatus.montoTotalUsd), mono: true),
-                  _infoRow(context, 'Pagado', formatUsd(estatus.pagadoUsd),
-                      color: Colors.green, mono: true),
-                  _infoRow(context, 'Saldo pendiente', formatUsd(estatus.saldoUsd),
-                      color: estatus.saldoUsd > 0 ? Colors.red : Colors.green, mono: true),
-                ],
-              ),
-            ),
-          ),
-
-        const SizedBox(height: 12),
-
-        // Botones de acción
+        // ── Acciones ───────────────────────────────────────────────────────
         Row(
           children: [
             Expanded(
               child: FilledButton.icon(
-                icon: const Icon(Icons.refresh),
+                icon: const Icon(Icons.refresh, size: 17),
                 label: const Text('Renovar'),
                 onPressed: () => _renovar(context, ref),
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 10),
             Expanded(
               child: OutlinedButton.icon(
-                icon: const Icon(Icons.payments_outlined),
+                icon: const Icon(Icons.payments_outlined, size: 17),
                 label: const Text('Abonar'),
                 onPressed: () => _abonar(context, ref),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 20),
 
-        // Historial de pagos
-        Text('Historial de pagos',
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.bold)),
+        // ── Historial de pagos ─────────────────────────────────────────────
+        _SectionTitle('Historial de pagos', isDark: isDark),
         const SizedBox(height: 8),
         pagosAsync.when(
           data: (pagos) => pagos.isEmpty
-              ? const Text('Sin pagos registrados')
+              ? Text('Sin pagos registrados',
+                  style: GoogleFonts.hankenGrotesk(
+                      fontSize: 14,
+                      color: isDark
+                          ? OlympoColors.darkTextDim
+                          : OlympoColors.lightTextDim))
               : Column(
-                  children: pagos.map((p) => _PagoTile(p)).toList(),
+                  children:
+                      pagos.map((p) => _PagoRow(pago: p, isDark: isDark)).toList(),
                 ),
           loading: () => const LinearProgressIndicator(),
           error: (e, _) => Text('Error: $e'),
@@ -184,25 +234,6 @@ class _DetalleBody extends ConsumerWidget {
       ],
     );
   }
-
-  Widget _infoRow(BuildContext context, String label, String value,
-          {Color? color, bool mono = false}) =>
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label,
-                style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant)),
-            Text(value,
-                style: mono
-                    ? GoogleFonts.jetBrainsMono(
-                        fontWeight: FontWeight.w700, color: color)
-                    : TextStyle(fontWeight: FontWeight.w600, color: color)),
-          ],
-        ),
-      );
 
   Future<void> _renovar(BuildContext context, WidgetRef ref) async {
     final result = await showDialog<bool>(
@@ -236,6 +267,98 @@ class _DetalleBody extends ConsumerWidget {
   }
 }
 
+// ── Widgets internos ──────────────────────────────────────────────────────────
+
+class _Card extends StatelessWidget {
+  final Widget child;
+  const _Card({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(OlympoRadius.card),
+        border: Border.all(color: cs.outline),
+      ),
+      child: child,
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  final String text;
+  final bool isDark;
+  const _SectionTitle(this.text, {required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text.toUpperCase(),
+      style: GoogleFonts.hankenGrotesk(
+          fontWeight: FontWeight.w700,
+          fontSize: 13,
+          letterSpacing: .06,
+          color: isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim),
+    );
+  }
+}
+
+class _InfoRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final bool isDark;
+  final bool mono;
+  final String? highlight; // 'ok' | 'warn' | 'bad'
+
+  const _InfoRow(this.label, this.value,
+      {required this.isDark, this.mono = false, this.highlight});
+
+  @override
+  Widget build(BuildContext context) {
+    final dimColor =
+        isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
+
+    Color valueColor;
+    if (highlight == 'ok') {
+      valueColor = isDark ? OlympoColors.darkOkText : OlympoColors.lightOkText;
+    } else if (highlight == 'warn') {
+      valueColor =
+          isDark ? OlympoColors.darkWarnText : OlympoColors.lightWarnText;
+    } else if (highlight == 'bad') {
+      valueColor =
+          isDark ? OlympoColors.darkBadText : OlympoColors.lightBadText;
+    } else {
+      valueColor = Theme.of(context).colorScheme.onSurface;
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label,
+              style: GoogleFonts.hankenGrotesk(
+                  fontSize: 13.5, color: dimColor)),
+          mono
+              ? Text(value,
+                  style: GoogleFonts.jetBrainsMono(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: valueColor))
+              : Text(value,
+                  style: GoogleFonts.hankenGrotesk(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: valueColor)),
+        ],
+      ),
+    );
+  }
+}
+
 class _EstatusBadge extends StatelessWidget {
   final String estatus;
   const _EstatusBadge(this.estatus);
@@ -258,9 +381,10 @@ class _EstatusBadge extends StatelessWidget {
         border: Border.all(color: OlympoStatus.color(estatus, dark: dark)),
       ),
       child: Text(label,
-          style: TextStyle(
+          style: GoogleFonts.hankenGrotesk(
               color: OlympoStatus.color(estatus, dark: dark),
-              fontWeight: FontWeight.bold)),
+              fontWeight: FontWeight.w700,
+              fontSize: 12)),
     );
   }
 }
@@ -285,68 +409,96 @@ class _PaymentBar extends StatelessWidget {
     final dimColor =
         isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('PAGO',
-                  style: GoogleFonts.hankenGrotesk(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: .05,
-                      color: dimColor)),
-              Text('${(pct * 100).round()}%',
-                  style: GoogleFonts.jetBrainsMono(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: dimColor)),
-            ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('PAGO',
+                style: GoogleFonts.hankenGrotesk(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: .04,
+                    color: dimColor)),
+            Text('${(pct * 100).round()}%',
+                style: GoogleFonts.jetBrainsMono(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: dimColor)),
+          ],
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(OlympoRadius.chip),
+          child: LinearProgressIndicator(
+            value: pct,
+            minHeight: 7,
+            backgroundColor: bgColor,
+            valueColor: AlwaysStoppedAnimation<Color>(barColor),
           ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: pct,
-              minHeight: 7,
-              backgroundColor: bgColor,
-              valueColor: AlwaysStoppedAnimation<Color>(barColor),
+        ),
+      ],
+    );
+  }
+}
+
+class _PagoRow extends StatelessWidget {
+  final Pago pago;
+  final bool isDark;
+  const _PagoRow({required this.pago, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final dimColor =
+        isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
+    final okText =
+        isDark ? OlympoColors.darkOkText : OlympoColors.lightOkText;
+
+    final amount = pago.moneda == 'USD'
+        ? formatUsd(pago.monto)
+        : '${formatVes(pago.monto)} → ${formatUsd(pago.montoUsd)}';
+    final metodo = _metodoLabel(pago.metodo);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(OlympoRadius.input),
+        border: Border.all(color: cs.outline),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.receipt_long_outlined, size: 18, color: okText),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(amount,
+                    style: GoogleFonts.jetBrainsMono(
+                        fontSize: 14, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 2),
+                Text(
+                  '${formatDate(pago.fechaPago)} · $metodo'
+                  '${pago.referencia != null ? ' · ${pago.referencia}' : ''}',
+                  style:
+                      GoogleFonts.hankenGrotesk(fontSize: 12, color: dimColor),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
         ],
       ),
     );
   }
 }
 
-class _PagoTile extends StatelessWidget {
-  final Pago pago;
-  const _PagoTile(this.pago);
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 6),
-      child: ListTile(
-        dense: true,
-        leading: Icon(
-          pago.moneda == 'USD' ? Icons.attach_money : Icons.currency_exchange,
-          color: Colors.green,
-        ),
-        title: Text(
-          pago.moneda == 'USD'
-              ? formatUsd(pago.monto)
-              : '${formatVes(pago.monto)} (${formatUsd(pago.montoUsd)})',
-          style: GoogleFonts.jetBrainsMono(fontWeight: FontWeight.w700),
-        ),
-        subtitle: Text(
-            '${formatDate(pago.fechaPago)} · ${pago.metodo}'
-            '${pago.referencia != null ? ' · Ref: ${pago.referencia}' : ''}'),
-      ),
-    );
-  }
-}
+String _metodoLabel(String metodo) => switch (metodo) {
+      'efectivo' => 'Efectivo',
+      'transferencia' => 'Transferencia',
+      'pago_movil' => 'Pago móvil',
+      _ => 'Otro',
+    };

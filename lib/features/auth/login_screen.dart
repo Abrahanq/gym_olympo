@@ -262,15 +262,16 @@ class _FormPanel extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Iniciar sesión',
+                Text('Bienvenido',
                     style: GoogleFonts.archivo(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 28,
+                        letterSpacing: -.01,
                         color: cs.onSurface)),
                 const SizedBox(height: 6),
-                Text('Accede a tu panel de administración',
+                Text('Ingresa con tu cuenta de administrador.',
                     style: GoogleFonts.hankenGrotesk(
-                        fontSize: 14, color: cs.onSurfaceVariant)),
+                        fontSize: 15, color: cs.onSurfaceVariant)),
                 const SizedBox(height: 28),
                 _LoginForm(
                   formKey: formKey,
