@@ -95,7 +95,7 @@ class DashboardScreen extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.go('/clientes/nuevo'),
+        onPressed: () => context.push('/clientes/nuevo'),
         backgroundColor: OlympoColors.accent,
         foregroundColor: isDark ? OlympoColors.accentInkD : OlympoColors.accentInkL,
         shape: const CircleBorder(),
@@ -426,7 +426,7 @@ class _MemberRow extends StatelessWidget {
         subtitleParts.isNotEmpty ? subtitleParts.join(' · ') : 'Sin plan';
 
     return GestureDetector(
-      onTap: () => context.go('/clientes/${c.clienteId}'),
+      onTap: () => context.push('/clientes/${c.clienteId}'),
       child: Container(
         margin: const EdgeInsets.only(bottom: 5),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),

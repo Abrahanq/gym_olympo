@@ -58,13 +58,19 @@ class AppShell extends ConsumerWidget {
     }
 
     if (isMobile) {
-      return Scaffold(
-        body: child,
-        bottomNavigationBar: _BottomNav(
-          location: location,
-          vencCount: vencCount,
-          isDark: isDark,
-          onTap: go,
+      return PopScope(
+        canPop: location == '/dashboard',
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) go('/dashboard');
+        },
+        child: Scaffold(
+          body: child,
+          bottomNavigationBar: _BottomNav(
+            location: location,
+            vencCount: vencCount,
+            isDark: isDark,
+            onTap: go,
+          ),
         ),
       );
     }

@@ -31,7 +31,7 @@ class ClienteDetalleScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.edit_outlined),
             tooltip: 'Editar datos',
-            onPressed: () => context.go('/clientes/$clienteId/editar'),
+            onPressed: () => context.push('/clientes/$clienteId/editar'),
           ),
         ],
       ),
