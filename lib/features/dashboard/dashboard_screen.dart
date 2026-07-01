@@ -33,21 +33,12 @@ class DashboardScreen extends ConsumerWidget {
         automaticallyImplyLeading: false,
         title: Row(
           children: [
-            Container(
+            Image.asset(
+              isDark
+                  ? 'assets/images/olympo_logo.png'
+                  : 'assets/images/olympo_logo_black.png',
               width: 34,
               height: 34,
-              decoration: BoxDecoration(
-                color: OlympoColors.accent,
-                borderRadius: BorderRadius.circular(9),
-              ),
-              alignment: Alignment.center,
-              child: Text('Ω',
-                  style: GoogleFonts.archivo(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 18,
-                      color: isDark
-                          ? OlympoColors.accentInkD
-                          : OlympoColors.accentInkL)),
             ),
             const SizedBox(width: 10),
             Column(
