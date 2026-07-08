@@ -1,11 +1,11 @@
 {
-    "name": "gym_olympo",
-    "short_name": "gym_olympo",
+    "name": "GYM OLYMPO",
+    "short_name": "Olympo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0C0D0F",
+    "theme_color": "#0C0D0F",
+    "description": "GYM OLYMPO — Sistema de gestión de gimnasio",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
