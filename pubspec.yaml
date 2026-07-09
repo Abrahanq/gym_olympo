@@ -2,7 +2,7 @@ name: gym_olympo
 description: "GYM OLYMPO — Sistema de gestión de gimnasio."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.3+4
 
 environment:
   sdk: ^3.11.1

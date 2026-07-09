@@ -1,4 +1,4 @@
-package com.gymolympo.gym_olympo
+package com.abrahanq.gym_olympo
 
 import io.flutter.embedding.android.FlutterActivity
 
