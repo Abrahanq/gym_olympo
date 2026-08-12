@@ -7,6 +7,7 @@ DART_DEFINES := --dart-define=SUPABASE_URL=$(SUPABASE_URL) --dart-define=SUPABAS
 help:
 	@echo "Targets disponibles:"
 	@echo "  run           - Ejecutar app en dispositivo/emulador"
+	@echo "  run-v         - Ejecutar app en dispositivo/emulador en modo verbose"
 	@echo "  run-profile   - Ejecutar en modo profile"
 	@echo "  build-aab     - Build AAB para Play Store"
 	@echo "  build-apk     - Build APK release"
