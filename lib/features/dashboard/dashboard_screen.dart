@@ -18,6 +18,7 @@ class DashboardScreen extends ConsumerWidget {
     final vencimientos = ref.watch(vencimientosProvider);
     final ingresosSemana = ref.watch(ingresosSemanaProvider);
     final query = ref.watch(searchQueryProvider);
+    final planFilter = ref.watch(planFilterProvider);
     final isMobile = MediaQuery.sizeOf(context).width < 768;
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
 
@@ -27,6 +28,15 @@ class DashboardScreen extends ConsumerWidget {
         allClientes.fold<double>(0, (s, c) => s + (c.saldoUsd > 0.01 ? c.saldoUsd : 0));
     final porVencer = vencimientos.valueOrNull?.length ?? 0;
     final ingresosW = ingresosSemana.valueOrNull ?? 0.0;
+
+    List<ClienteEstatus> applyFilter(List<ClienteEstatus> list) =>
+        switch (planFilter) {
+          PlanFilter.todos => list,
+          PlanFilter.mensual =>
+              list.where((c) => c.tipoDuracion == 'mensual').toList(),
+          PlanFilter.semanal =>
+              list.where((c) => c.tipoDuracion == 'semanal_fija').toList(),
+        };
 
     return Scaffold(
       appBar: AppBar(
@@ -63,6 +73,7 @@ class DashboardScreen extends ConsumerWidget {
           ],
         ),
         actions: [
+          _FilterMenuButton(isDark: isDark),
           if (isMobile) ...[
             _HeaderIconBtn(
               icon: isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
@@ -125,51 +136,73 @@ class DashboardScreen extends ConsumerWidget {
                   ref.read(searchQueryProvider.notifier).state = v,
             ),
           ),
-          // ── KPI cards ──────────────────────────────────────────────────────
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-            child: _KpiGrid(
-              activos: activos,
-              porVencer: porVencer,
-              porCobrarMonto: porCobrarMonto,
-              ingresosSemana: ingresosW,
-              isDark: isDark,
-              isMobile: isMobile,
-            ),
-          ),
-          // ── Section header ─────────────────────────────────────────────────
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
-            child: clientes.whenData((list) {
-              final total = allClientes.where((c) => c.activo).length;
-              return Text(
-                'DIRECTORIO · $total MIEMBROS',
-                style: GoogleFonts.hankenGrotesk(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: .08,
-                    color: isDark
-                        ? OlympoColors.darkTextMute
-                        : OlympoColors.lightTextMute),
-              );
-            }).valueOrNull ??
-                const SizedBox.shrink(),
-          ),
-          // ── Member list ────────────────────────────────────────────────────
+          // ── Scrollable: KPIs + section header + member list ──────────────────
           Expanded(
-            child: clientes.when(
-              data: (list) => list.isEmpty
-                  ? _EmptyState(hasQuery: query.isNotEmpty)
-                  : ListView.builder(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 4),
-                      itemCount: list.length,
-                      itemBuilder: (_, i) =>
-                          _MemberRow(c: list[i], isMobile: isMobile),
+            child: CustomScrollView(
+              slivers: [
+                // KPIs → se van al scrollear
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                    child: _KpiGrid(
+                      activos: activos,
+                      porVencer: porVencer,
+                      porCobrarMonto: porCobrarMonto,
+                      ingresosSemana: ingresosW,
+                      isDark: isDark,
+                      isMobile: isMobile,
                     ),
-              loading: () =>
-                  const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Error: $e')),
+                  ),
+                ),
+                // Encabezado DIRECTORIO · N MIEMBROS
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
+                    child: clientes.whenData((list) {
+                      final total = applyFilter(allClientes)
+                          .where((c) => c.activo)
+                          .length;
+                      return Text(
+                        'DIRECTORIO · $total MIEMBROS',
+                        style: GoogleFonts.hankenGrotesk(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: .08,
+                            color: isDark
+                                ? OlympoColors.darkTextMute
+                                : OlympoColors.lightTextMute),
+                      );
+                    }).valueOrNull ??
+                        const SizedBox.shrink(),
+                  ),
+                ),
+                // Lista de miembros
+                clientes.when(
+                  data: (list) {
+                    final filtered = applyFilter(list);
+                    return filtered.isEmpty
+                        ? SliverFillRemaining(
+                            hasScrollBody: false,
+                            child: _EmptyState(hasQuery: query.isNotEmpty),
+                          )
+                        : SliverPadding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 4),
+                            sliver: SliverList.builder(
+                              itemCount: filtered.length,
+                              itemBuilder: (_, i) => _MemberRow(
+                                  c: filtered[i], isMobile: isMobile),
+                            ),
+                          );
+                  },
+                  loading: () => const SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(child: CircularProgressIndicator())),
+                  error: (e, _) => SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(child: Text('Error: $e'))),
+                ),
+              ],
             ),
           ),
         ],
@@ -206,6 +239,54 @@ class _HeaderIconBtn extends StatelessWidget {
             color: isDark
                 ? OlympoColors.darkTextDim
                 : OlympoColors.lightTextDim),
+      ),
+    );
+  }
+}
+
+// ── Filter menu button ────────────────────────────────────────────────────────
+
+class _FilterMenuButton extends ConsumerWidget {
+  final bool isDark;
+  const _FilterMenuButton({required this.isDark});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final current = ref.watch(planFilterProvider);
+    final active = current != PlanFilter.todos;
+    final dimColor =
+        isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
+
+    return PopupMenuButton<PlanFilter>(
+      tooltip: 'Filtrar directorio',
+      initialValue: current,
+      onSelected: (v) =>
+          ref.read(planFilterProvider.notifier).state = v,
+      itemBuilder: (_) => const [
+        PopupMenuItem(value: PlanFilter.todos, child: Text('Todos')),
+        PopupMenuItem(value: PlanFilter.mensual, child: Text('Mensuales')),
+        PopupMenuItem(value: PlanFilter.semanal, child: Text('Semanales')),
+      ],
+      icon: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Icon(Icons.filter_list,
+              size: 20,
+              color: active ? OlympoColors.accent : dimColor),
+          if (active)
+            Positioned(
+              right: -1,
+              top: -1,
+              child: Container(
+                width: 7,
+                height: 7,
+                decoration: const BoxDecoration(
+                  color: OlympoColors.accent,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -303,9 +384,9 @@ class _KpiGrid extends StatelessWidget {
       crossAxisCount: isMobile ? 2 : 4,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: isMobile ? 1.4 : 1.6,
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+      childAspectRatio: isMobile ? 1.9 : 2.2,
       children: cards
           .map((k) => _KpiCard(data: k, isDark: isDark))
           .toList(),
@@ -346,7 +427,7 @@ class _KpiCard extends StatelessWidget {
         : cs.onSurface;
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(OlympoRadius.card),
@@ -357,7 +438,7 @@ class _KpiCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(data.icon, size: 16, color: data.color),
+              Icon(data.icon, size: 14, color: data.color),
               const SizedBox(width: 7),
               Flexible(
                 child: Text(data.label.toUpperCase(),
@@ -370,17 +451,17 @@ class _KpiCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           Text(
             data.value,
             style: data.mono
                 ? GoogleFonts.jetBrainsMono(
-                    fontSize: 18,
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: valueColor,
                     letterSpacing: -.02)
                 : GoogleFonts.archivo(
-                    fontSize: 28,
+                    fontSize: 22,
                     fontWeight: FontWeight.w700,
                     color: valueColor,
                     letterSpacing: -.01),

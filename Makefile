@@ -1,4 +1,4 @@
-.PHONY: run build-aab build-apk run-profile clean get analyze test format doctor devices help
+.PHONY: run run-v build-aab build-apk run-profile clean get analyze test format doctor devices help
 
 SUPABASE_URL := https://keymibvvygnfmeamhanr.supabase.co
 SUPABASE_ANON_KEY := sb_publishable_kFfpwEM3m3SmQjdk39QBhw_aOSn-Pb8
@@ -20,6 +20,9 @@ help:
 
 run:
 	flutter run $(DART_DEFINES)
+
+run-v: 
+	flutter run -v $(DART_DEFINES)
 
 run-profile:
 	flutter run --profile $(DART_DEFINES)

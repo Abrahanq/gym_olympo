@@ -25,3 +25,7 @@ final clienteByIdProvider =
     FutureProvider.family<Cliente?, String>((ref, id) {
   return ref.read(clientesRepositoryProvider).getById(id);
 });
+
+enum PlanFilter { todos, mensual, semanal }
+
+final planFilterProvider = StateProvider<PlanFilter>((_) => PlanFilter.todos);

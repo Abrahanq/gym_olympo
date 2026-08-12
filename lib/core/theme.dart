@@ -41,6 +41,11 @@ class OlympoColors {
   static const darkBadSoft  = Color(0x20FF6F60);
   static const darkBadText  = Color(0xFFFF8475);
 
+  // Morado — estatus "Vencido" / inactivo
+  static const darkPurple     = Color(0xFF9F7AEA);
+  static const darkPurpleSoft = Color(0x229F7AEA);
+  static const darkPurpleText = Color(0xFFB794F6);
+
   // ── Tema claro ──
   static const lightBg       = Color(0xFFF3F3EF);
   static const lightSurface  = Color(0xFFFFFFFF);

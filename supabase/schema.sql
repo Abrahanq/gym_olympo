@@ -76,8 +76,15 @@ declare v_cupo int; v_ocupados int;
 begin
   if new.bloque_id is null then return new; end if;
   select cupo_max into v_cupo from public.bloques_horarios where id = new.bloque_id for update;
-  select count(*) into v_ocupados from public.clientes
-    where bloque_id = new.bloque_id and activo = true and id <> coalesce(new.id, gen_random_uuid());
+  select count(*) into v_ocupados
+  from public.clientes c
+  where c.bloque_id = new.bloque_id
+    and c.activo = true
+    and c.id <> coalesce(new.id, gen_random_uuid())
+    and exists (
+      select 1 from public.suscripciones s
+      where s.cliente_id = c.id and s.activa = true and s.fecha_fin >= current_date
+    );
   if v_ocupados >= v_cupo then
     raise exception 'Bloque lleno: cupo máximo % alcanzado', v_cupo;
   end if;
@@ -208,6 +215,7 @@ select
   s.monto_total_usd - coalesce(sum(pg.monto_usd),0)      as saldo_usd,
   case
     when s.id is null                                           then 'Sin plan'
+    when s.fecha_fin < current_date                             then 'Vencido'
     when coalesce(sum(pg.monto_usd),0) <= 0                     then 'Pendiente por pagar'
     when coalesce(sum(pg.monto_usd),0) < s.monto_total_usd      then 'Abonado (con deuda)'
     when p.tipo_duracion = 'mensual'                            then 'Mensual completo'
@@ -238,10 +246,16 @@ order by s.fecha_fin;
 
 create or replace view v_carga_bloques with (security_invoker = true) as
 select b.id, b.hora, b.turno, b.cupo_max,
-       count(c.id) filter (where c.activo) as ocupados,
-       b.cupo_max - count(c.id) filter (where c.activo) as disponibles
+       count(c.id) filter (where c.activo and vig.ok) as ocupados,
+       b.cupo_max - count(c.id) filter (where c.activo and vig.ok) as disponibles
 from bloques_horarios b
 left join clientes c on c.bloque_id = b.id
+left join lateral (
+  select true as ok
+  from suscripciones s
+  where s.cliente_id = c.id and s.activa = true and s.fecha_fin >= current_date
+  limit 1
+) vig on true
 group by b.id order by b.hora;
 
 -- ── 3.7 RLS ─────────────────────────────────────────────────
