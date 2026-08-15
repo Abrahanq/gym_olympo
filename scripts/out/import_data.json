@@ -1,0 +1,4084 @@
+[
+ {
+  "nombre": "Alejandra",
+  "apellido": "Carrero",
+  "cedula": "18578937",
+  "cedula_placeholder": false,
+  "membresia": "55",
+  "telefono": "04163626792",
+  "correo": "isacarrero4@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 39 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 39 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Heidy",
+  "apellido": "Carrero",
+  "cedula": "20828096",
+  "cedula_placeholder": false,
+  "membresia": "32",
+  "telefono": "04260378741",
+  "correo": "hcarrero06@gmail.com",
+  "hora": "08:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 19 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 19 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Jessica",
+  "apellido": "Carrero",
+  "cedula": "19848186",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04160470805",
+  "correo": "jessicacarrero36@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 8 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 8 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-08",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 8 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-20",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 8 · semana 5"
+   }
+  ]
+ },
+ {
+  "nombre": "Jose Raul",
+  "apellido": "Carrero",
+  "cedula": "20830442",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04160871067",
+  "correo": "Joseraul1991@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 52 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 52 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-08",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 52 · semana 3"
+   }
+  ]
+ },
+ {
+  "nombre": "Leida",
+  "apellido": "Carrero",
+  "cedula": "SIN-CED-001",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 23 · semana 5"
+   }
+  ]
+ },
+ {
+  "nombre": "Luisana Valentina",
+  "apellido": "Carrero",
+  "cedula": "28713948",
+  "cedula_placeholder": false,
+  "membresia": "44",
+  "telefono": "04263286400",
+  "correo": "carrerovalentina16@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 30 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-20",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 30 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Maria Virginia",
+  "apellido": "Carrero",
+  "cedula": "SIN-CED-002",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 24 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 2.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 24 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 24 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Marisol",
+  "apellido": "Carrero",
+  "cedula": "25537291",
+  "cedula_placeholder": false,
+  "membresia": "53",
+  "telefono": "04266762489",
+  "correo": "franciscarrero33@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 37 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 37 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Roxana",
+  "apellido": "Carrero",
+  "cedula": "SIN-CED-003",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-13",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 20 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 20 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 20 · semana 6"
+   }
+  ]
+ },
+ {
+  "nombre": "Sofia Antonella",
+  "apellido": "Carrero",
+  "cedula": "SIN-CED-004",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 19 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-08",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 19 · semana 3"
+   }
+  ]
+ },
+ {
+  "nombre": "Sol Maira",
+  "apellido": "Carrero",
+  "cedula": "26043825",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04168714789",
+  "correo": "solmairacarreromolina4@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 63 · semana 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Isabella",
+  "apellido": "Castro",
+  "cedula": "SIN-CED-005",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-25",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 50 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Maria Jose",
+  "apellido": "Castro",
+  "cedula": "27398774",
+  "cedula_placeholder": false,
+  "membresia": "38",
+  "telefono": "04164774289",
+  "correo": "mcmarijo18@gmail.com",
+  "hora": "",
+  "observaciones": "pendiente 10$",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 25 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-17",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 25 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Neiker",
+  "apellido": "Castro",
+  "cedula": "SIN-CED-54",
+  "cedula_placeholder": true,
+  "membresia": "54",
+  "telefono": "04163652965",
+  "correo": "byneikercc@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 38 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 38 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Yuri",
+  "apellido": "Castro",
+  "cedula": "26285075",
+  "cedula_placeholder": false,
+  "membresia": "11",
+  "telefono": "04168785017",
+  "correo": "",
+  "hora": "08:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 30.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 3 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 3 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Anyeli",
+  "apellido": "Contreras",
+  "cedula": "SIN-CED-007",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": null,
+    "monto_total": 15.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 49 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Betania",
+  "apellido": "Contreras",
+  "cedula": "31014830",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04264230782",
+  "correo": "contrerasbetania045@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 5 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 5 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 5 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 5 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 5 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 5 · semana 6"
+   }
+  ]
+ },
+ {
+  "nombre": "Brismeidy",
+  "apellido": "Contreras",
+  "cedula": "SIN-CED-008",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 62 · semana 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Deika",
+  "apellido": "Contreras",
+  "cedula": "15694176",
+  "cedula_placeholder": false,
+  "membresia": "22",
+  "telefono": "04162734747",
+  "correo": "deykalisbeth2410@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 10 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 10 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Fatima",
+  "apellido": "Contreras",
+  "cedula": "19848689",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04163140583",
+  "correo": "fatimayc85@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-14",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-28",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-05",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-11",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 9 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Genesis",
+  "apellido": "Contreras",
+  "cedula": "SIN-CED-009",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-14",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 68 · semana 4"
+   }
+  ]
+ },
+ {
+  "nombre": "Glenda",
+  "apellido": "Contreras",
+  "cedula": "SIN-CED-010",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 16 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 16 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-20",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 16 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 16 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 16 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 16 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Juany Naibel",
+  "apellido": "Contreras",
+  "cedula": "33863590",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 55 · semana 3"
+   }
+  ]
+ },
+ {
+  "nombre": "Kelly",
+  "apellido": "Contreras",
+  "cedula": "26285523",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04162636712",
+  "correo": "kellycontreras30@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 60 · semana 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Leidy",
+  "apellido": "Contreras",
+  "cedula": "28746425",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04162264919",
+  "correo": "leidycontreras0812.@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": []
+ },
+ {
+  "nombre": "Maria Fernanda",
+  "apellido": "Contreras",
+  "cedula": "32814885",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04161303269",
+  "correo": "mariafernandacontrerascontreras@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 28 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 57 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 28 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 28 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Maria Jose",
+  "apellido": "Contreras",
+  "cedula": "SIN-CED-011",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 52 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Maria Yazmina",
+  "apellido": "Contreras",
+  "cedula": "24192382",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04162290314",
+  "correo": "mariayazminac2015@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-02",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-11",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Maricela",
+  "apellido": "Contreras",
+  "cedula": "SIN-CED-106",
+  "cedula_placeholder": true,
+  "membresia": "106",
+  "telefono": "04129860463",
+  "correo": "",
+  "hora": "08:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 73 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Mirian",
+  "apellido": "Contreras",
+  "cedula": "14530094",
+  "cedula_placeholder": false,
+  "membresia": "40",
+  "telefono": "04161330789",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-18",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-18",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 27 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-18",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 27 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Fatima",
+  "apellido": "Coronado",
+  "cedula": "32867743",
+  "cedula_placeholder": false,
+  "membresia": "28",
+  "telefono": "04262712803",
+  "correo": "fatimacoronadomolina@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 16 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-24",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 16 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Leida",
+  "apellido": "Coronado",
+  "cedula": "27933431",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04161321607",
+  "correo": "leidamolina344@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Mildred",
+  "apellido": "Coronado",
+  "cedula": "20828695",
+  "cedula_placeholder": false,
+  "membresia": "48",
+  "telefono": "04262748258",
+  "correo": "mildjohana@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 33 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-24",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 33 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Yoleida",
+  "apellido": "Fernández",
+  "cedula": "SIN-CED-013",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 56 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Adela",
+  "apellido": "Gonzalez",
+  "cedula": "SIN-CED-014",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-14",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 21 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 21 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Luzmari",
+  "apellido": "Guerra",
+  "cedula": "SIN-CED-015",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 27 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 27 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Egleimar Fabiana",
+  "apellido": "Guerrero",
+  "cedula": "33866346",
+  "cedula_placeholder": false,
+  "membresia": "33",
+  "telefono": "04264269375",
+  "correo": "fabiguerrero0410@gmail.com",
+  "hora": "",
+  "observaciones": "Pendiente 10",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 20 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-16",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 20 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Felicia",
+  "apellido": "Guerrero",
+  "cedula": "SIN-CED-016",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 33 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Luisabeth",
+  "apellido": "Guerrero",
+  "cedula": "28652813",
+  "cedula_placeholder": false,
+  "membresia": "57",
+  "telefono": "04262238047",
+  "correo": "Luisabethguerrero368@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 40 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-24",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 40 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Isamaira",
+  "apellido": "Huiza",
+  "cedula": "26589139",
+  "cedula_placeholder": false,
+  "membresia": "39",
+  "telefono": "04161374198",
+  "correo": "huizaisamaira@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 26 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 26 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Sara",
+  "apellido": "Maggiorani",
+  "cedula": "8711083",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04268031729",
+  "correo": "maggioranirey@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-12",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-20",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-10",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Ruby",
+  "apellido": "Mantilla",
+  "cedula": "18577942",
+  "cedula_placeholder": false,
+  "membresia": "42",
+  "telefono": "04168761900",
+  "correo": "mantillarubi525@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-18",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-18",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 28 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-18",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 28 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Aleida",
+  "apellido": "Marquez",
+  "cedula": "32353773",
+  "cedula_placeholder": false,
+  "membresia": "36",
+  "telefono": "04162739451",
+  "correo": "yoimarmarquez003@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 23 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-14",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 23 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Andreina",
+  "apellido": "Marquez",
+  "cedula": "20828806",
+  "cedula_placeholder": false,
+  "membresia": "35",
+  "telefono": "04165746645",
+  "correo": "andreinamarquezcontreras@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 22 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 22 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Antoni",
+  "apellido": "Marquez",
+  "cedula": "SIN-CED-017",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 26 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 26 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Daniela",
+  "apellido": "Marquez",
+  "cedula": "SIN-CED-018",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 32 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Josue",
+  "apellido": "Marquez",
+  "cedula": "28729932",
+  "cedula_placeholder": false,
+  "membresia": "45",
+  "telefono": "04163632442",
+  "correo": "contrerasisaac20030218@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 31 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Rosa",
+  "apellido": "Marquez",
+  "cedula": "24192344",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04262768433",
+  "correo": "rosamarquez180296@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 14 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 14 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-10",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 14 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-20",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 14 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 14 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Maryuri",
+  "apellido": "Martinez",
+  "cedula": "18577715",
+  "cedula_placeholder": false,
+  "membresia": "26",
+  "telefono": "04260490766",
+  "correo": "mayumartin88@gmail.com",
+  "hora": "17:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 25.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 14 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-14",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 14 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Maria negra",
+  "apellido": "Mendez",
+  "cedula": "12049582",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04266759998",
+  "correo": "ledismc17@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 17 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 17 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 17 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 17 · semana 5"
+   }
+  ]
+ },
+ {
+  "nombre": "Mariangel",
+  "apellido": "Mendez",
+  "cedula": "34639920",
+  "cedula_placeholder": false,
+  "membresia": "23",
+  "telefono": "04269196072",
+  "correo": "mendezmariangel706@gmail.com",
+  "hora": "09:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 11 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 11 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Mileydi",
+  "apellido": "Mendez",
+  "cedula": "30695644",
+  "cedula_placeholder": false,
+  "membresia": "18",
+  "telefono": "04160475970",
+  "correo": "mendezmileidy986@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 7 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 7 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Neida Janeth",
+  "apellido": "Mendez",
+  "cedula": "12220699",
+  "cedula_placeholder": false,
+  "membresia": "91",
+  "telefono": "04169739625",
+  "correo": "neidamendeznjmc@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 43 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-25",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 43 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Oriana",
+  "apellido": "Mendez",
+  "cedula": "25004755",
+  "cedula_placeholder": false,
+  "membresia": "62",
+  "telefono": "04169744138",
+  "correo": "orianamendezcontreras20@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 46 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-10",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 46 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Yadira",
+  "apellido": "Mendez",
+  "cedula": "10904077",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04167001359",
+  "correo": "mendezyadira099@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 65 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 65 · semana 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Armando",
+  "apellido": "Molina",
+  "cedula": "19487258",
+  "cedula_placeholder": false,
+  "membresia": "13",
+  "telefono": "04262557810",
+  "correo": "armandojesus17@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 5 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 5 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Diana Ysabel",
+  "apellido": "Molina",
+  "cedula": "19848566",
+  "cedula_placeholder": false,
+  "membresia": "41",
+  "telefono": "04160877076",
+  "correo": "dianaysabelmolinacontreras26@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 41 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 41 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Emilce",
+  "apellido": "Molina",
+  "cedula": "20828164",
+  "cedula_placeholder": false,
+  "membresia": "15",
+  "telefono": "04262188228",
+  "correo": "molinaemilce017@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 6 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 6 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Jesus Adrian",
+  "apellido": "Molina",
+  "cedula": "28378613",
+  "cedula_placeholder": false,
+  "membresia": "72",
+  "telefono": "04164698487",
+  "correo": "jesusadrianmolinameza320@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 65 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Niris",
+  "apellido": "Molina",
+  "cedula": "SIN-CED-103",
+  "cedula_placeholder": true,
+  "membresia": "103",
+  "telefono": "04269152029",
+  "correo": "molinaniris70@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-24",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-25",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 71 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Omaira",
+  "apellido": "Molina",
+  "cedula": "12049906",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04165759603",
+  "correo": "molinadecarreroomaira@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 59 · semana 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Yakelyn",
+  "apellido": "Molina",
+  "cedula": "25720951",
+  "cedula_placeholder": false,
+  "membresia": "49",
+  "telefono": "04160735301",
+  "correo": "molinajakelin5@gmail.com",
+  "hora": "08:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 34 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 34 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Yenifer",
+  "apellido": "Molina",
+  "cedula": "SIN-CED-020",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 18 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 18 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-13",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 18 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 18 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-10",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 18 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Marianela",
+  "apellido": "Montilva",
+  "cedula": "12220937",
+  "cedula_placeholder": false,
+  "membresia": "92",
+  "telefono": "04267130572",
+  "correo": "marianelamontilva3@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 44 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Dally",
+  "apellido": "Montoya",
+  "cedula": "30707097",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04263142829",
+  "correo": "dallyemontoya10@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 3 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 3 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 3 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 3 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 3 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 3 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 3 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Lidys Yamilet",
+  "apellido": "Montoya",
+  "cedula": "16316382",
+  "cedula_placeholder": false,
+  "membresia": "12",
+  "telefono": "04265515330",
+  "correo": "liyamilet73@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 4 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 4 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Rosalinda",
+  "apellido": "Montoya",
+  "cedula": "27933511",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04129814071",
+  "correo": "monrosalindatoyacontreras@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 36 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-11",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 36 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Adriana",
+  "apellido": "Mora",
+  "cedula": "33339497",
+  "cedula_placeholder": false,
+  "membresia": "10",
+  "telefono": "04269013536",
+  "correo": "adrianamoram01@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-16",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 2 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Ana Gabriela",
+  "apellido": "Mora",
+  "cedula": "20218532",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04169759648",
+  "correo": "gabymorap8@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 54 · semana 3"
+   }
+  ]
+ },
+ {
+  "nombre": "Marina",
+  "apellido": "Mora",
+  "cedula": "SIN-CED-52",
+  "cedula_placeholder": true,
+  "membresia": "52",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 15.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 36 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 15.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 36 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Zolandy",
+  "apellido": "Mora",
+  "cedula": "28283153",
+  "cedula_placeholder": false,
+  "membresia": "65",
+  "telefono": "04161385646",
+  "correo": "Zolandymora539@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 62 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Alix",
+  "apellido": "Morales",
+  "cedula": "15695826",
+  "cedula_placeholder": false,
+  "membresia": "37",
+  "telefono": "04264411159",
+  "correo": "alixdelsocorromoralesmunoz@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-30",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 24 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-16",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 24 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Anyelimar",
+  "apellido": "Moreno",
+  "cedula": "31583342",
+  "cedula_placeholder": false,
+  "membresia": "43",
+  "telefono": "04268685057",
+  "correo": "anyelimarmoreno29@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 29 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 29 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Brayan",
+  "apellido": "Moreno",
+  "cedula": "30188612",
+  "cedula_placeholder": false,
+  "membresia": "47",
+  "telefono": "04161768719",
+  "correo": "brayanmoreno30188@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 76 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 76 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Virginia",
+  "apellido": "Moreno",
+  "cedula": "2815144",
+  "cedula_placeholder": false,
+  "membresia": "17",
+  "telefono": "04166776338",
+  "correo": "morenotrader2024@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 48 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-06",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 48 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Josefa",
+  "apellido": "Newman",
+  "cedula": "8070886",
+  "cedula_placeholder": false,
+  "membresia": "24",
+  "telefono": "04265611248",
+  "correo": "",
+  "hora": "17:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 15.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 12 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 15.0,
+    "fecha_pago": "2026-07-13",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 12 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Yoelsy",
+  "apellido": "Paez",
+  "cedula": "13446935",
+  "cedula_placeholder": false,
+  "membresia": "27",
+  "telefono": "04162733691",
+  "correo": "yoelsy23@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 15 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 15 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Leidy",
+  "apellido": "Pavon",
+  "cedula": "20831593",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04269321514",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 15 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 15 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 15 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 15 · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-11",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 15 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Antonela",
+  "apellido": "Perez",
+  "cedula": "36074252",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-02",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-11",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Carlos",
+  "apellido": "Perez",
+  "cedula": "31763934",
+  "cedula_placeholder": false,
+  "membresia": "21",
+  "telefono": "04160654327",
+  "correo": "cp2101219@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 9 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 47 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 9 · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-06",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 47 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Elizabeth",
+  "apellido": "Perez",
+  "cedula": "25720249",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04164288115",
+  "correo": "Eliperez25720249@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 4 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 4 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 4 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 4 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 4 · semana 5"
+   }
+  ]
+ },
+ {
+  "nombre": "Jorge",
+  "apellido": "Perez",
+  "cedula": "18577223",
+  "cedula_placeholder": false,
+  "membresia": "51",
+  "telefono": "04121913457",
+  "correo": "jorge0188@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 32 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-01",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 54 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-24",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 32 · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-10",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 54 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Ariana",
+  "apellido": "Ramirez",
+  "cedula": "33501700",
+  "cedula_placeholder": false,
+  "membresia": "90",
+  "telefono": "04163636912",
+  "correo": "ramirezariana929@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-18",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 67 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Diomary",
+  "apellido": "Ramirez",
+  "cedula": "27021802",
+  "cedula_placeholder": false,
+  "membresia": "64",
+  "telefono": "04161749062",
+  "correo": "ydrm1806@gmail.com",
+  "hora": "08:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 25.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 61 · grupo 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-04",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 34 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Genesis",
+  "apellido": "Ramirez",
+  "cedula": "21577195",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04169359144",
+  "correo": "genesisramirez943@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 66 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 66 · semana 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Milagros",
+  "apellido": "Ramirez",
+  "cedula": "12799151",
+  "cedula_placeholder": false,
+  "membresia": "30",
+  "telefono": "04164367436",
+  "correo": "milarami89@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 18 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 18 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Nellymar",
+  "apellido": "Ramirez",
+  "cedula": "SIN-CED-022",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 29 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Estefanny",
+  "apellido": "Rodriguez",
+  "cedula": "33993217",
+  "cedula_placeholder": false,
+  "membresia": "34",
+  "telefono": "04264770990",
+  "correo": "estefannyrodri22@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 21 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 21 · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-21",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": "2026-07-21",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 21 · grupo 3"
+   }
+  ]
+ },
+ {
+  "nombre": "Adrian",
+  "apellido": "Rujano",
+  "cedula": "25720229",
+  "cedula_placeholder": false,
+  "membresia": "46",
+  "telefono": "04161730049",
+  "correo": "rujanoadrian@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 75 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Alexmar",
+  "apellido": "Rujano",
+  "cedula": "27021805",
+  "cedula_placeholder": false,
+  "membresia": "20",
+  "telefono": "04162623457",
+  "correo": "alexmarm1707@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 8 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 8 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Johana",
+  "apellido": "Rujano",
+  "cedula": "20218748",
+  "cedula_placeholder": false,
+  "membresia": "105",
+  "telefono": "04264762045",
+  "correo": "johanarujano@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 72 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Sandry",
+  "apellido": "Rujano",
+  "cedula": "27021791",
+  "cedula_placeholder": false,
+  "membresia": "96",
+  "telefono": "04242653427",
+  "correo": "sandryrujano1@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 45 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 45 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Yarimar",
+  "apellido": "Rujano",
+  "cedula": "16317651",
+  "cedula_placeholder": false,
+  "membresia": "97",
+  "telefono": "04269771853",
+  "correo": "yarimarrujano2001@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 68 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Albany",
+  "apellido": "Sanchez",
+  "cedula": "31087801",
+  "cedula_placeholder": false,
+  "membresia": "50",
+  "telefono": "04264267608",
+  "correo": "sanchezalbany81@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 35 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 35 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Noreima",
+  "apellido": "Sanchez",
+  "cedula": "15235593",
+  "cedula_placeholder": false,
+  "membresia": "25",
+  "telefono": "04165939155",
+  "correo": "noresanchezrami796@gmail.com",
+  "hora": "18:15",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 13 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 13 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Olga",
+  "apellido": "Sanchez",
+  "cedula": "SIN-CED-023",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "04167271030",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 61 · semana 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Yajaira",
+  "apellido": "Sanchez",
+  "cedula": "14771440",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04261560679",
+  "correo": "yajairasanchezr2024@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 31 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 31 · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-10",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 31 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Yoselin",
+  "apellido": "Sanchez",
+  "cedula": "SIN-CED-024",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "04168714341",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 64 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 64 · semana 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Yrene",
+  "apellido": "Sanchez",
+  "cedula": "18578448",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04263267442",
+  "correo": "yrene2022s@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 30 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 30 · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-10",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 30 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Isabel Cristina",
+  "apellido": "Santiago",
+  "cedula": "31240841",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04168666995",
+  "correo": "santiagocris1818@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 6 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 6 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 6 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 6 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 6 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-03",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 6 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Maria",
+  "apellido": "Santiago",
+  "cedula": "19487299",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04164086100",
+  "correo": "mariaysabelsp25@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 67 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 67 · semana 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Anyoelis",
+  "apellido": "Torrealba",
+  "cedula": "SIN-CED-025",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 55 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Maira",
+  "apellido": "Velazco",
+  "cedula": "SIN-CED-026",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-11",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 35 · semana 8"
+   }
+  ]
+ },
+ {
+  "nombre": "Maria",
+  "apellido": "Velazco",
+  "cedula": "25720207",
+  "cedula_placeholder": false,
+  "membresia": "29",
+  "telefono": "04164721422",
+  "correo": "maria08velazco@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-23",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 17 · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 17 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Migleily",
+  "apellido": "Velazco",
+  "cedula": "SIN-CED-107",
+  "cedula_placeholder": true,
+  "membresia": "107",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-29",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 74 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Nazareth",
+  "apellido": "Vivas",
+  "cedula": "32132632",
+  "cedula_placeholder": false,
+  "membresia": "102",
+  "telefono": "04247480307",
+  "correo": "nazarethvivasmartinez1@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-24",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-06-24",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 70 · grupo 1"
+   }
+  ]
+ },
+ {
+  "nombre": "Lismary",
+  "apellido": "Zambrano",
+  "cedula": "27581058",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04162655567",
+  "correo": "escuelafelicitomontoyaserra@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 7 · semana 1"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-29",
+    "fecha_fin": "2026-07-04",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 7 · semana 2"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": "2026-07-11",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 7 · semana 3"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 7 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 7 · semana 5"
+   }
+  ]
+ },
+ {
+  "nombre": "Marbelis",
+  "apellido": "Zambrano",
+  "cedula": "SIN-CED-58",
+  "cedula_placeholder": true,
+  "membresia": "58",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 42 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Dariany",
+  "apellido": "molina",
+  "cedula": "SIN-CED-029",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-13",
+    "fecha_fin": "2026-07-18",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-14",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 22 · semana 4"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-20",
+    "fecha_fin": "2026-07-25",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-20",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 22 · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 22 · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 22 · semana 7"
+   }
+  ]
+ },
+ {
+  "nombre": "Sara Karina",
+  "apellido": "sanchez",
+  "cedula": "18578999",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04169748663",
+  "correo": "saraksanchez1987@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": "2026-06-27",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-06-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 58 · semana 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 53 · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Zorail",
+  "apellido": "sanchez",
+  "cedula": "14447898",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04264267266",
+  "correo": "zorailsnchz@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 51 · grupo 2"
+   }
+  ]
+ }
+]
