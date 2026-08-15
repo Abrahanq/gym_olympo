@@ -10,8 +10,18 @@ final pagosHoyProvider = FutureProvider<List<Pago>>((ref) {
   return ref.read(cajaRepositoryProvider).getPagosDelDia(DateTime.now());
 });
 
+/// Pagos de la semana en curso (lunes a domingo), cerrados o no.
+final pagosSemanaProvider = FutureProvider<List<Pago>>((ref) {
+  return ref.read(cajaRepositoryProvider).getPagosDeLaSemana();
+});
+
+/// Pagos del mes calendario en curso, cerrados o no.
+final pagosMesProvider = FutureProvider<List<Pago>>((ref) {
+  return ref.read(cajaRepositoryProvider).getPagosDelMes();
+});
+
 final ingresosSemanaProvider = FutureProvider<double>((ref) async {
-  final pagos = await ref.read(cajaRepositoryProvider).getPagosDeLaSemana();
+  final pagos = await ref.watch(pagosSemanaProvider.future);
   return pagos.fold<double>(0.0, (s, p) => s + p.montoUsd);
 });
 
