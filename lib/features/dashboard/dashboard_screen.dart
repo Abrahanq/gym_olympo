@@ -19,24 +19,31 @@ class DashboardScreen extends ConsumerWidget {
     final ingresosSemana = ref.watch(ingresosSemanaProvider);
     final query = ref.watch(searchQueryProvider);
     final planFilter = ref.watch(planFilterProvider);
+    final estatusFilter = ref.watch(estatusFilterProvider);
     final isMobile = MediaQuery.sizeOf(context).width < 768;
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
 
     final allClientes = clientes.valueOrNull ?? [];
-    final activos = allClientes.where((c) => c.activo).length;
+    final activos = allClientes.where((c) => c.vigente).length;
     final porCobrarMonto =
         allClientes.fold<double>(0, (s, c) => s + (c.saldoUsd > 0.01 ? c.saldoUsd : 0));
     final porVencer = vencimientos.valueOrNull?.length ?? 0;
     final ingresosW = ingresosSemana.valueOrNull ?? 0.0;
 
-    List<ClienteEstatus> applyFilter(List<ClienteEstatus> list) =>
-        switch (planFilter) {
-          PlanFilter.todos => list,
-          PlanFilter.mensual =>
-              list.where((c) => c.tipoDuracion == 'mensual').toList(),
-          PlanFilter.semanal =>
-              list.where((c) => c.tipoDuracion == 'semanal_fija').toList(),
-        };
+    List<ClienteEstatus> applyFilter(List<ClienteEstatus> list) {
+      final porPlan = switch (planFilter) {
+        PlanFilter.todos => list,
+        PlanFilter.mensual =>
+            list.where((c) => c.tipoDuracion == 'mensual').toList(),
+        PlanFilter.semanal =>
+            list.where((c) => c.tipoDuracion == 'semanal_fija').toList(),
+      };
+      return switch (estatusFilter) {
+        EstatusFilter.todos => porPlan,
+        EstatusFilter.vigentes => porPlan.where((c) => c.vigente).toList(),
+        EstatusFilter.inactivos => porPlan.where((c) => !c.vigente).toList(),
+      };
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -159,9 +166,7 @@ class DashboardScreen extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
                     child: clientes.whenData((list) {
-                      final total = applyFilter(allClientes)
-                          .where((c) => c.activo)
-                          .length;
+                      final total = applyFilter(list).length;
                       return Text(
                         'DIRECTORIO · $total MIEMBROS',
                         style: GoogleFonts.hankenGrotesk(
@@ -183,7 +188,11 @@ class DashboardScreen extends ConsumerWidget {
                     return filtered.isEmpty
                         ? SliverFillRemaining(
                             hasScrollBody: false,
-                            child: _EmptyState(hasQuery: query.isNotEmpty),
+                            child: _EmptyState(
+                              hasQuery: query.isNotEmpty,
+                              hasFilter: planFilter != PlanFilter.todos ||
+                                  estatusFilter != EstatusFilter.todos,
+                            ),
                           )
                         : SliverPadding(
                             padding: const EdgeInsets.symmetric(
@@ -252,27 +261,76 @@ class _FilterMenuButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final current = ref.watch(planFilterProvider);
-    final active = current != PlanFilter.todos;
+    final plan = ref.watch(planFilterProvider);
+    final estatus = ref.watch(estatusFilterProvider);
+    final active =
+        plan != PlanFilter.todos || estatus != EstatusFilter.todos;
     final dimColor =
         isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
 
-    return PopupMenuButton<PlanFilter>(
+    PopupMenuItem<Object> item(String id, String label, bool selected) =>
+        PopupMenuItem<Object>(
+          key: ValueKey(id),
+          value: id,
+          child: Row(
+            children: [
+              SizedBox(
+                width: 24,
+                child: selected
+                    ? const Icon(Icons.check,
+                        size: 16, color: OlympoColors.accent)
+                    : null,
+              ),
+              Text(
+                label,
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 14,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        );
+
+    return PopupMenuButton<Object>(
+      key: const ValueKey('filtros-menu'),
       tooltip: 'Filtrar directorio',
-      initialValue: current,
-      onSelected: (v) =>
-          ref.read(planFilterProvider.notifier).state = v,
-      itemBuilder: (_) => const [
-        PopupMenuItem(value: PlanFilter.todos, child: Text('Todos')),
-        PopupMenuItem(value: PlanFilter.mensual, child: Text('Mensuales')),
-        PopupMenuItem(value: PlanFilter.semanal, child: Text('Semanales')),
+      onSelected: (v) {
+        switch (v) {
+          case 'plan-todos':
+            ref.read(planFilterProvider.notifier).state = PlanFilter.todos;
+          case 'plan-mensual':
+            ref.read(planFilterProvider.notifier).state = PlanFilter.mensual;
+          case 'plan-semanal':
+            ref.read(planFilterProvider.notifier).state = PlanFilter.semanal;
+          case 'est-todos':
+            ref.read(estatusFilterProvider.notifier).state =
+                EstatusFilter.todos;
+          case 'est-vigentes':
+            ref.read(estatusFilterProvider.notifier).state =
+                EstatusFilter.vigentes;
+          case 'est-inactivos':
+            ref.read(estatusFilterProvider.notifier).state =
+                EstatusFilter.inactivos;
+        }
+      },
+      itemBuilder: (_) => [
+        _menuHeader('PLAN', isDark),
+        item('plan-todos', 'Todos', plan == PlanFilter.todos),
+        item('plan-mensual', 'Mensuales', plan == PlanFilter.mensual),
+        item('plan-semanal', 'Semanales', plan == PlanFilter.semanal),
+        const PopupMenuDivider(),
+        _menuHeader('ESTATUS', isDark),
+        item('est-todos', 'Todos', estatus == EstatusFilter.todos),
+        item('est-vigentes', 'Vigentes', estatus == EstatusFilter.vigentes),
+        item('est-inactivos', 'Inactivos',
+            estatus == EstatusFilter.inactivos),
       ],
       icon: Stack(
         clipBehavior: Clip.none,
         children: [
           Icon(Icons.filter_list,
-              size: 20,
-              color: active ? OlympoColors.accent : dimColor),
+              size: 20, color: active ? OlympoColors.accent : dimColor),
           if (active)
             Positioned(
               right: -1,
@@ -291,6 +349,22 @@ class _FilterMenuButton extends ConsumerWidget {
     );
   }
 }
+
+/// Encabezado de sección: no seleccionable, solo separa los dos grupos.
+PopupMenuItem<Object> _menuHeader(String label, bool isDark) => PopupMenuItem(
+      enabled: false,
+      height: 28,
+      child: Text(
+        label,
+        style: GoogleFonts.hankenGrotesk(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          letterSpacing: .08,
+          color:
+              isDark ? OlympoColors.darkTextMute : OlympoColors.lightTextMute,
+        ),
+      ),
+    );
 
 // ── Vencimientos banner ───────────────────────────────────────────────────────
 
@@ -614,7 +688,8 @@ class _EstatusBadge extends StatelessWidget {
 
 class _EmptyState extends StatelessWidget {
   final bool hasQuery;
-  const _EmptyState({required this.hasQuery});
+  final bool hasFilter;
+  const _EmptyState({required this.hasQuery, required this.hasFilter});
 
   @override
   Widget build(BuildContext context) {
@@ -635,7 +710,9 @@ class _EmptyState extends StatelessWidget {
             Text(
               hasQuery
                   ? 'Sin resultados para la búsqueda'
-                  : 'No hay miembros registrados',
+                  : hasFilter
+                      ? 'Ningún miembro coincide con el filtro'
+                      : 'No hay miembros registrados',
               style: GoogleFonts.hankenGrotesk(color: dimColor),
             ),
           ],

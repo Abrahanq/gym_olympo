@@ -29,3 +29,8 @@ final clienteByIdProvider =
 enum PlanFilter { todos, mensual, semanal }
 
 final planFilterProvider = StateProvider<PlanFilter>((_) => PlanFilter.todos);
+
+enum EstatusFilter { todos, vigentes, inactivos }
+
+final estatusFilterProvider =
+    StateProvider<EstatusFilter>((_) => EstatusFilter.todos);

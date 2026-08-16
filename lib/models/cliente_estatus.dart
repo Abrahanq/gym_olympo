@@ -65,7 +65,22 @@ class ClienteEstatus {
 
   String get nombreCompleto => '$nombre $apellido';
 
-  int? get diasRestantes => fechaFin?.difference(DateTime.now()).inDays;
+  /// Vigente el día de [fechaFin] — ese día ya está pagado.
+  /// Inactivo desde el día siguiente, sin período de gracia.
+  bool get vigente {
+    final fin = fechaFin;
+    if (suscripcionId == null || fin == null) return false;
+    return !fin.isBefore(_hoy);
+  }
+
+  int? get diasRestantes => fechaFin?.difference(_hoy).inDays;
 
   String? get horaLabel => bloqueHora?.substring(0, 5);
+
+  /// Medianoche local: [fechaFin] viene sin hora, comparar contra
+  /// `DateTime.now()` restaría un día según la hora en que se abra la app.
+  static DateTime get _hoy {
+    final n = DateTime.now();
+    return DateTime(n.year, n.month, n.day);
+  }
 }
