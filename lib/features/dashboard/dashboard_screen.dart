@@ -16,6 +16,7 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final clientes = ref.watch(clientesEstatusProvider);
     final vencimientos = ref.watch(vencimientosProvider);
+    final porCobrar = ref.watch(porCobrarProvider);
     final ingresosSemana = ref.watch(ingresosSemanaProvider);
     final query = ref.watch(searchQueryProvider);
     final planFilter = ref.watch(planFilterProvider);
@@ -25,19 +26,16 @@ class DashboardScreen extends ConsumerWidget {
 
     final allClientes = clientes.valueOrNull ?? [];
     final activos = allClientes.where((c) => c.vigente).length;
-    final porCobrarMonto =
-        allClientes.fold<double>(0, (s, c) => s + (c.saldoUsd > 0.01 ? c.saldoUsd : 0));
+    // Sale de porCobrarProvider y no de allClientes: el monto del gimnasio no
+    // debe encogerse al escribir en el buscador, y tiene que cuadrar exacto
+    // con la lista que abre el card.
+    final porCobrarMonto = (porCobrar.valueOrNull ?? [])
+        .fold<double>(0, (s, c) => s + c.saldoUsd);
     final porVencer = vencimientos.valueOrNull?.length ?? 0;
     final ingresosW = ingresosSemana.valueOrNull ?? 0.0;
 
     List<ClienteEstatus> applyFilter(List<ClienteEstatus> list) {
-      final porPlan = switch (planFilter) {
-        PlanFilter.todos => list,
-        PlanFilter.mensual =>
-            list.where((c) => c.tipoDuracion == 'mensual').toList(),
-        PlanFilter.semanal =>
-            list.where((c) => c.tipoDuracion == 'semanal_fija').toList(),
-      };
+      final porPlan = filtrarPorPlan(list, planFilter);
       return switch (estatusFilter) {
         EstatusFilter.todos => porPlan,
         EstatusFilter.vigentes => porPlan.where((c) => c.vigente).toList(),
@@ -158,6 +156,7 @@ class DashboardScreen extends ConsumerWidget {
                       ingresosSemana: ingresosW,
                       isDark: isDark,
                       isMobile: isMobile,
+                      onPorCobrar: () => context.push('/por-cobrar'),
                     ),
                   ),
                 ),
@@ -425,6 +424,7 @@ class _KpiGrid extends StatelessWidget {
   final double ingresosSemana;
   final bool isDark;
   final bool isMobile;
+  final VoidCallback onPorCobrar;
 
   const _KpiGrid({
     required this.activos,
@@ -433,6 +433,7 @@ class _KpiGrid extends StatelessWidget {
     required this.ingresosSemana,
     required this.isDark,
     required this.isMobile,
+    required this.onPorCobrar,
   });
 
   @override
@@ -449,7 +450,8 @@ class _KpiGrid extends StatelessWidget {
       _KpiData('Por vencer', '$porVencer', Icons.warning_amber_outlined,
           warnColor, false, false),
       _KpiData('Por cobrar', formatUsd(porCobrarMonto),
-          Icons.payments_outlined, badColor, true, false),
+          Icons.payments_outlined, badColor, true, false,
+          onTap: onPorCobrar),
       _KpiData('Ingresos semana', formatUsd(ingresosSemana),
           Icons.bolt, OlympoColors.accentInkD, true, true),
     ];
@@ -475,8 +477,13 @@ class _KpiData {
   final Color color;
   final bool mono;
   final bool highlight;
+
+  /// Si es null el card no es tocable — hoy solo "Por cobrar" lo es.
+  final VoidCallback? onTap;
+
   const _KpiData(
-      this.label, this.value, this.icon, this.color, this.mono, this.highlight);
+      this.label, this.value, this.icon, this.color, this.mono, this.highlight,
+      {this.onTap});
 }
 
 class _KpiCard extends StatelessWidget {
@@ -500,13 +507,8 @@ class _KpiCard extends StatelessWidget {
         ? (isDark ? OlympoColors.accentInkD : OlympoColors.accentInkL)
         : cs.onSurface;
 
-    return Container(
+    final content = Padding(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(OlympoRadius.card),
-        border: Border.all(color: borderColor),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -523,6 +525,9 @@ class _KpiCard extends StatelessWidget {
                         letterSpacing: .05),
                     overflow: TextOverflow.ellipsis),
               ),
+              // Insinúa que el card abre una pantalla.
+              if (data.onTap != null)
+                Icon(Icons.chevron_right, size: 14, color: labelColor),
             ],
           ),
           const SizedBox(height: 6),
@@ -541,6 +546,30 @@ class _KpiCard extends StatelessWidget {
                     letterSpacing: -.01),
           ),
         ],
+      ),
+    );
+
+    final borde = BoxDecoration(
+      borderRadius: BorderRadius.circular(OlympoRadius.card),
+      border: Border.all(color: borderColor),
+    );
+
+    if (data.onTap == null) {
+      return Container(
+        decoration: borde.copyWith(color: bgColor),
+        child: content,
+      );
+    }
+
+    // El color va en el Material para que el ripple no quede tapado por el
+    // fondo del Container.
+    return Material(
+      color: bgColor,
+      borderRadius: BorderRadius.circular(OlympoRadius.card),
+      child: InkWell(
+        onTap: data.onTap,
+        borderRadius: BorderRadius.circular(OlympoRadius.card),
+        child: Container(decoration: borde, child: content),
       ),
     );
   }

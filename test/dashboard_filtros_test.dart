@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:gym_olympo/features/dashboard/dashboard_screen.dart';
+import 'package:gym_olympo/features/por_cobrar/por_cobrar_screen.dart';
 import 'package:gym_olympo/models/cliente_estatus.dart';
 import 'package:gym_olympo/providers/caja_provider.dart';
 import 'package:gym_olympo/providers/clientes_provider.dart';
@@ -18,6 +20,7 @@ ClienteEstatus _c({
   required String nombre,
   required String tipoDuracion,
   DateTime? fechaFin,
+  double saldo = 0,
 }) =>
     ClienteEstatus(
       clienteId: 'c$membresia',
@@ -32,8 +35,12 @@ ClienteEstatus _c({
       tipoDuracion: tipoDuracion,
       fechaFin: fechaFin,
       pagadoUsd: 0,
-      saldoUsd: 0,
-      estatus: fechaFin == null ? 'Sin plan' : 'Mensual completo',
+      saldoUsd: saldo,
+      estatus: fechaFin == null
+          ? 'Sin plan'
+          : saldo > 0
+              ? 'Pendiente por pagar'
+              : 'Mensual completo',
     );
 
 void main() {
@@ -72,6 +79,7 @@ void main() {
         overrides: [
           clientesEstatusProvider.overrideWith((_) async => clientes),
           vencimientosProvider.overrideWith((_) async => []),
+          porCobrarProvider.overrideWith((_) async => []),
           ingresosSemanaProvider.overrideWith((_) async => 0.0),
         ],
         child: const MaterialApp(home: DashboardScreen()),
@@ -158,6 +166,7 @@ void main() {
         overrides: [
           clientesEstatusProvider.overrideWith((_) async => [clientes.first]),
           vencimientosProvider.overrideWith((_) async => []),
+          porCobrarProvider.overrideWith((_) async => []),
           ingresosSemanaProvider.overrideWith((_) async => 0.0),
         ],
         child: const MaterialApp(home: DashboardScreen()),
@@ -169,5 +178,51 @@ void main() {
 
     expect(find.text('Ningún miembro coincide con el filtro'), findsOneWidget);
     expect(find.text('No hay miembros registrados'), findsNothing);
+  });
+
+  testWidgets('el KPI Por cobrar suma las deudas y abre su pantalla',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final deudor = _c(
+      membresia: 30,
+      nombre: 'Deudor',
+      tipoDuracion: 'mensual',
+      fechaFin: _hoy().add(const Duration(days: 5)),
+      saldo: 12.5,
+    );
+
+    final router = GoRouter(
+      initialLocation: '/dashboard',
+      routes: [
+        GoRoute(path: '/dashboard', builder: (_, _) => const DashboardScreen()),
+        GoRoute(
+            path: '/por-cobrar', builder: (_, _) => const PorCobrarScreen()),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          clientesEstatusProvider.overrideWith((_) async => clientes),
+          vencimientosProvider.overrideWith((_) async => []),
+          porCobrarProvider.overrideWith((_) async => [deudor]),
+          ingresosSemanaProvider.overrideWith((_) async => 0.0),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('\$12,50'), findsOneWidget);
+
+    await tester.tap(find.text('POR COBRAR'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 MIEMBRO POR COBRAR'), findsOneWidget);
+    expect(find.text('Deudor Test'), findsOneWidget);
   });
 }

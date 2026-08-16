@@ -34,3 +34,34 @@ enum EstatusFilter { todos, vigentes, inactivos }
 
 final estatusFilterProvider =
     StateProvider<EstatusFilter>((_) => EstatusFilter.todos);
+
+/// Miembros con un período en curso que aún no está saldado, de mayor a menor
+/// deuda. Los inactivos quedan fuera: no renovaron ni iniciaron, así que su
+/// saldo no es cobrable.
+///
+/// No depende de [searchQueryProvider] — lo que se escriba en el buscador del
+/// directorio no debe alterar el monto por cobrar del gimnasio.
+final porCobrarProvider = FutureProvider<List<ClienteEstatus>>((ref) async {
+  final todos = await ref.read(clientesRepositoryProvider).getEstatus();
+  final enDeuda =
+      todos.where((c) => c.vigente && c.saldoUsd > 0.01).toList();
+  enDeuda.sort((a, b) => b.saldoUsd.compareTo(a.saldoUsd));
+  return enDeuda;
+});
+
+/// Filtro de plan de la pantalla Por cobrar. Deliberadamente separado de
+/// [planFilterProvider] para que el embudo del directorio y esta pantalla no
+/// se pisen.
+final porCobrarFilterProvider =
+    StateProvider<PlanFilter>((_) => PlanFilter.todos);
+
+/// Aplica un [PlanFilter] a una lista de estatus.
+List<ClienteEstatus> filtrarPorPlan(
+        List<ClienteEstatus> list, PlanFilter filtro) =>
+    switch (filtro) {
+      PlanFilter.todos => list,
+      PlanFilter.mensual =>
+        list.where((c) => c.tipoDuracion == 'mensual').toList(),
+      PlanFilter.semanal =>
+        list.where((c) => c.tipoDuracion == 'semanal_fija').toList(),
+    };

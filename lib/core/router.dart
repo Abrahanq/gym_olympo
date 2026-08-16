@@ -9,6 +9,7 @@ import '../features/clientes/cliente_form_screen.dart';
 import '../features/clientes/cliente_detalle_screen.dart';
 import '../features/caja/cierre_caja_screen.dart';
 import '../features/vencimientos/vencimientos_screen.dart';
+import '../features/por_cobrar/por_cobrar_screen.dart';
 import '../features/aforo/aforo_screen.dart';
 import 'shell.dart';
 
@@ -64,6 +65,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
               path: '/vencimientos',
               builder: (_, _) => const VencimientosScreen()),
+          GoRoute(
+              path: '/por-cobrar',
+              builder: (_, _) => const PorCobrarScreen()),
           GoRoute(
               path: '/aforo', builder: (_, _) => const AforoScreen()),
         ],
