@@ -18,7 +18,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 39 · grupo 1"
+    "origen": "Mensuales fila 38 (Alejandra Carrero) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -28,7 +28,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 39 · grupo 2"
+    "origen": "Mensuales fila 38 (Alejandra Carrero) · grupo 2"
    }
   ]
  },
@@ -51,17 +51,27 @@
     "fecha_pago": "2026-06-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 19 · grupo 1"
+    "origen": "Mensuales fila 19 (Heidy Carrero) · grupo 1"
    },
    {
     "plan": "Mensual",
-    "fecha_inicio": "2026-07-16",
+    "fecha_inicio": "2026-07-20",
     "fecha_fin": null,
     "monto_total": 20.0,
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 19 · grupo 2"
+    "origen": "Mensuales fila 19 (Heidy Carrero) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-20",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-19",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 19 (Heidy Carrero) · grupo 3"
    }
   ]
  },
@@ -84,7 +94,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 8 · semana 1"
+    "origen": "Semanales fila 8 (Jessica Carrero) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -94,7 +104,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 8 · semana 2"
+    "origen": "Semanales fila 8 (Jessica Carrero) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -104,7 +114,7 @@
     "fecha_pago": "2026-07-08",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 8 · semana 3"
+    "origen": "Semanales fila 8 (Jessica Carrero) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -114,7 +124,17 @@
     "fecha_pago": "2026-07-20",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 8 · semana 5"
+    "origen": "Semanales fila 8 (Jessica Carrero) · semana 5"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 8 (Jessica Carrero) · semana 9"
    }
   ]
  },
@@ -137,7 +157,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 52 · semana 1"
+    "origen": "Semanales fila 50 (Jose Raul Carrero) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -147,7 +167,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 52 · semana 2"
+    "origen": "Semanales fila 50 (Jose Raul Carrero) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -157,14 +177,14 @@
     "fecha_pago": "2026-07-08",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 52 · semana 3"
+    "origen": "Semanales fila 50 (Jose Raul Carrero) · semana 3"
    }
   ]
  },
  {
   "nombre": "Leida",
   "apellido": "Carrero",
-  "cedula": "SIN-CED-001",
+  "cedula": "SIN-CED-CARRERO-LEIDA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -180,7 +200,7 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Semanales fila 23 · semana 5"
+    "origen": "Semanales fila 21 (Leida Carrero) · semana 5"
    }
   ]
  },
@@ -203,7 +223,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 30 · grupo 1"
+    "origen": "Mensuales fila 29 (Luisana Valentina Carrero) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -213,14 +233,14 @@
     "fecha_pago": "2026-07-20",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 30 · grupo 2"
+    "origen": "Mensuales fila 29 (Luisana Valentina Carrero) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Maria Virginia",
   "apellido": "Carrero",
-  "cedula": "SIN-CED-002",
+  "cedula": "SIN-CED-CARRERO-MARIA-VIRGINIA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -236,7 +256,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 24 · semana 5"
+    "origen": "Semanales fila 22 (Maria Virginia Carrero) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -246,7 +266,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 24 · semana 6"
+    "origen": "Semanales fila 22 (Maria Virginia Carrero) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -256,7 +276,27 @@
     "fecha_pago": "2026-08-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 24 · semana 7"
+    "origen": "Semanales fila 22 (Maria Virginia Carrero) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 22 (Maria Virginia Carrero) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 22 (Maria Virginia Carrero) · semana 9"
    }
   ]
  },
@@ -279,7 +319,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 37 · grupo 1"
+    "origen": "Mensuales fila 36 (Marisol Carrero) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -289,14 +329,14 @@
     "fecha_pago": "2026-07-21",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 37 · grupo 2"
+    "origen": "Mensuales fila 36 (Marisol Carrero) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Roxana",
   "apellido": "Carrero",
-  "cedula": "SIN-CED-003",
+  "cedula": "SIN-CED-CARRERO-ROXANA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -312,7 +352,7 @@
     "fecha_pago": "2026-07-13",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 20 · semana 4"
+    "origen": "Semanales fila 18 (Roxana Carrero) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -322,24 +362,14 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 20 · semana 5"
-   },
-   {
-    "plan": "Semanal",
-    "fecha_inicio": "2026-07-27",
-    "fecha_fin": "2026-08-01",
-    "monto_total": 5.0,
-    "fecha_pago": null,
-    "moneda": null,
-    "metodo": "efectivo",
-    "origen": "Semanales fila 20 · semana 6"
+    "origen": "Semanales fila 18 (Roxana Carrero) · semana 5"
    }
   ]
  },
  {
   "nombre": "Sofia Antonella",
   "apellido": "Carrero",
-  "cedula": "SIN-CED-004",
+  "cedula": "SIN-CED-CARRERO-SOFIA-ANTONELLA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -355,7 +385,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 19 · semana 2"
+    "origen": "Semanales fila 17 (Sofia Antonella Carrero) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -365,7 +395,7 @@
     "fecha_pago": "2026-07-08",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 19 · semana 3"
+    "origen": "Semanales fila 17 (Sofia Antonella Carrero) · semana 3"
    }
   ]
  },
@@ -388,14 +418,14 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 63 · semana 1"
+    "origen": "Semanales fila 60 (Sol Maira Carrero) · semana 1"
    }
   ]
  },
  {
   "nombre": "Isabella",
   "apellido": "Castro",
-  "cedula": "SIN-CED-005",
+  "cedula": "SIN-CED-CASTRO-ISABELLA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -411,7 +441,7 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 50 · grupo 2"
+    "origen": "Mensuales fila 48 (Isabella Castro) · grupo 2"
    }
   ]
  },
@@ -434,24 +464,24 @@
     "fecha_pago": "2026-06-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 25 · grupo 1"
+    "origen": "Mensuales fila 25 (Maria Jose Castro) · grupo 1"
    },
    {
     "plan": "Mensual",
     "fecha_inicio": "2026-07-17",
     "fecha_fin": null,
     "monto_total": 10.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 25 · grupo 2"
+    "origen": "Mensuales fila 25 (Maria Jose Castro) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Neiker",
   "apellido": "Castro",
-  "cedula": "SIN-CED-54",
+  "cedula": "SIN-CED-CASTRO-NEIKER",
   "cedula_placeholder": true,
   "membresia": "54",
   "telefono": "04163652965",
@@ -467,7 +497,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 38 · grupo 1"
+    "origen": "Mensuales fila 37 (Neiker Castro) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -477,7 +507,7 @@
     "fecha_pago": "2026-07-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 38 · grupo 2"
+    "origen": "Mensuales fila 37 (Neiker Castro) · grupo 2"
    }
   ]
  },
@@ -500,7 +530,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 3 · grupo 1"
+    "origen": "Mensuales fila 3 (Yuri Castro) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -510,14 +540,24 @@
     "fecha_pago": "2026-07-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 3 · grupo 2"
+    "origen": "Mensuales fila 3 (Yuri Castro) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 3 (Yuri Castro) · grupo 3"
    }
   ]
  },
  {
   "nombre": "Anyeli",
   "apellido": "Contreras",
-  "cedula": "SIN-CED-007",
+  "cedula": "SIN-CED-CONTRERAS-ANYELI",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -526,14 +566,54 @@
   "observaciones": "",
   "periodos": [
    {
-    "plan": "Mensual",
+    "plan": "Semanal",
     "fecha_inicio": "2026-07-27",
-    "fecha_fin": null,
-    "monto_total": 15.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 49 · grupo 2"
+    "origen": "Semanales fila 37 (Anyeli Contreras) · semana 6"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-03",
+    "fecha_fin": "2026-08-08",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 37 (Anyeli Contreras) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-07-27",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 37 (Anyeli Contreras) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 37 (Anyeli Contreras) · semana 9"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-24",
+    "fecha_fin": "2026-08-29",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 37 (Anyeli Contreras) · semana 10"
    }
   ]
  },
@@ -556,7 +636,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 5 · semana 1"
+    "origen": "Semanales fila 5 (Betania Contreras) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -566,7 +646,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 5 · semana 2"
+    "origen": "Semanales fila 5 (Betania Contreras) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -576,7 +656,7 @@
     "fecha_pago": "2026-07-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 5 · semana 3"
+    "origen": "Semanales fila 5 (Betania Contreras) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -586,7 +666,7 @@
     "fecha_pago": "2026-07-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 5 · semana 4"
+    "origen": "Semanales fila 5 (Betania Contreras) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -596,7 +676,7 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 5 · semana 5"
+    "origen": "Semanales fila 5 (Betania Contreras) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -606,14 +686,14 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 5 · semana 6"
+    "origen": "Semanales fila 5 (Betania Contreras) · semana 6"
    }
   ]
  },
  {
   "nombre": "Brismeidy",
   "apellido": "Contreras",
-  "cedula": "SIN-CED-008",
+  "cedula": "SIN-CED-CONTRERAS-BRISMEIDY",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -629,7 +709,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 62 · semana 1"
+    "origen": "Semanales fila 59 (Brismeidy Contreras) · semana 1"
    }
   ]
  },
@@ -652,7 +732,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 10 · grupo 1"
+    "origen": "Mensuales fila 10 (Deika Contreras) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -662,7 +742,17 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 10 · grupo 2"
+    "origen": "Mensuales fila 10 (Deika Contreras) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 10 (Deika Contreras) · grupo 3"
    }
   ]
  },
@@ -685,7 +775,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 1"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -695,7 +785,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 2"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -705,7 +795,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 3"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -715,7 +805,7 @@
     "fecha_pago": "2026-07-14",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 4"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -725,7 +815,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 5"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -735,7 +825,7 @@
     "fecha_pago": "2026-07-28",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 6"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -745,7 +835,7 @@
     "fecha_pago": "2026-08-05",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 7"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 7"
    },
    {
     "plan": "Semanal",
@@ -755,14 +845,14 @@
     "fecha_pago": "2026-08-11",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 9 · semana 8"
+    "origen": "Semanales fila 9 (Fatima Contreras) · semana 8"
    }
   ]
  },
  {
   "nombre": "Genesis",
   "apellido": "Contreras",
-  "cedula": "SIN-CED-009",
+  "cedula": "SIN-CED-CONTRERAS-GENESIS",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -778,14 +868,14 @@
     "fecha_pago": "2026-07-14",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 68 · semana 4"
+    "origen": "Semanales fila 65 (Genesis Contreras) · semana 4"
    }
   ]
  },
  {
   "nombre": "Glenda",
   "apellido": "Contreras",
-  "cedula": "SIN-CED-010",
+  "cedula": "SIN-CED-CONTRERAS-GLENDA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -801,7 +891,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 16 · semana 2"
+    "origen": "Semanales fila 14 (Glenda Contreras) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -811,7 +901,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 16 · semana 3"
+    "origen": "Semanales fila 14 (Glenda Contreras) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -821,7 +911,7 @@
     "fecha_pago": "2026-07-20",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 16 · semana 4"
+    "origen": "Semanales fila 14 (Glenda Contreras) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -831,27 +921,37 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 16 · semana 5"
+    "origen": "Semanales fila 14 (Glenda Contreras) · semana 5"
    },
    {
     "plan": "Semanal",
     "fecha_inicio": "2026-07-27",
     "fecha_fin": "2026-08-01",
-    "monto_total": 5.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "monto_total": 2.0,
+    "fecha_pago": "2026-08-14",
+    "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 16 · semana 6"
+    "origen": "Semanales fila 14 (Glenda Contreras) · semana 6"
    },
    {
     "plan": "Semanal",
     "fecha_inicio": "2026-08-03",
     "fecha_fin": "2026-08-08",
     "monto_total": 5.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "fecha_pago": "2026-08-14",
+    "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 16 · semana 7"
+    "origen": "Semanales fila 14 (Glenda Contreras) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-14",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 14 (Glenda Contreras) · semana 8"
    }
   ]
  },
@@ -874,7 +974,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 55 · semana 3"
+    "origen": "Semanales fila 53 (Juany Naibel Contreras) · semana 3"
    }
   ]
  },
@@ -897,7 +997,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 60 · semana 1"
+    "origen": "Semanales fila 57 (Kelly Contreras) · semana 1"
    }
   ]
  },
@@ -932,7 +1032,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 28 · semana 3"
+    "origen": "Semanales fila 26 (Maria Fernanda Contreras) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -942,7 +1042,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 57 · semana 3"
+    "origen": "Semanales fila 55 (Maria Fernanda Contreras) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -952,7 +1052,7 @@
     "fecha_pago": null,
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 28 · semana 6"
+    "origen": "Semanales fila 26 (Maria Fernanda Contreras) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -962,14 +1062,14 @@
     "fecha_pago": null,
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 28 · semana 7"
+    "origen": "Semanales fila 26 (Maria Fernanda Contreras) · semana 7"
    }
   ]
  },
  {
   "nombre": "Maria Jose",
   "apellido": "Contreras",
-  "cedula": "SIN-CED-011",
+  "cedula": "SIN-CED-CONTRERAS-MARIA-JOSE",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -985,7 +1085,7 @@
     "fecha_pago": "2026-08-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 52 · grupo 2"
+    "origen": "Mensuales fila 50 (Maria Jose Contreras) · grupo 2"
    }
   ]
  },
@@ -1008,7 +1108,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 11 · semana 1"
+    "origen": "Semanales fila 66 (Maria Yazmina Contreras) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -1018,7 +1118,7 @@
     "fecha_pago": "2026-07-02",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 11 · semana 2"
+    "origen": "Semanales fila 66 (Maria Yazmina Contreras) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -1028,7 +1128,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 11 · semana 3"
+    "origen": "Semanales fila 66 (Maria Yazmina Contreras) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -1038,7 +1138,7 @@
     "fecha_pago": "2026-07-11",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 11 · semana 4"
+    "origen": "Semanales fila 66 (Maria Yazmina Contreras) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -1048,7 +1148,7 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 11 · semana 5"
+    "origen": "Semanales fila 66 (Maria Yazmina Contreras) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -1058,24 +1158,24 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 11 · semana 6"
+    "origen": "Semanales fila 66 (Maria Yazmina Contreras) · semana 6"
    },
    {
-    "plan": "Semanal",
-    "fecha_inicio": "2026-08-03",
-    "fecha_fin": "2026-08-08",
-    "monto_total": 5.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-18",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 11 · semana 7"
+    "origen": "Mensuales fila 55 (Maria Yazmina Contreras) · grupo 3"
    }
   ]
  },
  {
   "nombre": "Maricela",
   "apellido": "Contreras",
-  "cedula": "SIN-CED-106",
+  "cedula": "SIN-CED-CONTRERAS-MARICELA",
   "cedula_placeholder": true,
   "membresia": "106",
   "telefono": "04129860463",
@@ -1091,7 +1191,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 73 · grupo 1"
+    "origen": "Mensuales fila 73 (Maricela Contreras) · grupo 1"
    }
   ]
  },
@@ -1100,31 +1200,31 @@
   "apellido": "Contreras",
   "cedula": "14530094",
   "cedula_placeholder": false,
-  "membresia": "40",
+  "membresia": "",
   "telefono": "04161330789",
   "correo": "",
   "hora": "",
   "observaciones": "",
   "periodos": [
    {
-    "plan": "Mensual",
-    "fecha_inicio": "2026-06-18",
-    "fecha_fin": null,
-    "monto_total": 20.0,
-    "fecha_pago": "2026-06-18",
+    "plan": "Semanal",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-01",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-18",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 27 · grupo 1"
+    "origen": "Semanales fila 38 (Mirian Contreras) · semana 6"
    },
    {
-    "plan": "Mensual",
-    "fecha_inicio": "2026-07-18",
-    "fecha_fin": null,
-    "monto_total": 20.0,
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 27 · grupo 2"
+    "origen": "Semanales fila 38 (Mirian Contreras) · semana 9"
    }
   ]
  },
@@ -1147,7 +1247,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 16 · grupo 1"
+    "origen": "Mensuales fila 16 (Fatima Coronado) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1157,7 +1257,17 @@
     "fecha_pago": "2026-07-24",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 16 · grupo 2"
+    "origen": "Mensuales fila 16 (Fatima Coronado) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 16 (Fatima Coronado) · grupo 3"
    }
   ]
  },
@@ -1180,7 +1290,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 10 · semana 1"
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -1190,7 +1300,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 10 · semana 2"
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -1200,7 +1310,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 10 · semana 3"
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -1210,7 +1320,7 @@
     "fecha_pago": "2026-07-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 10 · semana 4"
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -1220,7 +1330,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 10 · semana 5"
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -1228,9 +1338,9 @@
     "fecha_fin": "2026-08-01",
     "monto_total": 5.0,
     "fecha_pago": null,
-    "moneda": null,
+    "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 10 · semana 6"
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -1240,7 +1350,27 @@
     "fecha_pago": "2026-08-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 10 · semana 7"
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-12",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 10 (Leida Coronado) · semana 9"
    }
   ]
  },
@@ -1263,7 +1393,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 33 · grupo 1"
+    "origen": "Mensuales fila 32 (Mildred Coronado) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1273,14 +1403,14 @@
     "fecha_pago": "2026-07-24",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 33 · grupo 2"
+    "origen": "Mensuales fila 32 (Mildred Coronado) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Yoleida",
   "apellido": "Fernández",
-  "cedula": "SIN-CED-013",
+  "cedula": "SIN-CED-FERNANDEZ-YOLEIDA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -1292,18 +1422,18 @@
     "plan": "Mensual",
     "fecha_inicio": "2026-08-10",
     "fecha_fin": null,
-    "monto_total": 10.0,
+    "monto_total": 20.0,
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 56 · grupo 2"
+    "origen": "Mensuales fila 54 (Yoleida Fernández) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Adela",
   "apellido": "Gonzalez",
-  "cedula": "SIN-CED-014",
+  "cedula": "SIN-CED-GONZALEZ-ADELA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -1319,7 +1449,7 @@
     "fecha_pago": "2026-07-14",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 21 · semana 4"
+    "origen": "Semanales fila 19 (Adela Gonzalez) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -1329,14 +1459,24 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 21 · semana 7"
+    "origen": "Semanales fila 19 (Adela Gonzalez) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-13",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 19 (Adela Gonzalez) · semana 8"
    }
   ]
  },
  {
   "nombre": "Luzmari",
   "apellido": "Guerra",
-  "cedula": "SIN-CED-015",
+  "cedula": "SIN-CED-GUERRA-LUZMARI",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -1352,17 +1492,60 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 27 · semana 6"
+    "origen": "Semanales fila 25 (Luzmari Guerra) · semana 6"
    },
    {
     "plan": "Semanal",
     "fecha_inicio": "2026-08-03",
     "fecha_fin": "2026-08-08",
     "monto_total": 5.0,
+    "fecha_pago": "2026-08-21",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 25 (Luzmari Guerra) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Semanales fila 27 · semana 7"
+    "origen": "Semanales fila 25 (Luzmari Guerra) · semana 9"
+   }
+  ]
+ },
+ {
+  "nombre": "Belkis",
+  "apellido": "Guerrero",
+  "cedula": "13790446",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04262777465",
+  "correo": "belkisgcontreras@gmail.com",
+  "hora": "06:00",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-07-06",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 46 (Belkis Guerrero) · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-06",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-06",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 46 (Belkis Guerrero) · grupo 2"
    }
   ]
  },
@@ -1385,24 +1568,34 @@
     "fecha_pago": "2026-06-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 20 · grupo 1"
+    "origen": "Mensuales fila 20 (Egleimar Fabiana Guerrero) · grupo 1"
    },
    {
     "plan": "Mensual",
     "fecha_inicio": "2026-07-16",
     "fecha_fin": null,
     "monto_total": 10.0,
+    "fecha_pago": "2026-07-16",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 20 (Egleimar Fabiana Guerrero) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 20 · grupo 2"
+    "origen": "Mensuales fila 20 (Egleimar Fabiana Guerrero) · grupo 3"
    }
   ]
  },
  {
   "nombre": "Felicia",
   "apellido": "Guerrero",
-  "cedula": "SIN-CED-016",
+  "cedula": "SIN-CED-GUERRERO-FELICIA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -1418,7 +1611,17 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 33 · semana 7"
+    "origen": "Semanales fila 31 (Felicia Guerrero) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 31 (Felicia Guerrero) · semana 9"
    }
   ]
  },
@@ -1427,7 +1630,7 @@
   "apellido": "Guerrero",
   "cedula": "28652813",
   "cedula_placeholder": false,
-  "membresia": "57",
+  "membresia": "",
   "telefono": "04262238047",
   "correo": "Luisabethguerrero368@gmail.com",
   "hora": "",
@@ -1441,7 +1644,7 @@
     "fecha_pago": "2026-06-16",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 40 · grupo 1"
+    "origen": "Mensuales fila 39 (Luisabeth Guerrero) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1451,7 +1654,7 @@
     "fecha_pago": "2026-07-21",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 40 · grupo 2"
+    "origen": "Mensuales fila 39 (Luisabeth Guerrero) · grupo 2"
    }
   ]
  },
@@ -1474,7 +1677,7 @@
     "fecha_pago": "2026-06-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 26 · grupo 1"
+    "origen": "Mensuales fila 26 (Isamaira Huiza) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1484,7 +1687,17 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 26 · grupo 2"
+    "origen": "Mensuales fila 26 (Isamaira Huiza) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 26 (Isamaira Huiza) · grupo 3"
    }
   ]
  },
@@ -1507,7 +1720,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 1"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -1517,7 +1730,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 2"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -1527,7 +1740,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 3"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -1537,7 +1750,7 @@
     "fecha_pago": "2026-07-12",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 4"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -1547,7 +1760,7 @@
     "fecha_pago": "2026-07-20",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 5"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -1557,7 +1770,7 @@
     "fecha_pago": "2026-07-27",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 6"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -1567,7 +1780,7 @@
     "fecha_pago": "2026-08-04",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 7"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 7"
    },
    {
     "plan": "Semanal",
@@ -1577,7 +1790,17 @@
     "fecha_pago": "2026-08-10",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 13 · semana 8"
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 11 (Sara Maggiorani) · semana 9"
    }
   ]
  },
@@ -1600,7 +1823,7 @@
     "fecha_pago": "2026-06-18",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 28 · grupo 1"
+    "origen": "Mensuales fila 27 (Ruby Mantilla) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1610,7 +1833,17 @@
     "fecha_pago": "2026-08-18",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 28 · grupo 2"
+    "origen": "Mensuales fila 27 (Ruby Mantilla) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-18",
+    "fecha_fin": null,
+    "monto_total": 10.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 27 (Ruby Mantilla) · grupo 3"
    }
   ]
  },
@@ -1633,7 +1866,7 @@
     "fecha_pago": "2026-06-17",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 23 · grupo 1"
+    "origen": "Mensuales fila 23 (Aleida Marquez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1643,7 +1876,7 @@
     "fecha_pago": "2026-07-14",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 23 · grupo 2"
+    "origen": "Mensuales fila 23 (Aleida Marquez) · grupo 2"
    }
   ]
  },
@@ -1666,7 +1899,7 @@
     "fecha_pago": "2026-06-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 22 · grupo 1"
+    "origen": "Mensuales fila 22 (Andreina Marquez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1676,14 +1909,24 @@
     "fecha_pago": "2026-07-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 22 · grupo 2"
+    "origen": "Mensuales fila 22 (Andreina Marquez) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-19",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 22 (Andreina Marquez) · grupo 3"
    }
   ]
  },
  {
   "nombre": "Antoni",
   "apellido": "Marquez",
-  "cedula": "SIN-CED-017",
+  "cedula": "SIN-CED-MARQUEZ-ANTONI",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -1699,24 +1942,24 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 26 · semana 6"
+    "origen": "Semanales fila 24 (Antoni Marquez) · semana 6"
    },
    {
     "plan": "Semanal",
     "fecha_inicio": "2026-08-03",
     "fecha_fin": "2026-08-08",
     "monto_total": 5.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 26 · semana 7"
+    "origen": "Semanales fila 24 (Antoni Marquez) · semana 7"
    }
   ]
  },
  {
   "nombre": "Daniela",
   "apellido": "Marquez",
-  "cedula": "SIN-CED-018",
+  "cedula": "SIN-CED-MARQUEZ-DANIELA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -1732,7 +1975,17 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 32 · semana 7"
+    "origen": "Semanales fila 30 (Daniela Marquez) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 30 (Daniela Marquez) · semana 9"
    }
   ]
  },
@@ -1755,7 +2008,17 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 31 · grupo 2"
+    "origen": "Mensuales fila 30 (Josue Marquez) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-20",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 30 (Josue Marquez) · grupo 3"
    }
   ]
  },
@@ -1778,7 +2041,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 14 · semana 2"
+    "origen": "Semanales fila 12 (Rosa Marquez) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -1788,7 +2051,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 14 · semana 3"
+    "origen": "Semanales fila 12 (Rosa Marquez) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -1798,7 +2061,7 @@
     "fecha_pago": "2026-07-10",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 14 · semana 4"
+    "origen": "Semanales fila 12 (Rosa Marquez) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -1808,7 +2071,7 @@
     "fecha_pago": "2026-07-20",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 14 · semana 5"
+    "origen": "Semanales fila 12 (Rosa Marquez) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -1818,7 +2081,27 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 14 · semana 7"
+    "origen": "Semanales fila 12 (Rosa Marquez) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 (Rosa Marquez) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 12 (Rosa Marquez) · semana 9"
    }
   ]
  },
@@ -1841,7 +2124,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 14 · grupo 1"
+    "origen": "Mensuales fila 14 (Maryuri Martinez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1851,7 +2134,7 @@
     "fecha_pago": "2026-07-14",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 14 · grupo 2"
+    "origen": "Mensuales fila 14 (Maryuri Martinez) · grupo 2"
    }
   ]
  },
@@ -1874,7 +2157,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 17 · semana 2"
+    "origen": "Semanales fila 15 (Maria negra Mendez) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -1884,7 +2167,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 17 · semana 3"
+    "origen": "Semanales fila 15 (Maria negra Mendez) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -1894,7 +2177,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 17 · semana 4"
+    "origen": "Semanales fila 15 (Maria negra Mendez) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -1904,7 +2187,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 17 · semana 5"
+    "origen": "Semanales fila 15 (Maria negra Mendez) · semana 5"
    }
   ]
  },
@@ -1927,7 +2210,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 11 · grupo 1"
+    "origen": "Mensuales fila 11 (Mariangel Mendez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1937,7 +2220,7 @@
     "fecha_pago": "2026-07-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 11 · grupo 2"
+    "origen": "Mensuales fila 11 (Mariangel Mendez) · grupo 2"
    }
   ]
  },
@@ -1960,7 +2243,7 @@
     "fecha_pago": "2026-06-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 7 · grupo 1"
+    "origen": "Mensuales fila 7 (Mileydi Mendez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -1970,7 +2253,17 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 7 · grupo 2"
+    "origen": "Mensuales fila 7 (Mileydi Mendez) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 7 (Mileydi Mendez) · grupo 3"
    }
   ]
  },
@@ -1993,7 +2286,7 @@
     "fecha_pago": "2026-06-16",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 43 · grupo 1"
+    "origen": "Mensuales fila 42 (Neida Janeth Mendez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2003,7 +2296,7 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 43 · grupo 2"
+    "origen": "Mensuales fila 42 (Neida Janeth Mendez) · grupo 2"
    }
   ]
  },
@@ -2026,7 +2319,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 46 · grupo 1"
+    "origen": "Mensuales fila 45 (Oriana Mendez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2036,7 +2329,7 @@
     "fecha_pago": "2026-08-10",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 46 · grupo 2"
+    "origen": "Mensuales fila 45 (Oriana Mendez) · grupo 2"
    }
   ]
  },
@@ -2059,7 +2352,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 65 · semana 1"
+    "origen": "Semanales fila 62 (Yadira Mendez) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -2069,7 +2362,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 65 · semana 2"
+    "origen": "Semanales fila 62 (Yadira Mendez) · semana 2"
    }
   ]
  },
@@ -2092,7 +2385,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 5 · grupo 1"
+    "origen": "Mensuales fila 5 (Armando Molina) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2102,7 +2395,17 @@
     "fecha_pago": "2026-07-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 5 · grupo 2"
+    "origen": "Mensuales fila 5 (Armando Molina) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 5 (Armando Molina) · grupo 3"
    }
   ]
  },
@@ -2125,7 +2428,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 41 · grupo 1"
+    "origen": "Mensuales fila 40 (Diana Ysabel Molina) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2135,7 +2438,7 @@
     "fecha_pago": "2026-07-27",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 41 · grupo 2"
+    "origen": "Mensuales fila 40 (Diana Ysabel Molina) · grupo 2"
    }
   ]
  },
@@ -2158,7 +2461,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 6 · grupo 1"
+    "origen": "Mensuales fila 6 (Emilce Molina) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2168,7 +2471,17 @@
     "fecha_pago": "2026-07-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 6 · grupo 2"
+    "origen": "Mensuales fila 6 (Emilce Molina) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 6 (Emilce Molina) · grupo 3"
    }
   ]
  },
@@ -2191,14 +2504,14 @@
     "fecha_pago": "2026-06-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 65 · grupo 1"
+    "origen": "Mensuales fila 66 (Jesus Adrian Molina) · grupo 1"
    }
   ]
  },
  {
   "nombre": "Niris",
   "apellido": "Molina",
-  "cedula": "SIN-CED-103",
+  "cedula": "SIN-CED-MOLINA-NIRIS",
   "cedula_placeholder": true,
   "membresia": "103",
   "telefono": "04269152029",
@@ -2214,7 +2527,7 @@
     "fecha_pago": "2026-06-25",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 71 · grupo 1"
+    "origen": "Mensuales fila 71 (Niris Molina) · grupo 1"
    }
   ]
  },
@@ -2237,7 +2550,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 59 · semana 1"
+    "origen": "Semanales fila 56 (Omaira Molina) · semana 1"
    }
   ]
  },
@@ -2260,7 +2573,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 34 · grupo 1"
+    "origen": "Mensuales fila 33 (Yakelyn Molina) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2270,14 +2583,14 @@
     "fecha_pago": "2026-07-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 34 · grupo 2"
+    "origen": "Mensuales fila 33 (Yakelyn Molina) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Yenifer",
   "apellido": "Molina",
-  "cedula": "SIN-CED-020",
+  "cedula": "SIN-CED-MOLINA-YENIFER",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -2293,7 +2606,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 18 · semana 2"
+    "origen": "Semanales fila 16 (Yenifer Molina) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -2303,7 +2616,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 18 · semana 3"
+    "origen": "Semanales fila 16 (Yenifer Molina) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -2313,7 +2626,7 @@
     "fecha_pago": "2026-07-13",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 18 · semana 4"
+    "origen": "Semanales fila 16 (Yenifer Molina) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -2323,7 +2636,7 @@
     "fecha_pago": "2026-07-21",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 18 · semana 5"
+    "origen": "Semanales fila 16 (Yenifer Molina) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -2333,7 +2646,50 @@
     "fecha_pago": "2026-08-10",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 18 · semana 8"
+    "origen": "Semanales fila 16 (Yenifer Molina) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 16 (Yenifer Molina) · semana 9"
+   }
+  ]
+ },
+ {
+  "nombre": "Jesus Adrian",
+  "apellido": "Montilva",
+  "cedula": "34017192",
+  "cedula_placeholder": false,
+  "membresia": "",
+  "telefono": "04161760818",
+  "correo": "jesusadrianmontilva6@gmail.com",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-06-22",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-07-01",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 52 (Jesus Adrian Montilva) · grupo 1"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-10",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 52 (Jesus Adrian Montilva) · grupo 3"
    }
   ]
  },
@@ -2356,7 +2712,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 44 · grupo 1"
+    "origen": "Mensuales fila 43 (Marianela Montilva) · grupo 1"
    }
   ]
  },
@@ -2379,7 +2735,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 3 · semana 1"
+    "origen": "Semanales fila 3 (Dally Montoya) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -2389,7 +2745,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 3 · semana 2"
+    "origen": "Semanales fila 3 (Dally Montoya) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -2399,7 +2755,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 3 · semana 3"
+    "origen": "Semanales fila 3 (Dally Montoya) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -2409,7 +2765,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 3 · semana 4"
+    "origen": "Semanales fila 3 (Dally Montoya) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -2419,7 +2775,7 @@
     "fecha_pago": "2026-07-21",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 3 · semana 5"
+    "origen": "Semanales fila 3 (Dally Montoya) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -2429,7 +2785,7 @@
     "fecha_pago": "2026-08-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 3 · semana 6"
+    "origen": "Semanales fila 3 (Dally Montoya) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -2439,7 +2795,7 @@
     "fecha_pago": "2026-08-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 3 · semana 7"
+    "origen": "Semanales fila 3 (Dally Montoya) · semana 7"
    }
   ]
  },
@@ -2462,7 +2818,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 4 · grupo 1"
+    "origen": "Mensuales fila 4 (Lidys Yamilet Montoya) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2472,7 +2828,17 @@
     "fecha_pago": "2026-07-17",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 4 · grupo 2"
+    "origen": "Mensuales fila 4 (Lidys Yamilet Montoya) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-19",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 4 (Lidys Yamilet Montoya) · grupo 3"
    }
   ]
  },
@@ -2495,7 +2861,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 36 · semana 1"
+    "origen": "Semanales fila 34 (Rosalinda Montoya) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -2505,7 +2871,17 @@
     "fecha_pago": "2026-08-11",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 36 · semana 8"
+    "origen": "Semanales fila 34 (Rosalinda Montoya) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 34 (Rosalinda Montoya) · semana 9"
    }
   ]
  },
@@ -2528,7 +2904,7 @@
     "fecha_pago": "2026-07-16",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 2 · grupo 2"
+    "origen": "Mensuales fila 2 (Adriana Mora) · grupo 2"
    }
   ]
  },
@@ -2551,14 +2927,14 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 54 · semana 3"
+    "origen": "Semanales fila 52 (Ana Gabriela Mora) · semana 3"
    }
   ]
  },
  {
   "nombre": "Marina",
   "apellido": "Mora",
-  "cedula": "SIN-CED-52",
+  "cedula": "SIN-CED-MORA-MARINA",
   "cedula_placeholder": true,
   "membresia": "52",
   "telefono": "",
@@ -2574,7 +2950,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 36 · grupo 1"
+    "origen": "Mensuales fila 35 (Marina Mora) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2584,7 +2960,17 @@
     "fecha_pago": "2026-07-21",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 36 · grupo 2"
+    "origen": "Mensuales fila 35 (Marina Mora) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-22",
+    "fecha_fin": null,
+    "monto_total": 15.0,
+    "fecha_pago": "2026-08-21",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 35 (Marina Mora) · grupo 3"
    }
   ]
  },
@@ -2607,7 +2993,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 62 · grupo 1"
+    "origen": "Mensuales fila 63 (Zolandy Mora) · grupo 1"
    }
   ]
  },
@@ -2630,7 +3016,7 @@
     "fecha_pago": "2026-06-30",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 24 · grupo 1"
+    "origen": "Mensuales fila 24 (Alix Morales) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2640,7 +3026,17 @@
     "fecha_pago": "2026-07-16",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 24 · grupo 2"
+    "origen": "Mensuales fila 24 (Alix Morales) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 24 (Alix Morales) · grupo 3"
    }
   ]
  },
@@ -2663,7 +3059,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 29 · grupo 1"
+    "origen": "Mensuales fila 28 (Anyelimar Moreno) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2673,7 +3069,7 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 29 · grupo 2"
+    "origen": "Mensuales fila 28 (Anyelimar Moreno) · grupo 2"
    }
   ]
  },
@@ -2696,17 +3092,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 76 · grupo 1"
-   },
-   {
-    "plan": "Mensual",
-    "fecha_inicio": "2026-07-29",
-    "fecha_fin": null,
-    "monto_total": 20.0,
-    "fecha_pago": null,
-    "moneda": null,
-    "metodo": "efectivo",
-    "origen": "Mensuales fila 76 · grupo 2"
+    "origen": "Mensuales fila 76 (Brayan Moreno) · grupo 1"
    }
   ]
  },
@@ -2729,7 +3115,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 48 · grupo 1"
+    "origen": "Mensuales fila 47 (Virginia Moreno) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2739,7 +3125,7 @@
     "fecha_pago": "2026-08-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 48 · grupo 2"
+    "origen": "Mensuales fila 47 (Virginia Moreno) · grupo 2"
    }
   ]
  },
@@ -2762,7 +3148,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 12 · grupo 1"
+    "origen": "Mensuales fila 12 (Josefa Newman) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2772,7 +3158,7 @@
     "fecha_pago": "2026-07-13",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 12 · grupo 2"
+    "origen": "Mensuales fila 12 (Josefa Newman) · grupo 2"
    }
   ]
  },
@@ -2795,7 +3181,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 15 · grupo 1"
+    "origen": "Mensuales fila 15 (Yoelsy Paez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2805,7 +3191,17 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 15 · grupo 2"
+    "origen": "Mensuales fila 15 (Yoelsy Paez) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-18",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 15 (Yoelsy Paez) · grupo 3"
    }
   ]
  },
@@ -2828,7 +3224,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 15 · semana 2"
+    "origen": "Semanales fila 13 (Leidy Pavon) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -2836,9 +3232,9 @@
     "fecha_fin": "2026-07-11",
     "monto_total": 5.0,
     "fecha_pago": null,
-    "moneda": null,
+    "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 15 · semana 3"
+    "origen": "Semanales fila 13 (Leidy Pavon) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -2848,7 +3244,7 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 15 · semana 6"
+    "origen": "Semanales fila 13 (Leidy Pavon) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -2858,7 +3254,7 @@
     "fecha_pago": "2026-08-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 15 · semana 7"
+    "origen": "Semanales fila 13 (Leidy Pavon) · semana 7"
    },
    {
     "plan": "Semanal",
@@ -2868,7 +3264,17 @@
     "fecha_pago": "2026-08-11",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 15 · semana 8"
+    "origen": "Semanales fila 13 (Leidy Pavon) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-20",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 13 (Leidy Pavon) · semana 9"
    }
   ]
  },
@@ -2891,7 +3297,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 12 · semana 1"
+    "origen": "Semanales fila 67 (Antonela Perez) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -2901,7 +3307,7 @@
     "fecha_pago": "2026-07-02",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 12 · semana 2"
+    "origen": "Semanales fila 67 (Antonela Perez) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -2911,7 +3317,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 12 · semana 3"
+    "origen": "Semanales fila 67 (Antonela Perez) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -2921,7 +3327,7 @@
     "fecha_pago": "2026-07-11",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 12 · semana 4"
+    "origen": "Semanales fila 67 (Antonela Perez) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -2931,7 +3337,7 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 12 · semana 5"
+    "origen": "Semanales fila 67 (Antonela Perez) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -2941,17 +3347,17 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 12 · semana 6"
+    "origen": "Semanales fila 67 (Antonela Perez) · semana 6"
    },
    {
-    "plan": "Semanal",
-    "fecha_inicio": "2026-08-03",
-    "fecha_fin": "2026-08-08",
-    "monto_total": 5.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-18",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 12 · semana 7"
+    "origen": "Mensuales fila 56 (Antonela Perez) · grupo 3"
    }
   ]
  },
@@ -2960,7 +3366,7 @@
   "apellido": "Perez",
   "cedula": "31763934",
   "cedula_placeholder": false,
-  "membresia": "21",
+  "membresia": "",
   "telefono": "04160654327",
   "correo": "cp2101219@gmail.com",
   "hora": "18:15",
@@ -2974,17 +3380,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 9 · grupo 1"
-   },
-   {
-    "plan": "Mensual",
-    "fecha_inicio": "2026-07-06",
-    "fecha_fin": null,
-    "monto_total": 20.0,
-    "fecha_pago": "2026-07-06",
-    "moneda": "USD",
-    "metodo": "efectivo",
-    "origen": "Mensuales fila 47 · grupo 1"
+    "origen": "Mensuales fila 9 (Carlos Perez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -2994,17 +3390,17 @@
     "fecha_pago": "2026-07-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 9 · grupo 2"
+    "origen": "Mensuales fila 9 (Carlos Perez) · grupo 2"
    },
    {
     "plan": "Mensual",
-    "fecha_inicio": "2026-08-06",
+    "fecha_inicio": "2026-08-15",
     "fecha_fin": null,
     "monto_total": 20.0,
-    "fecha_pago": "2026-08-06",
-    "moneda": "USD",
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 47 · grupo 2"
+    "origen": "Mensuales fila 9 (Carlos Perez) · grupo 3"
    }
   ]
  },
@@ -3027,7 +3423,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 4 · semana 1"
+    "origen": "Semanales fila 4 (Elizabeth Perez) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3037,7 +3433,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 4 · semana 2"
+    "origen": "Semanales fila 4 (Elizabeth Perez) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -3047,7 +3443,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 4 · semana 3"
+    "origen": "Semanales fila 4 (Elizabeth Perez) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -3057,7 +3453,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 4 · semana 4"
+    "origen": "Semanales fila 4 (Elizabeth Perez) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -3067,7 +3463,7 @@
     "fecha_pago": "2026-07-21",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 4 · semana 5"
+    "origen": "Semanales fila 4 (Elizabeth Perez) · semana 5"
    }
   ]
  },
@@ -3076,7 +3472,7 @@
   "apellido": "Perez",
   "cedula": "18577223",
   "cedula_placeholder": false,
-  "membresia": "51",
+  "membresia": "",
   "telefono": "04121913457",
   "correo": "jorge0188@gmail.com",
   "hora": "18:15",
@@ -3090,17 +3486,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 32 · grupo 1"
-   },
-   {
-    "plan": "Mensual",
-    "fecha_inicio": "2026-06-22",
-    "fecha_fin": null,
-    "monto_total": 20.0,
-    "fecha_pago": "2026-07-01",
-    "moneda": "VES",
-    "metodo": "efectivo",
-    "origen": "Mensuales fila 54 · grupo 1"
+    "origen": "Mensuales fila 31 (Jorge Perez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3110,17 +3496,30 @@
     "fecha_pago": "2026-07-24",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 32 · grupo 2"
-   },
+    "origen": "Mensuales fila 31 (Jorge Perez) · grupo 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Alexander",
+  "apellido": "Peña",
+  "cedula": "SIN-CED-PENA-ALEXANDER",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
    {
-    "plan": "Mensual",
-    "fecha_inicio": "2026-08-10",
-    "fecha_fin": null,
-    "monto_total": 20.0,
-    "fecha_pago": "2026-08-10",
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 54 · grupo 2"
+    "origen": "Semanales fila 36 (Alexander Peña) · semana 9"
    }
   ]
  },
@@ -3143,7 +3542,7 @@
     "fecha_pago": "2026-06-18",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 67 · grupo 1"
+    "origen": "Mensuales fila 68 (Ariana Ramirez) · grupo 1"
    }
   ]
  },
@@ -3166,7 +3565,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 61 · grupo 1"
+    "origen": "Mensuales fila 62 (Diomary Ramirez) · grupo 1"
    },
    {
     "plan": "Semanal",
@@ -3176,7 +3575,17 @@
     "fecha_pago": "2026-08-04",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 34 · semana 7"
+    "origen": "Semanales fila 32 (Diomary Ramirez) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 32 (Diomary Ramirez) · semana 9"
    }
   ]
  },
@@ -3199,7 +3608,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 66 · semana 1"
+    "origen": "Semanales fila 63 (Genesis Ramirez) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3209,7 +3618,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 66 · semana 2"
+    "origen": "Semanales fila 63 (Genesis Ramirez) · semana 2"
    }
   ]
  },
@@ -3232,7 +3641,7 @@
     "fecha_pago": "2026-06-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 18 · grupo 1"
+    "origen": "Mensuales fila 18 (Milagros Ramirez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3242,14 +3651,24 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 18 · grupo 2"
+    "origen": "Mensuales fila 18 (Milagros Ramirez) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-16",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 18 (Milagros Ramirez) · grupo 3"
    }
   ]
  },
  {
   "nombre": "Nellymar",
   "apellido": "Ramirez",
-  "cedula": "SIN-CED-022",
+  "cedula": "SIN-CED-RAMIREZ-NELLYMAR",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -3265,7 +3684,27 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 29 · semana 7"
+    "origen": "Semanales fila 27 (Nellymar Ramirez) · semana 7"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-13",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 27 (Nellymar Ramirez) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-22",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 27 (Nellymar Ramirez) · semana 9"
    }
   ]
  },
@@ -3288,7 +3727,7 @@
     "fecha_pago": "2026-06-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 21 · grupo 1"
+    "origen": "Mensuales fila 21 (Estefanny Rodriguez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3298,7 +3737,7 @@
     "fecha_pago": "2026-07-21",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 21 · grupo 2"
+    "origen": "Mensuales fila 21 (Estefanny Rodriguez) · grupo 2"
    },
    {
     "plan": "Mensual",
@@ -3308,7 +3747,7 @@
     "fecha_pago": "2026-07-21",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 21 · grupo 3"
+    "origen": "Mensuales fila 21 (Estefanny Rodriguez) · grupo 3"
    }
   ]
  },
@@ -3331,7 +3770,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 75 · grupo 1"
+    "origen": "Mensuales fila 75 (Adrian Rujano) · grupo 1"
    }
   ]
  },
@@ -3354,7 +3793,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 8 · grupo 1"
+    "origen": "Mensuales fila 8 (Alexmar Rujano) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3364,7 +3803,17 @@
     "fecha_pago": "2026-07-16",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 8 · grupo 2"
+    "origen": "Mensuales fila 8 (Alexmar Rujano) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-18",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 8 (Alexmar Rujano) · grupo 3"
    }
   ]
  },
@@ -3387,7 +3836,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 72 · grupo 1"
+    "origen": "Mensuales fila 72 (Johana Rujano) · grupo 1"
    }
   ]
  },
@@ -3410,7 +3859,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 45 · grupo 1"
+    "origen": "Mensuales fila 44 (Sandry Rujano) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3420,7 +3869,7 @@
     "fecha_pago": "2026-08-03",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 45 · grupo 2"
+    "origen": "Mensuales fila 44 (Sandry Rujano) · grupo 2"
    }
   ]
  },
@@ -3443,7 +3892,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 68 · grupo 1"
+    "origen": "Mensuales fila 69 (Yarimar Rujano) · grupo 1"
    }
   ]
  },
@@ -3466,7 +3915,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 35 · grupo 1"
+    "origen": "Mensuales fila 34 (Albany Sanchez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3476,7 +3925,7 @@
     "fecha_pago": "2026-07-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 35 · grupo 2"
+    "origen": "Mensuales fila 34 (Albany Sanchez) · grupo 2"
    }
   ]
  },
@@ -3499,7 +3948,7 @@
     "fecha_pago": "2026-06-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 13 · grupo 1"
+    "origen": "Mensuales fila 13 (Noreima Sanchez) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3509,14 +3958,24 @@
     "fecha_pago": "2026-07-15",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 13 · grupo 2"
+    "origen": "Mensuales fila 13 (Noreima Sanchez) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": "2026-08-15",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 13 (Noreima Sanchez) · grupo 3"
    }
   ]
  },
  {
   "nombre": "Olga",
   "apellido": "Sanchez",
-  "cedula": "SIN-CED-023",
+  "cedula": "SIN-CED-SANCHEZ-OLGA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "04167271030",
@@ -3532,7 +3991,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 61 · semana 1"
+    "origen": "Semanales fila 58 (Olga Sanchez) · semana 1"
    }
   ]
  },
@@ -3555,7 +4014,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 31 · semana 1"
+    "origen": "Semanales fila 29 (Yajaira Sanchez) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3565,7 +4024,7 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 31 · semana 7"
+    "origen": "Semanales fila 29 (Yajaira Sanchez) · semana 7"
    },
    {
     "plan": "Semanal",
@@ -3575,14 +4034,24 @@
     "fecha_pago": "2026-08-10",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 31 · semana 8"
+    "origen": "Semanales fila 29 (Yajaira Sanchez) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 29 (Yajaira Sanchez) · semana 9"
    }
   ]
  },
  {
   "nombre": "Yoselin",
   "apellido": "Sanchez",
-  "cedula": "SIN-CED-024",
+  "cedula": "SIN-CED-SANCHEZ-YOSELIN",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "04168714341",
@@ -3598,7 +4067,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 64 · semana 1"
+    "origen": "Semanales fila 61 (Yoselin Sanchez) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3608,7 +4077,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 64 · semana 2"
+    "origen": "Semanales fila 61 (Yoselin Sanchez) · semana 2"
    }
   ]
  },
@@ -3631,7 +4100,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 30 · semana 1"
+    "origen": "Semanales fila 28 (Yrene Sanchez) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3641,7 +4110,7 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 30 · semana 7"
+    "origen": "Semanales fila 28 (Yrene Sanchez) · semana 7"
    },
    {
     "plan": "Semanal",
@@ -3651,7 +4120,17 @@
     "fecha_pago": "2026-08-10",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 30 · semana 8"
+    "origen": "Semanales fila 28 (Yrene Sanchez) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-17",
+    "moneda": "VES",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 28 (Yrene Sanchez) · semana 9"
    }
   ]
  },
@@ -3674,7 +4153,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 6 · semana 1"
+    "origen": "Semanales fila 6 (Isabel Cristina Santiago) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3684,7 +4163,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 6 · semana 2"
+    "origen": "Semanales fila 6 (Isabel Cristina Santiago) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -3694,7 +4173,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 6 · semana 3"
+    "origen": "Semanales fila 6 (Isabel Cristina Santiago) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -3704,7 +4183,7 @@
     "fecha_pago": "2026-07-17",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 6 · semana 4"
+    "origen": "Semanales fila 6 (Isabel Cristina Santiago) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -3714,7 +4193,7 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 6 · semana 5"
+    "origen": "Semanales fila 6 (Isabel Cristina Santiago) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -3724,7 +4203,7 @@
     "fecha_pago": "2026-08-03",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 6 · semana 7"
+    "origen": "Semanales fila 6 (Isabel Cristina Santiago) · semana 7"
    }
   ]
  },
@@ -3747,7 +4226,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 67 · semana 1"
+    "origen": "Semanales fila 64 (Maria Santiago) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3757,14 +4236,47 @@
     "fecha_pago": "2026-06-22",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 67 · semana 2"
+    "origen": "Semanales fila 64 (Maria Santiago) · semana 2"
+   }
+  ]
+ },
+ {
+  "nombre": "Eduar \"Bam Bam\"",
+  "apellido": "Sierra",
+  "cedula": "SIN-CED-SIERRA-EDUAR-BAM-BAM",
+  "cedula_placeholder": true,
+  "membresia": "",
+  "telefono": "",
+  "correo": "",
+  "hora": "",
+  "observaciones": "",
+  "periodos": [
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-10",
+    "fecha_fin": "2026-08-15",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 35 (Eduar \"Bam Bam\" Sierra) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Semanales fila 35 (Eduar \"Bam Bam\" Sierra) · semana 9"
    }
   ]
  },
  {
   "nombre": "Anyoelis",
   "apellido": "Torrealba",
-  "cedula": "SIN-CED-025",
+  "cedula": "SIN-CED-TORREALBA-ANYOELIS",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -3780,14 +4292,14 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 55 · grupo 2"
+    "origen": "Mensuales fila 53 (Anyoelis Torrealba) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Maira",
   "apellido": "Velazco",
-  "cedula": "SIN-CED-026",
+  "cedula": "SIN-CED-VELAZCO-MAIRA",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -3803,7 +4315,27 @@
     "fecha_pago": "2026-08-11",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 35 · semana 8"
+    "origen": "Semanales fila 33 (Maira Velazco) · semana 8"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-17",
+    "fecha_fin": "2026-08-22",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-20",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 33 (Maira Velazco) · semana 9"
+   },
+   {
+    "plan": "Semanal",
+    "fecha_inicio": "2026-08-24",
+    "fecha_fin": "2026-08-29",
+    "monto_total": 5.0,
+    "fecha_pago": "2026-08-21",
+    "moneda": "USD",
+    "metodo": "efectivo",
+    "origen": "Semanales fila 33 (Maira Velazco) · semana 10"
    }
   ]
  },
@@ -3826,7 +4358,7 @@
     "fecha_pago": "2026-07-23",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 17 · grupo 1"
+    "origen": "Mensuales fila 17 (Maria Velazco) · grupo 1"
    },
    {
     "plan": "Mensual",
@@ -3836,14 +4368,24 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 17 · grupo 2"
+    "origen": "Mensuales fila 17 (Maria Velazco) · grupo 2"
+   },
+   {
+    "plan": "Mensual",
+    "fecha_inicio": "2026-08-15",
+    "fecha_fin": null,
+    "monto_total": 20.0,
+    "fecha_pago": null,
+    "moneda": null,
+    "metodo": "efectivo",
+    "origen": "Mensuales fila 17 (Maria Velazco) · grupo 3"
    }
   ]
  },
  {
   "nombre": "Migleily",
   "apellido": "Velazco",
-  "cedula": "SIN-CED-107",
+  "cedula": "SIN-CED-VELAZCO-MIGLEILY",
   "cedula_placeholder": true,
   "membresia": "107",
   "telefono": "",
@@ -3859,7 +4401,7 @@
     "fecha_pago": "2026-06-29",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 74 · grupo 1"
+    "origen": "Mensuales fila 74 (Migleily Velazco) · grupo 1"
    }
   ]
  },
@@ -3882,7 +4424,7 @@
     "fecha_pago": "2026-06-24",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 70 · grupo 1"
+    "origen": "Mensuales fila 70 (Nazareth Vivas) · grupo 1"
    }
   ]
  },
@@ -3905,7 +4447,7 @@
     "fecha_pago": "2026-06-22",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 7 · semana 1"
+    "origen": "Semanales fila 7 (Lismary Zambrano) · semana 1"
    },
    {
     "plan": "Semanal",
@@ -3915,7 +4457,7 @@
     "fecha_pago": "2026-07-06",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 7 · semana 2"
+    "origen": "Semanales fila 7 (Lismary Zambrano) · semana 2"
    },
    {
     "plan": "Semanal",
@@ -3925,7 +4467,7 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 7 · semana 3"
+    "origen": "Semanales fila 7 (Lismary Zambrano) · semana 3"
    },
    {
     "plan": "Semanal",
@@ -3935,26 +4477,26 @@
     "fecha_pago": "2026-07-17",
     "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 7 · semana 4"
+    "origen": "Semanales fila 7 (Lismary Zambrano) · semana 4"
    },
    {
     "plan": "Semanal",
     "fecha_inicio": "2026-07-20",
     "fecha_fin": "2026-07-25",
     "monto_total": 5.0,
-    "fecha_pago": null,
-    "moneda": null,
+    "fecha_pago": "2026-08-14",
+    "moneda": "VES",
     "metodo": "efectivo",
-    "origen": "Semanales fila 7 · semana 5"
+    "origen": "Semanales fila 7 (Lismary Zambrano) · semana 5"
    }
   ]
  },
  {
   "nombre": "Marbelis",
   "apellido": "Zambrano",
-  "cedula": "SIN-CED-58",
+  "cedula": "SIN-CED-ZAMBRANO-MARBELIS",
   "cedula_placeholder": true,
-  "membresia": "58",
+  "membresia": "",
   "telefono": "",
   "correo": "",
   "hora": "",
@@ -3968,14 +4510,14 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 42 · grupo 2"
+    "origen": "Mensuales fila 41 (Marbelis Zambrano) · grupo 2"
    }
   ]
  },
  {
   "nombre": "Dariany",
   "apellido": "molina",
-  "cedula": "SIN-CED-029",
+  "cedula": "SIN-CED-MOLINA-DARIANY",
   "cedula_placeholder": true,
   "membresia": "",
   "telefono": "",
@@ -3991,7 +4533,7 @@
     "fecha_pago": "2026-07-14",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 22 · semana 4"
+    "origen": "Semanales fila 20 (Dariany molina) · semana 4"
    },
    {
     "plan": "Semanal",
@@ -4001,7 +4543,7 @@
     "fecha_pago": "2026-07-20",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Semanales fila 22 · semana 5"
+    "origen": "Semanales fila 20 (Dariany molina) · semana 5"
    },
    {
     "plan": "Semanal",
@@ -4011,7 +4553,7 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Semanales fila 22 · semana 6"
+    "origen": "Semanales fila 20 (Dariany molina) · semana 6"
    },
    {
     "plan": "Semanal",
@@ -4021,40 +4563,30 @@
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Semanales fila 22 · semana 7"
+    "origen": "Semanales fila 20 (Dariany molina) · semana 7"
    }
   ]
  },
  {
   "nombre": "Sara Karina",
   "apellido": "sanchez",
-  "cedula": "18578999",
-  "cedula_placeholder": false,
+  "cedula": "SIN-CED-SANCHEZ-SARA-KARINA",
+  "cedula_placeholder": true,
   "membresia": "",
-  "telefono": "04169748663",
-  "correo": "saraksanchez1987@gmail.com",
+  "telefono": "",
+  "correo": "",
   "hora": "",
   "observaciones": "",
   "periodos": [
    {
-    "plan": "Semanal",
-    "fecha_inicio": "2026-06-22",
-    "fecha_fin": "2026-06-27",
-    "monto_total": 5.0,
-    "fecha_pago": "2026-06-22",
-    "moneda": "USD",
-    "metodo": "efectivo",
-    "origen": "Semanales fila 58 · semana 1"
-   },
-   {
     "plan": "Mensual",
     "fecha_inicio": "2026-08-10",
     "fecha_fin": null,
-    "monto_total": 10.0,
+    "monto_total": 18.0,
     "fecha_pago": null,
     "moneda": null,
     "metodo": "efectivo",
-    "origen": "Mensuales fila 53 · grupo 2"
+    "origen": "Mensuales fila 51 (Sara Karina sanchez) · grupo 2"
    }
   ]
  },
@@ -4077,7 +4609,7 @@
     "fecha_pago": "2026-07-27",
     "moneda": "USD",
     "metodo": "efectivo",
-    "origen": "Mensuales fila 51 · grupo 2"
+    "origen": "Mensuales fila 49 (Zorail sanchez) · grupo 2"
    }
   ]
  }

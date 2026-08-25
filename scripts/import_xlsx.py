@@ -13,9 +13,11 @@ Uso:
     python3 scripts/import_xlsx.py --out <dir>     # otro directorio de salida
 
 Salidas (scripts/out/):
-    import_data.json   estructura normalizada, auditable
-    import.sql         carga idempotente, una sola transacción
-    import_cierres.sql cierres de caja históricos (opcional, se corre aparte)
+    import_data.json      estructura normalizada, auditable
+    import.sql            carga idempotente, una sola transacción
+    import_cierres.sql    cierres de caja históricos (opcional, se corre aparte)
+    fix_placeholders.sql  renombra las cédulas SIN-CED-nnn de cargas viejas al
+                          esquema estable derivado del nombre (una sola vez)
 
 No requiere dependencias: lee el .xlsx con zipfile + ElementTree de la stdlib.
 El SQL se pega en el SQL Editor de Supabase (corre como owner, salta RLS).
@@ -138,6 +140,15 @@ def norm_telefono(v):
     return d
 
 
+# Ventana de fechas plausibles. Fuera de esto es un tipeo de la hoja (un serial
+# con un dígito de más), no una fecha real: se descarta y se reporta.
+FECHA_MIN = date(2024, 1, 1)
+FECHA_MAX = date.today() + timedelta(days=400)
+
+# Celdas de fecha descartadas por implausibles: (origen, columna, valor_leido).
+ANOMALIAS_FECHA = []
+
+
 def serial_to_date(v):
     """Serial de Excel (base 1899-12-30) -> date. None si no aplica."""
     s = as_text(v)
@@ -155,6 +166,17 @@ def serial_to_date(v):
             return date(y, mo, d)
         except ValueError:
             return None
+    return None
+
+
+def fecha_plausible(v, origen, columna):
+    """serial_to_date + descarte de fechas imposibles, con reporte."""
+    f = serial_to_date(v)
+    if f is None:
+        return None
+    if FECHA_MIN <= f <= FECHA_MAX:
+        return f
+    ANOMALIAS_FECHA.append((origen, columna, f))
     return None
 
 
@@ -271,8 +293,9 @@ def leer_mensuales(rows):
             observaciones=notas.strip(),
         )
         for gi, g in enumerate(GRUPOS_M, start=1):
-            f_ini = serial_to_date(r.get(g))
-            f_pag = serial_to_date(r.get(g + 1))
+            origen = f"Mensuales fila {i} ({nombre} {apellido}) · grupo {gi}"
+            f_ini = fecha_plausible(r.get(g), origen, "Fecha de Inicio")
+            f_pag = fecha_plausible(r.get(g + 1), origen, "Fecha de pago")
             tipo = r.get(g + 2)
             monto = parse_monto(r.get(g + 3))
             if not (f_ini or f_pag or tipo or monto):
@@ -288,7 +311,7 @@ def leer_mensuales(rows):
                 fecha_pago=(f_pag or f_ini) if moneda else None,
                 moneda=moneda,
                 metodo=infer_metodo(notas),
-                origen=f"Mensuales fila {i} · grupo {gi}",
+                origen=origen,
             ))
         personas.append(p)
     return personas
@@ -339,7 +362,8 @@ def leer_semanales(rows):
             correo=as_text(r.get(COL_S["correo"])).strip(),
         )
         for si, (col, ini, fin) in enumerate(semanas, start=1):
-            f_pag = serial_to_date(r.get(col))
+            origen = f"Semanales fila {i} ({nombre} {apellido}) · semana {si}"
+            f_pag = fecha_plausible(r.get(col), origen, "Fecha de pago")
             tipo = r.get(col + 1)
             monto = parse_monto(r.get(col + 2))
             if not (f_pag or tipo or monto):
@@ -354,7 +378,7 @@ def leer_semanales(rows):
                 monto_total=monto or DEFAULT_SEMANAL_USD,
                 fecha_pago=f_pag if moneda else None,
                 moneda=moneda,
-                origen=f"Semanales fila {i} · semana {si}",
+                origen=origen,
             ))
         personas.append(p)
     return personas
@@ -401,6 +425,23 @@ def fusionar(personas):
     ]
     usables = [p for p in personas if p.cedula not in conflict]
 
+    # Membresía repetida entre dos personas distintas: la hoja reusó el número.
+    # NO sirve para fusionar (uniría a dos socios en uno solo), pero tampoco es
+    # motivo para excluirlos: se ignora como clave y se reporta.
+    memb_names = {}
+    for p in usables:
+        if p.membresia:
+            memb_names.setdefault(p.membresia, set()).add(p._key_name)
+    memb_ambiguas = {m for m, n in memb_names.items() if len(n) > 1}
+    memb_repetidas = [
+        (m, sorted({f"{p.nombre} {p.apellido}" for p in usables if p.membresia == m}))
+        for m in sorted(memb_ambiguas, key=lambda x: (len(x), x))
+    ]
+    # El número queda sin dueño: lo asigna la secuencia.
+    for p in usables:
+        if p.membresia in memb_ambiguas:
+            p.membresia = ""
+
     uf = UF(len(usables))
     for clave in ("cedula", "membresia", "_key_name"):
         idx = {}
@@ -433,17 +474,21 @@ def fusionar(personas):
         base.periodos.sort(key=lambda x: x.fecha_inicio)
         fusionadas.append(base)
 
-    # Placeholder para quien no tiene cédula.
-    n = 0
+    # Placeholder para quien no tiene cédula. Se deriva del NOMBRE, no de la
+    # posición en la lista: un correlativo (SIN-CED-001, -002…) se corre entero
+    # en cuanto la hoja gana un socio nuevo, y al recargar le pegaría la cédula
+    # de una persona a otra.
     usadas = {p.cedula for p in fusionadas if p.cedula}
     for p in sorted(fusionadas, key=lambda x: (x.apellido, x.nombre)):
         if p.cedula:
             continue
-        n += 1
-        cand = f"SIN-CED-{p.membresia}" if p.membresia else f"SIN-CED-{n:03d}"
+        base = re.sub(r"[^A-Z0-9]+", "-",
+                      strip_accents(f"{p.apellido} {p.nombre}").upper()).strip("-")
+        cand = f"SIN-CED-{base[:40]}"
+        sufijo = 1
         while cand in usadas:
-            n += 1
-            cand = f"SIN-CED-{n:03d}"
+            sufijo += 1
+            cand = f"SIN-CED-{base[:36]}-{sufijo}"
         p.cedula = cand
         p.cedula_placeholder = True
         usadas.add(cand)
@@ -458,7 +503,7 @@ def fusionar(personas):
                 vistas.add(p.membresia)
 
     fusionadas.sort(key=lambda p: (p.apellido, p.nombre))
-    return fusionadas, conflictos
+    return fusionadas, conflictos, memb_repetidas
 
 
 # ── Generación de SQL ───────────────────────────────────────────────────────
@@ -561,17 +606,47 @@ perform setval('seq_membresia', greatest(
   (select coalesce(max(membresia), 0) from stg_cliente),
   9) + 1, false);
 
--- 2) Clientes (idempotente por cédula).
+-- 2) Resolución de identidad. Si alguien viene sin cédula pero ya existe en la
+--    base un cliente con ese mismo nombre y apellido, es la misma persona: se
+--    reusa su cédula real en vez de crearle un registro placeholder duplicado.
+--    Pasa cuando la hoja pierde la fila que traía la cédula. Sólo se aplica
+--    cuando el emparejamiento es inequívoco (un nombre ↔ un cliente).
+create temp table stg_map on commit drop as
+select vieja, nueva from (
+  select s.cedula as vieja, min(c.cedula) as nueva, count(*) as n
+  from stg_cliente s
+  join clientes c on lower(c.nombre) = lower(s.nombre)
+                 and lower(c.apellido) = lower(s.apellido)
+  where s.cedula like 'SIN-CED-%'
+    and not exists (select 1 from stg_cliente s2 where s2.cedula = c.cedula)
+  group by s.cedula
+) t where n = 1;
+
+delete from stg_map
+where nueva in (select nueva from stg_map group by nueva having count(*) > 1);
+
+update stg_cliente s set cedula = m.nueva from stg_map m where s.cedula = m.vieja;
+update stg_susc    s set cedula = m.nueva from stg_map m where s.cedula = m.vieja;
+update stg_pago    s set cedula = m.nueva from stg_map m where s.cedula = m.vieja;
+
+-- 3) Clientes (idempotente por cédula). El número de membresía del Excel sólo
+--    se respeta si sigue libre; si ya lo tiene otro socio se cae a la
+--    secuencia, para no perder a la persona por una colisión.
 insert into clientes (numero_membresia, nombre, apellido, cedula, telefono,
                       correo, bloque_id, observaciones)
-select coalesce(s.membresia, nextval('seq_membresia')::int),
+select case
+         when s.membresia is not null and not exists (
+           select 1 from clientes c2 where c2.numero_membresia = s.membresia)
+         then s.membresia
+         else nextval('seq_membresia')::int
+       end,
        s.nombre, s.apellido, s.cedula, s.telefono, s.correo,
        b.id, s.observaciones
 from stg_cliente s
 left join bloques_horarios b on b.hora = s.hora::time
-on conflict do nothing;
+on conflict (cedula) do nothing;
 
--- 3) Suscripciones (una por período; fecha_fin nula la calcula el trigger).
+-- 4) Suscripciones (una por período; fecha_fin nula la calcula el trigger).
 insert into suscripciones (cliente_id, plan_id, fecha_inicio, fecha_fin,
                            monto_total_usd, activa)
 select c.id, pl.id, s.fecha_inicio, s.fecha_fin, s.monto_total, s.activa
@@ -583,7 +658,7 @@ where not exists (
   where x.cliente_id = c.id and x.plan_id = pl.id
     and x.fecha_inicio = s.fecha_inicio);
 
--- 4) Pagos. 'Bs' = el dinero entró en bolívares; el monto es el mismo que en
+-- 5) Pagos. 'Bs' = el dinero entró en bolívares; el monto es el mismo que en
 --    dólares, por eso tasa_cambio = 1 (el chk_tasa exige tasa para VES).
 insert into pagos (suscripcion_id, cliente_id, fecha_pago, moneda, monto,
                    tasa_cambio, monto_usd, metodo, observaciones)
@@ -645,7 +720,70 @@ def generar_sql_cierres(rows):
 
 
 # ── Reporte ─────────────────────────────────────────────────────────────────
-def reporte(personas, conflictos, bloques_hoja, cierres_n, out_dir):
+def generar_sql_placeholders(personas):
+    """Renombra los SIN-CED-nnn correlativos de cargas viejas al esquema estable.
+
+    Se empareja por nombre + apellido, que es lo único que las dos versiones
+    comparten. Sin esto, una recarga le asignaría a una persona la cédula
+    placeholder de otra.
+    """
+    filas = [p for p in personas if p.cedula_placeholder]
+    if not filas:
+        return None
+    out = [
+        "-- Corrección de cédulas placeholder — scripts/import_xlsx.py",
+        "-- Córrelo ANTES de import.sql, si ya hiciste una carga con el esquema",
+        "-- viejo (SIN-CED-001, SIN-CED-002…).",
+        "--",
+        "-- Es una sola sentencia y sólo renombra cuando es seguro hacerlo:",
+        "--   · el nombre corresponde a UN solo registro placeholder, y",
+        "--   · la cédula destino todavía está libre.",
+        "-- Si algo no cumple eso lo deja intacto y te lo muestra abajo, porque",
+        "-- significa que hay dos registros de la misma persona y hay que decidir",
+        "-- a mano cuál se queda.",
+        "-- Re-ejecutarlo es inofensivo.",
+        "",
+        "update clientes c",
+        "set cedula = m.nueva",
+        "from (values",
+    ]
+    out.append(",\n".join(
+        f"  ({q(p.nombre)}, {q(p.apellido)}, {q(p.cedula)})" for p in filas))
+    out += [
+        ") as m(nombre, apellido, nueva)",
+        "where c.nombre = m.nombre",
+        "  and c.apellido = m.apellido",
+        "  and c.cedula like 'SIN-CED-%'",
+        "  and c.cedula <> m.nueva",
+        "  -- la cédula destino tiene que estar libre",
+        "  and not exists (select 1 from clientes c2 where c2.cedula = m.nueva)",
+        "  -- y ese nombre tiene que corresponder a un único placeholder",
+        "  and 1 = (select count(*) from clientes c3",
+        "           where c3.nombre = m.nombre and c3.apellido = m.apellido",
+        "             and c3.cedula like 'SIN-CED-%');",
+        "",
+        "-- ── Diagnóstico ────────────────────────────────────────────────────",
+        "-- Personas repetidas en la base (mismo nombre y apellido, dos filas).",
+        "-- Lo que salga aquí hay que unificarlo a mano.",
+        "select c.nombre, c.apellido, count(*) as registros,",
+        "       string_agg(c.cedula, '  |  ' order by c.cedula) as cedulas,",
+        "       string_agg(c.numero_membresia::text, '  |  '",
+        "                  order by c.cedula) as membresias",
+        "from clientes c",
+        "group by c.nombre, c.apellido",
+        "having count(*) > 1",
+        "order by c.apellido, c.nombre;",
+        "",
+        "-- Placeholders que quedaron sin migrar al esquema nuevo.",
+        "select cedula, nombre, apellido, numero_membresia",
+        "from clientes",
+        "where cedula ~ '^SIN-CED-[0-9]+$'",
+        "order by apellido, nombre;",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def reporte(personas, conflictos, memb_repetidas, bloques_hoja, cierres_n, out_dir):
     n_sus = sum(len(p.periodos) for p in personas)
     pagos = [s for p in personas for s in p.periodos if s.moneda]
     deudas = [s for p in personas for s in p.periodos if not s.moneda]
@@ -690,6 +828,19 @@ def reporte(personas, conflictos, bloques_hoja, cierres_n, out_dir):
     for ced, gente in conflictos:
         print(f"  {ced}: {', '.join(gente)}")
 
+    print("\nMembresías reusadas entre dos socios — se cargan por separado,")
+    print("con número nuevo de la secuencia (corrígelas en la hoja):")
+    if not memb_repetidas:
+        print("  (ninguna)")
+    for m, gente in memb_repetidas:
+        print(f"  N° {m}: {', '.join(gente)}")
+
+    print("\nFechas descartadas por imposibles (tipeo en la hoja):")
+    if not ANOMALIAS_FECHA:
+        print("  (ninguna)")
+    for origen, columna, valor in ANOMALIAS_FECHA:
+        print(f"  {origen} · {columna} = {valor}  → se usa la otra fecha del grupo")
+
     print(f"\nArchivos generados en {out_dir}/")
     print("Siguiente paso: pegar import.sql en el SQL Editor de Supabase.")
     print("=" * 68)
@@ -713,11 +864,17 @@ def main():
 
     crudas = leer_mensuales(hojas["Mensuales"]) + leer_semanales(hojas["Semanales"])
     bloques_hoja = [p.hora for p in crudas if p.hora]
-    personas, conflictos = fusionar(crudas)
+    personas, conflictos, memb_repetidas = fusionar(crudas)
 
     sql = generar_sql(personas)
     with open(os.path.join(args.out, "import.sql"), "w", encoding="utf-8") as f:
         f.write(sql)
+
+    sql_ph = generar_sql_placeholders(personas)
+    if sql_ph:
+        with open(os.path.join(args.out, "fix_placeholders.sql"),
+                  "w", encoding="utf-8") as f:
+            f.write(sql_ph)
 
     cierres_n = 0
     if "Cierres de caja" in hojas:
@@ -736,7 +893,7 @@ def main():
     with open(os.path.join(args.out, "import_data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
 
-    reporte(personas, conflictos, bloques_hoja, cierres_n, args.out)
+    reporte(personas, conflictos, memb_repetidas, bloques_hoja, cierres_n, args.out)
 
 
 if __name__ == "__main__":
