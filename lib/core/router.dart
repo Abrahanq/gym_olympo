@@ -11,6 +11,7 @@ import '../features/caja/cierre_caja_screen.dart';
 import '../features/vencimientos/vencimientos_screen.dart';
 import '../features/por_cobrar/por_cobrar_screen.dart';
 import '../features/aforo/aforo_screen.dart';
+import '../features/asistencia/asistencia_screen.dart';
 import 'shell.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -70,6 +71,9 @@ final routerProvider = Provider<GoRouter>((ref) {
               builder: (_, _) => const PorCobrarScreen()),
           GoRoute(
               path: '/aforo', builder: (_, _) => const AforoScreen()),
+          GoRoute(
+              path: '/asistencia',
+              builder: (_, _) => const AsistenciaScreen()),
         ],
       ),
     ],

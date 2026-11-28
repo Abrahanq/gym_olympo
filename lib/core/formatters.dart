@@ -1,10 +1,12 @@
 import 'package:intl/intl.dart';
 
 final _dateFormat = DateFormat('dd/MM/yyyy', 'es');
+final _timeFormat = DateFormat('HH:mm', 'es');
 final _usdFormat = NumberFormat('#,##0.00', 'es');
 final _vesFormat = NumberFormat('#,##0.00', 'es');
 
 String formatDate(DateTime? d) => d == null ? '—' : _dateFormat.format(d);
+String formatTime(DateTime? d) => d == null ? '—' : _timeFormat.format(d);
 String formatDateOnly(String? iso) {
   if (iso == null) return '—';
   return _dateFormat.format(DateTime.parse(iso));

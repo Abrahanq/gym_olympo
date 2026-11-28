@@ -19,10 +19,11 @@ class _Nav {
 }
 
 const _navItems = [
-  _Nav('/dashboard',    'Inicio',  Icons.home_outlined),
-  _Nav('/vencimientos', 'Vencen',  Icons.warning_amber_outlined),
-  _Nav('/aforo',        'Aforo',   Icons.schedule_outlined),
-  _Nav('/caja',         'Caja',    Icons.point_of_sale_outlined),
+  _Nav('/dashboard',    'Inicio',     Icons.home_outlined),
+  _Nav('/vencimientos', 'Vencen',     Icons.warning_amber_outlined),
+  _Nav('/aforo',        'Aforo',      Icons.schedule_outlined),
+  _Nav('/caja',         'Caja',       Icons.point_of_sale_outlined),
+  _Nav('/asistencia',   'Asistencia', Icons.how_to_reg_outlined),
 ];
 
 bool _isActive(String location, String path) {

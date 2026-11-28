@@ -16,6 +16,14 @@ dependencies:
   intl: ^0.20.2
   url_launcher: ^6.3.1
   google_fonts: ^6.2.1
+  # Reporte de asistencia. Las versiones quedan por debajo de las que piden
+  # Dart 3.12. No se usa el paquete `excel`: exige archive ^3 y el proyecto ya
+  # resuelve archive 4 (lo trae flutter_launcher_icons). El .xlsx se arma a mano
+  # con `archive` (ver lib/features/asistencia/reporte_excel.dart).
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  share_plus: ^12.0.1
+  archive: ^4.0.0
 
 dev_dependencies:
   flutter_test:
