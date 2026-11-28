@@ -7,6 +7,8 @@ final _vesFormat = NumberFormat('#,##0.00', 'es');
 
 String formatDate(DateTime? d) => d == null ? '—' : _dateFormat.format(d);
 String formatTime(DateTime? d) => d == null ? '—' : _timeFormat.format(d);
+String formatDateTime(DateTime? d) =>
+    d == null ? '—' : '${_dateFormat.format(d)} ${_timeFormat.format(d)}';
 String formatDateOnly(String? iso) {
   if (iso == null) return '—';
   return _dateFormat.format(DateTime.parse(iso));

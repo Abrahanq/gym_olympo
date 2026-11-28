@@ -6,6 +6,7 @@ import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../models/cliente_estatus.dart';
 import '../../models/pago.dart';
+import '../../models/registro_recepcion.dart';
 import '../../providers/clientes_provider.dart';
 import '../../providers/pagos_provider.dart';
 import 'pago_dialog.dart';
@@ -19,6 +20,7 @@ class ClienteDetalleScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final estatusAsync = ref.watch(clienteEstatusProvider(clienteId));
     final pagosAsync = ref.watch(pagosClienteProvider(clienteId));
+    final movimientosAsync = ref.watch(movimientosClienteProvider(clienteId));
 
     return Scaffold(
       appBar: AppBar(
@@ -43,6 +45,7 @@ class ClienteDetalleScreen extends ConsumerWidget {
           return _DetalleBody(
             estatus: estatus,
             pagosAsync: pagosAsync,
+            movimientosAsync: movimientosAsync,
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -55,10 +58,12 @@ class ClienteDetalleScreen extends ConsumerWidget {
 class _DetalleBody extends ConsumerWidget {
   final ClienteEstatus estatus;
   final AsyncValue<List<Pago>> pagosAsync;
+  final AsyncValue<List<RegistroRecepcion>> movimientosAsync;
 
   const _DetalleBody({
     required this.estatus,
     required this.pagosAsync,
+    required this.movimientosAsync,
   });
 
   @override
@@ -231,6 +236,27 @@ class _DetalleBody extends ConsumerWidget {
           loading: () => const LinearProgressIndicator(),
           error: (e, _) => Text('Error: $e'),
         ),
+        const SizedBox(height: 20),
+
+        // ── Actividad y modificaciones ─────────────────────────────────────
+        _SectionTitle('Actividad y modificaciones', isDark: isDark),
+        const SizedBox(height: 8),
+        movimientosAsync.when(
+          data: (movs) => movs.isEmpty
+              ? Text('Sin modificaciones registradas',
+                  style: GoogleFonts.hankenGrotesk(
+                      fontSize: 14,
+                      color: isDark
+                          ? OlympoColors.darkTextDim
+                          : OlympoColors.lightTextDim))
+              : Column(
+                  children: movs
+                      .map((m) => _MovimientoRow(movimiento: m, isDark: isDark))
+                      .toList(),
+                ),
+          loading: () => const LinearProgressIndicator(),
+          error: (e, _) => Text('Error: $e'),
+        ),
       ],
     );
   }
@@ -247,6 +273,7 @@ class _DetalleBody extends ConsumerWidget {
       ref.invalidate(clienteEstatusProvider(estatus.clienteId));
       ref.invalidate(suscripcionesClienteProvider(estatus.clienteId));
       ref.invalidate(pagosClienteProvider(estatus.clienteId));
+      ref.invalidate(movimientosClienteProvider(estatus.clienteId));
       ref.invalidate(clientesEstatusProvider);
     }
   }
@@ -262,6 +289,7 @@ class _DetalleBody extends ConsumerWidget {
     if (result == true) {
       ref.invalidate(clienteEstatusProvider(estatus.clienteId));
       ref.invalidate(pagosClienteProvider(estatus.clienteId));
+      ref.invalidate(movimientosClienteProvider(estatus.clienteId));
       ref.invalidate(clientesEstatusProvider);
     }
   }
@@ -455,11 +483,25 @@ class _PagoRow extends StatelessWidget {
         isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
     final okText =
         isDark ? OlympoColors.darkOkText : OlympoColors.lightOkText;
+    final badText =
+        isDark ? OlympoColors.darkBadText : OlympoColors.lightBadText;
+    final badSoft =
+        isDark ? OlympoColors.darkBadSoft : OlympoColors.lightBadSoft;
 
     final amount = pago.moneda == 'USD'
         ? formatUsd(pago.monto)
         : '${formatVes(pago.monto)} → ${formatUsd(pago.montoUsd)}';
-    final metodo = _metodoLabel(pago.metodo);
+    final metodo = pago.esCorreccion ? 'Corrección' : _metodoLabel(pago.metodo);
+    final concepto = _conceptoPago(pago);
+    final tieneOperador =
+        pago.operador != null && pago.operador!.trim().isNotEmpty;
+
+    final iconData = pago.esCorreccion
+        ? Icons.undo_outlined
+        : pago.anulado
+            ? Icons.cancel_outlined
+            : Icons.receipt_long_outlined;
+    final iconColor = (pago.esCorreccion || pago.anulado) ? badText : okText;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
@@ -470,23 +512,83 @@ class _PagoRow extends StatelessWidget {
         border: Border.all(color: cs.outline),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.receipt_long_outlined, size: 18, color: okText),
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(iconData, size: 18, color: iconColor),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(amount,
-                    style: GoogleFonts.jetBrainsMono(
-                        fontSize: 14, fontWeight: FontWeight.w700)),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        amount,
+                        style: GoogleFonts.jetBrainsMono(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: pago.esCorreccion
+                              ? badText
+                              : pago.anulado
+                                  ? dimColor
+                                  : cs.onSurface,
+                          decoration: pago.anulado
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
+                      ),
+                    ),
+                    if (pago.anulado) ...[
+                      const SizedBox(width: 8),
+                      _MiniTag(
+                          label: 'ANULADO', bg: badSoft, fg: badText),
+                    ] else if (pago.esCorreccion) ...[
+                      const SizedBox(width: 8),
+                      _MiniTag(
+                          label: 'CORRECCIÓN', bg: badSoft, fg: badText),
+                    ],
+                  ],
+                ),
                 const SizedBox(height: 2),
                 Text(
                   '${formatDate(pago.fechaPago)} · $metodo'
-                  '${pago.referencia != null ? ' · ${pago.referencia}' : ''}',
+                  '${pago.referencia != null && pago.referencia!.isNotEmpty ? ' · ${pago.referencia}' : ''}',
                   style:
                       GoogleFonts.hankenGrotesk(fontSize: 12, color: dimColor),
                 ),
+                if (tieneOperador) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Icon(Icons.person_outline, size: 13, color: dimColor),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          '${pago.esCorreccion ? 'Anulado por' : 'Por'} ${pago.operador!.trim()}',
+                          style: GoogleFonts.hankenGrotesk(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: cs.onSurface,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                if (concepto != null) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    concepto,
+                    style: GoogleFonts.hankenGrotesk(
+                      fontSize: 12,
+                      color: dimColor,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -494,6 +596,159 @@ class _PagoRow extends StatelessWidget {
       ),
     );
   }
+}
+
+class _MovimientoRow extends StatelessWidget {
+  final RegistroRecepcion movimiento;
+  final bool isDark;
+  const _MovimientoRow({required this.movimiento, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final dimColor =
+        isDark ? OlympoColors.darkTextDim : OlympoColors.lightTextDim;
+    final muteColor =
+        isDark ? OlympoColors.darkTextMute : OlympoColors.lightTextMute;
+    final okText =
+        isDark ? OlympoColors.darkOkText : OlympoColors.lightOkText;
+    final warnText =
+        isDark ? OlympoColors.darkWarnText : OlympoColors.lightWarnText;
+    final badText =
+        isDark ? OlympoColors.darkBadText : OlympoColors.lightBadText;
+
+    final (icon, iconColor) = switch (movimiento.accion) {
+      'cobrar' => (Icons.payments_outlined, okText),
+      'anular_pago' => (Icons.undo_outlined, badText),
+      'alta' => (Icons.person_add_outlined, okText),
+      'actualizar' => (Icons.edit_note_outlined, dimColor),
+      'cambiar_plan' => (Icons.autorenew_outlined, warnText),
+      'autorizar' => (Icons.verified_user_outlined, warnText),
+      'dejar_pasar' => (Icons.door_front_door_outlined, warnText),
+      _ => (Icons.history, dimColor),
+    };
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(OlympoRadius.input),
+        border: Border.all(color: cs.outline),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(icon, size: 18, color: iconColor),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        movimiento.accionLabel,
+                        style: GoogleFonts.hankenGrotesk(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                          color: cs.onSurface,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      formatDateTime(movimiento.createdAt),
+                      style: GoogleFonts.jetBrainsMono(
+                          fontSize: 11, color: muteColor),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Row(
+                  children: [
+                    Icon(Icons.person_outline, size: 13, color: dimColor),
+                    const SizedBox(width: 4),
+                    Text(
+                      movimiento.operadorNombre,
+                      style: GoogleFonts.hankenGrotesk(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: cs.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+                if (movimiento.detalle.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    movimiento.detalle,
+                    style: GoogleFonts.hankenGrotesk(
+                        fontSize: 12, color: dimColor),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniTag extends StatelessWidget {
+  final String label;
+  final Color bg;
+  final Color fg;
+  const _MiniTag({required this.label, required this.bg, required this.fg});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(OlympoRadius.tag),
+      ),
+      child: Text(
+        label,
+        style: GoogleFonts.jetBrainsMono(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          color: fg,
+        ),
+      ),
+    );
+  }
+}
+
+String? _conceptoPago(Pago pago) {
+  var texto = pago.observaciones?.trim() ?? '';
+  if (texto.isEmpty) return null;
+
+  // Quita el sufijo "— por <operador>" cuando el operador ya se muestra aparte.
+  if (pago.operador != null && pago.operador!.trim().isNotEmpty) {
+    const marker = '— por ';
+    final idx = texto.lastIndexOf(marker);
+    if (idx != -1) {
+      texto = texto.substring(0, idx).trim();
+    }
+  }
+
+  // Simplifica "Anula el pago <uuid> — <motivo>" para lectura en ficha.
+  final anulaMatch =
+      RegExp(r'^Anula el pago [0-9a-fA-F-]+(?:\s*—\s*(.*))?$')
+          .firstMatch(texto);
+  if (anulaMatch != null) {
+    final motivo = anulaMatch.group(1)?.trim() ?? '';
+    return motivo.isEmpty ? 'Anulación de pago' : 'Anulación · $motivo';
+  }
+
+  return texto.isEmpty ? null : texto;
 }
 
 String _metodoLabel(String metodo) => switch (metodo) {

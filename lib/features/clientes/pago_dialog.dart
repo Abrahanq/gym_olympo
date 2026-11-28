@@ -23,6 +23,7 @@ class _PagoDialogState extends ConsumerState<PagoDialog> {
   final _tasaCtrl = TextEditingController();
   String _metodo = 'efectivo';
   final _refCtrl = TextEditingController();
+  final _obsCtrl = TextEditingController();
   bool _loading = false;
   String? _error;
 
@@ -31,6 +32,7 @@ class _PagoDialogState extends ConsumerState<PagoDialog> {
     _montoCtrl.dispose();
     _tasaCtrl.dispose();
     _refCtrl.dispose();
+    _obsCtrl.dispose();
     super.dispose();
   }
 
@@ -56,6 +58,7 @@ class _PagoDialogState extends ConsumerState<PagoDialog> {
         montoUsd: montoUsd,
         metodo: _metodo,
         referencia: _refCtrl.text.trim(),
+        observaciones: _obsCtrl.text.trim(),
       );
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
@@ -120,6 +123,13 @@ class _PagoDialogState extends ConsumerState<PagoDialog> {
                 controller: _refCtrl,
                 decoration: const InputDecoration(
                     labelText: 'Referencia (opcional)'),
+              ),
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _obsCtrl,
+                maxLines: 2,
+                decoration: const InputDecoration(
+                    labelText: 'Concepto / observaciones (opcional)'),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 8),
